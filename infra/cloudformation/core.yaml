@@ -1,0 +1,367 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  PatangGuard core resources: KMS key, photo bucket, DynamoDB tables, SQS queues
+  and the Cognito user pool with Google sign-in.
+
+Parameters:
+  Stage:
+    Type: String
+    Default: dev
+    AllowedPattern: "[a-z0-9-]+"
+  GoogleClientId:
+    Type: String
+    Description: Google OAuth "Web application" client ID.
+  GoogleClientSecretArn:
+    Type: String
+    Description: >-
+      Full ARN of the Secrets Manager secret that holds the Google OAuth client secret
+      as a plain string.
+  CognitoDomainPrefix:
+    Type: String
+    Default: patangguard-dev
+    Description: Hosted UI domain prefix (lowercase, must be unique in the region).
+  CallbackUrls:
+    Type: CommaDelimitedList
+    Default: http://localhost:5173/auth/callback
+    Description: OAuth redirect URLs (web origin and the Android App Link URL).
+  LogoutUrls:
+    Type: CommaDelimitedList
+    Default: http://localhost:5173/
+  WebOrigins:
+    Type: CommaDelimitedList
+    Default: http://localhost:5173
+    Description: Origins allowed to upload photos straight to S3 with presigned URLs.
+
+Resources:
+  # ---------- Encryption ----------
+  DataKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: !Sub PatangGuard ${Stage} data key
+      EnableKeyRotation: true
+      KeyPolicy:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AccountAdmin
+            Effect: Allow
+            Principal:
+              AWS: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:root
+            Action: kms:*
+            Resource: "*"
+
+  DataKeyAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: !Sub alias/patangguard-${Stage}
+      TargetKeyId: !Ref DataKey
+
+  # ---------- Photos ----------
+  PhotoBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub patangguard-${Stage}-photos-${AWS::AccountId}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: aws:kms
+              KMSMasterKeyID: !GetAtt DataKey.Arn
+            BucketKeyEnabled: true
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      LifecycleConfiguration:
+        Rules:
+          # Unblurred hazard photos are deleted by the worker; this is the backstop.
+          - Id: expire-raw
+            Status: Enabled
+            Prefix: raw/
+            ExpirationInDays: 1
+          - Id: expire-case-photos
+            Status: Enabled
+            Prefix: cases/
+            ExpirationInDays: 90
+      CorsConfiguration:
+        CorsRules:
+          - AllowedMethods: [PUT]
+            AllowedOrigins: !Ref WebOrigins
+            AllowedHeaders: ["*"]
+            MaxAge: 3000
+
+  PhotoBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref PhotoBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource:
+              - !GetAtt PhotoBucket.Arn
+              - !Sub ${PhotoBucket.Arn}/*
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  # ---------- DynamoDB ----------
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub patangguard-${Stage}-users
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
+        SSEType: KMS
+        KMSMasterKeyId: !Ref DataKey
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      AttributeDefinitions:
+        - { AttributeName: userId, AttributeType: S }
+        - { AttributeName: dutyCell, AttributeType: S }
+      KeySchema:
+        - { AttributeName: userId, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        # Sparse: dutyCell (geohash-5) is set only while a volunteer is on duty.
+        - IndexName: OnDuty
+          KeySchema:
+            - { AttributeName: dutyCell, KeyType: HASH }
+            - { AttributeName: userId, KeyType: RANGE }
+          Projection:
+            ProjectionType: INCLUDE
+            NonKeyAttributes: [lat, lng, fcmTokens, activeCaseId, lastSeen, verified, role]
+
+  CasesTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub patangguard-${Stage}-cases
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
+        SSEType: KMS
+        KMSMasterKeyId: !Ref DataKey
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      AttributeDefinitions:
+        - { AttributeName: caseId, AttributeType: S }
+        - { AttributeName: centreId, AttributeType: S }
+        - { AttributeName: updatedAt, AttributeType: S }
+      KeySchema:
+        - { AttributeName: caseId, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: ByCentre
+          KeySchema:
+            - { AttributeName: centreId, KeyType: HASH }
+            - { AttributeName: updatedAt, KeyType: RANGE }
+          Projection:
+            ProjectionType: ALL
+
+  CaseEventsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub patangguard-${Stage}-case-events
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
+        SSEType: KMS
+        KMSMasterKeyId: !Ref DataKey
+      AttributeDefinitions:
+        - { AttributeName: caseId, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: caseId, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+
+  HazardsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub patangguard-${Stage}-hazards
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
+        SSEType: KMS
+        KMSMasterKeyId: !Ref DataKey
+      # TTL deletion can lag; the API also filters expiresAt > now on read.
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+      AttributeDefinitions:
+        - { AttributeName: hazardId, AttributeType: S }
+        - { AttributeName: cell, AttributeType: S }
+      KeySchema:
+        - { AttributeName: hazardId, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: ByCell
+          KeySchema:
+            - { AttributeName: cell, KeyType: HASH }
+            - { AttributeName: hazardId, KeyType: RANGE }
+          Projection:
+            ProjectionType: ALL
+
+  ShortLinksTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub patangguard-${Stage}-short-links
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
+        SSEType: KMS
+        KMSMasterKeyId: !Ref DataKey
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+      AttributeDefinitions:
+        - { AttributeName: shortId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: shortId, KeyType: HASH }
+
+  # ---------- SQS ----------
+  OfferDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub patangguard-${Stage}-offer-dlq
+      SqsManagedSseEnabled: true
+      MessageRetentionPeriod: 1209600
+
+  OfferQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub patangguard-${Stage}-offer
+      SqsManagedSseEnabled: true
+      VisibilityTimeout: 60
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt OfferDLQ.Arn
+        maxReceiveCount: 5
+
+  ImageDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub patangguard-${Stage}-image-dlq
+      SqsManagedSseEnabled: true
+      MessageRetentionPeriod: 1209600
+
+  ImageQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub patangguard-${Stage}-image
+      SqsManagedSseEnabled: true
+      VisibilityTimeout: 120
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt ImageDLQ.Arn
+        maxReceiveCount: 3
+
+  # ---------- Cognito (Google sign-in) ----------
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub patangguard-${Stage}
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: false
+      Schema:
+        - Name: email
+          AttributeDataType: String
+          Mutable: true
+          Required: true
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+
+  GoogleIdP:
+    Type: AWS::Cognito::UserPoolIdentityProvider
+    Properties:
+      UserPoolId: !Ref UserPool
+      ProviderName: Google
+      ProviderType: Google
+      ProviderDetails:
+        client_id: !Ref GoogleClientId
+        client_secret: !Sub "{{resolve:secretsmanager:${GoogleClientSecretArn}:SecretString}}"
+        authorize_scopes: openid email profile
+      AttributeMapping:
+        email: email
+        email_verified: email_verified
+        name: name
+        picture: picture
+        username: sub
+
+  UserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      UserPoolId: !Ref UserPool
+      Domain: !Ref CognitoDomainPrefix
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    DependsOn: GoogleIdP
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: !Sub patangguard-${Stage}-app
+      GenerateSecret: false
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, email, profile]
+      SupportedIdentityProviders: [Google]
+      CallbackURLs: !Ref CallbackUrls
+      LogoutURLs: !Ref LogoutUrls
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      AccessTokenValidity: 60
+      IdTokenValidity: 60
+      RefreshTokenValidity: 30
+      TokenValidityUnits:
+        AccessToken: minutes
+        IdToken: minutes
+        RefreshToken: days
+
+Outputs:
+  DataKeyArn:
+    Value: !GetAtt DataKey.Arn
+    Export: { Name: !Sub "patangguard-${Stage}-DataKeyArn" }
+  PhotoBucketName:
+    Value: !Ref PhotoBucket
+    Export: { Name: !Sub "patangguard-${Stage}-PhotoBucket" }
+  UsersTableName:
+    Value: !Ref UsersTable
+  CasesTableName:
+    Value: !Ref CasesTable
+  CaseEventsTableName:
+    Value: !Ref CaseEventsTable
+  HazardsTableName:
+    Value: !Ref HazardsTable
+  ShortLinksTableName:
+    Value: !Ref ShortLinksTable
+  OfferQueueUrl:
+    Value: !Ref OfferQueue
+    Export: { Name: !Sub "patangguard-${Stage}-OfferQueueUrl" }
+  OfferQueueArn:
+    Value: !GetAtt OfferQueue.Arn
+    Export: { Name: !Sub "patangguard-${Stage}-OfferQueueArn" }
+  ImageQueueUrl:
+    Value: !Ref ImageQueue
+  UserPoolId:
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Value: !Ref UserPoolClient
+  HostedUiDomain:
+    Value: !Sub ${CognitoDomainPrefix}.auth.${AWS::Region}.amazoncognito.com
+  GoogleRedirectUri:
+    Description: Add this as an authorised redirect URI on the Google OAuth client.
+    Value: !Sub https://${CognitoDomainPrefix}.auth.${AWS::Region}.amazoncognito.com/oauth2/idpresponse
