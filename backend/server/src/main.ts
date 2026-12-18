@@ -43,7 +43,7 @@ async function main() {
   });
 
   if (mode === "worker") {
-    const push = cfg.FIREBASE_SECRET_ARN ? await FcmPush.create(cfg.FIREBASE_SECRET_ARN, cfg.CORS_ORIGINS[0] ?? "") : new LogPush();
+    const push = cfg.FIREBASE_SECRET_ARN ? await FcmPush.create(cfg.FIREBASE_SECRET_ARN, cfg.APP_URL) : new LogPush();
     const worker = new CaseWorker({ cases, users, workflow, push, routes, service });
     const stop = new AbortController();
     for (const sig of ["SIGTERM", "SIGINT"] as const) process.on(sig, () => stop.abort());
@@ -68,6 +68,8 @@ async function main() {
       return { sub: p.sub, email: typeof p.email === "string" ? p.email : undefined };
     },
     corsOrigins: cfg.CORS_ORIGINS,
+    originVerifySecret: cfg.ORIGIN_VERIFY_SECRET,
+    trustProxyHops: cfg.TRUST_PROXY_HOPS,
   });
   const close = async () => {
     await app.close();

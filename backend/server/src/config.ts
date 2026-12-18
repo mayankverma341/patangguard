@@ -40,6 +40,12 @@ const Env = z.object({
     .transform((v) => v === "true"),
 
   CORS_ORIGINS: csv,
+  /** Web app URL, used for links in push notifications. */
+  APP_URL: z.string().default("http://localhost:5173"),
+  /** CloudFront adds this header; requests without it (straight to the ALB) are refused. Empty = no check. */
+  ORIGIN_VERIFY_SECRET: z.string().default(""),
+  /** Proxies in front of the API (CloudFront + ALB = 2). Used to read the client IP for rate limits. */
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).default(2),
   /** Cognito subs that become admins when they save a profile. */
   ADMIN_USER_IDS: csv,
   /** Public base URL of the API, used for photo short links in WhatsApp messages. */

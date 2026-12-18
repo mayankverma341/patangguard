@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: patangguard
+resources:
+  - namespace.yaml
+  - serviceaccounts.yaml
+  - api.yaml
+  - worker.yaml
+  - ingress.yaml
+configMapGenerator:
+  - name: server-config
+    envs: [config.env]
+images:
+  # docs/DEPLOY.md sets this with: kustomize edit set image (or kubectl kustomize + the tag below)
+  - name: patangguard-server
+    newName: 632948245408.dkr.ecr.ap-south-1.amazonaws.com/patangguard-dev-server
+    newTag: REPLACE_WITH_IMAGE_TAG
