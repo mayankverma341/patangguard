@@ -1,19 +1,43 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { createBrowserRouter, Outlet, RouterProvider } from "react-router";
-import "./auth";
-import { Header } from "./components/Header";
-import "./i18n";
-import { AuthCallback } from "./pages/AuthCallback";
-import { Found } from "./pages/Found";
-import { Home } from "./pages/Home";
 import "@fontsource/noto-sans-gujarati/400.css";
 import "@fontsource/noto-sans-gujarati/600.css";
+import { StrictMode, useEffect } from "react";
+import { createRoot } from "react-dom/client";
+import { useTranslation } from "react-i18next";
+import { createBrowserRouter, Outlet, RouterProvider, useNavigate } from "react-router";
+import "./auth";
+import { config } from "./config";
+import { Header } from "./components/Header";
+import "./i18n";
+import { flushQueue } from "./lib/offlineQueue";
+import { Admin } from "./pages/Admin";
+import { AuthCallback } from "./pages/AuthCallback";
+import { Clinic } from "./pages/Clinic";
+import { Found } from "./pages/Found";
+import { Home } from "./pages/Home";
+import { Profile } from "./pages/Profile";
+import { ReportStatus } from "./pages/ReportStatus";
+import { Rescue } from "./pages/Rescue";
+import { Volunteer } from "./pages/Volunteer";
 import "./styles.css";
 
 function Layout() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  // Reports saved while offline are sent as soon as the network is back.
+  useEffect(() => {
+    const flush = () =>
+      void flushQueue().then((sent) => {
+        if (sent[0]) void navigate(`/report/${sent[0].caseId}`);
+      });
+    flush();
+    window.addEventListener("online", flush);
+    return () => window.removeEventListener("online", flush);
+  }, [navigate]);
+
   return (
     <>
+      {config.demoMode && <div className="demo-banner">{t("demo.banner")}</div>}
       <Header />
       <Outlet />
     </>
@@ -26,6 +50,12 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <Home /> },
       { path: "/found", element: <Found /> },
+      { path: "/report/:id", element: <ReportStatus /> },
+      { path: "/volunteer", element: <Volunteer /> },
+      { path: "/cases/:id", element: <Rescue /> },
+      { path: "/clinic", element: <Clinic /> },
+      { path: "/admin", element: <Admin /> },
+      { path: "/profile", element: <Profile /> },
       { path: "/auth/callback", element: <AuthCallback /> },
     ],
   },

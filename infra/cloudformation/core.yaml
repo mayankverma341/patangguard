@@ -94,7 +94,8 @@ Resources:
             ExpirationInDays: 90
       CorsConfiguration:
         CorsRules:
-          - AllowedMethods: [PUT]
+          # The app uploads with presigned POST (size and type are enforced by the policy).
+          - AllowedMethods: [POST, PUT]
             AllowedOrigins: !Ref WebOrigins
             AllowedHeaders: ["*"]
             MaxAge: 3000

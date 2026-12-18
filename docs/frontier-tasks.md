@@ -90,3 +90,11 @@ Kiro added the `map`, `found`, `auth`, `lang`, `whatsapp` and `common` sections 
 > These Gujarati strings are for a bird-rescue app used by ordinary people in Gujarat. Compare them with the
 > English. List only strings that are wrong, unnatural or too formal, as JSON `{"<key path>": "<better Gujarati>"}`.
 > Keep `{{placeholders}}` unchanged. Return `{}` if all are fine.
+
+---
+
+## Task 5: Review the Gujarati strings for the app screens
+
+Kiro added these sections to `frontend/src/locales/gu/translation.json`: `report` (new keys), `case` (new keys),
+`statusPage`, `vol`, `rescue`, `clinic`, `admin`, `roles`, `profile`, `nav`, `home.myReports`.
+Use the Task 4 prompt with those sections from both files.

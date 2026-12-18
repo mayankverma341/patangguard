@@ -193,6 +193,9 @@ export async function buildApp(d: AppDeps): Promise<FastifyInstance> {
     });
 
     r.get("/v1/cases/:id", normal, async (req) => d.cases.viewForUser(await me(req), IdParam.parse(req.params).id));
+    r.get("/v1/cases/:id/destinations", normal, async (req) => ({
+      destinations: await d.cases.destinationsFor(await me(req), IdParam.parse(req.params).id),
+    }));
 
     const action = (path: string, fn: (u: UserRecord, id: string, body: unknown) => Promise<unknown>) =>
       r.post(`/v1/cases/:id/${path}`, normal, async (req) => fn(await me(req), IdParam.parse(req.params).id, req.body));

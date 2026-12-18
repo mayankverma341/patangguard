@@ -7,7 +7,8 @@
     "foundBird": "Found a bird",
     "reportManja": "Report manja on road",
     "goOnDuty": "Go on duty",
-    "goOffDuty": "Go off duty"
+    "goOffDuty": "Go off duty",
+    "myReports": "Your reports"
   },
   "report": {
     "phoneLabel": "Your mobile number",
@@ -21,7 +22,14 @@
     "answerUnsure": "Not sure",
     "send": "Send report",
     "savedOffline": "No network. Your report is saved and will be sent automatically.",
-    "routingNote": "Routing priority, not a diagnosis."
+    "routingNote": "Routing priority, not a diagnosis.",
+    "sending": "Sending…",
+    "failed": "Couldn't send. Please try again, or call the helpline.",
+    "removePhoto": "Remove photo",
+    "analysing": "Looking at your photos…",
+    "severityPreview": "Priority: {{severity}}",
+    "needLocation": "We need your location to send help. Turn on location and try again.",
+    "outsideGujarat": "PatangGuard works in Gujarat only. Please call 1962."
   },
   "severity": {
     "red": "Urgent",
@@ -39,7 +47,12 @@
     "cancel": "The bird flew away",
     "accept": "Accept",
     "alreadyTaken": "Another volunteer already took this bird.",
-    "cantMakeIt": "I can't make it"
+    "cantMakeIt": "I can't make it",
+    "received": "The centre has received the bird.",
+    "treated": "The bird is being treated.",
+    "cancelled": "This report is closed.",
+    "cancelConfirm": "Close this report? Only do this if the bird flew away.",
+    "keepSafe": "Keep the bird covered and quiet until help arrives."
   },
   "helpline": {
     "title": "Helplines",
@@ -122,5 +135,116 @@
   "common": {
     "back": "Back",
     "close": "Close"
+  },
+  "statusPage": {
+    "title": "Your report {{code}}",
+    "notOnDevice": "This report wasn't made on this phone.",
+    "offline": "No network. Showing the last status.",
+    "progress": "Progress",
+    "step": {
+      "reported": "Reported",
+      "offered": "Alerting volunteers",
+      "no_volunteer": "No volunteer yet",
+      "accepted": "Volunteer on the way",
+      "picked_up": "Picked up",
+      "at_clinic": "At the centre",
+      "received": "Received",
+      "treated": "Treated",
+      "released": "Released",
+      "died": "Did not survive",
+      "cancelled": "Closed"
+    }
+  },
+  "vol": {
+    "title": "Volunteer",
+    "pending": "Your account is waiting for approval. Our team will phone your organization.",
+    "notVolunteer": "Register as a volunteer to get alerts for injured birds near you.",
+    "register": "Register",
+    "onDuty": "You're on duty. You'll get alerts for birds near you.",
+    "offDuty": "You're off duty.",
+    "enablePush": "Turn on alerts",
+    "pushOn": "Alerts are on for this device.",
+    "pushBlocked": "Notifications are blocked. Allow them in your browser settings.",
+    "pushUnsupported": "This browser can't receive alerts. Use Chrome, or the Android app.",
+    "activeCase": "Your current rescue",
+    "open": "Open"
+  },
+  "rescue": {
+    "offer": "Injured bird {{km}} km away",
+    "callFinder": "Call the finder",
+    "navigateBird": "Directions to the bird",
+    "pickedUp": "I've picked up the bird",
+    "chooseCentre": "Where will you take it?",
+    "minutes": "{{minutes}} min drive",
+    "navigateCentre": "Directions to the centre",
+    "atClinic": "I've reached the centre",
+    "handedOver": "Waiting for the centre to confirm they have the bird.",
+    "done": "Thank you! The centre has the bird.",
+    "notYours": "Another volunteer is handling this bird.",
+    "busy": "Finish your current rescue first.",
+    "cantMakeItConfirm": "Give this bird to another volunteer?"
+  },
+  "clinic": {
+    "title": "Centre inbox",
+    "empty": "No birds are on their way to your centre.",
+    "received": "Mark received",
+    "treated": "Mark treated",
+    "vetSignoff": "Vet sign-off",
+    "signedOff": "Signed off. The bird can be released.",
+    "release": "Release bird",
+    "died": "Mark died",
+    "diedConfirm": "Mark this bird as died?",
+    "needsVet": "A vet must sign off before the bird is released.",
+    "notAllowed": "You aren't allowed to do this.",
+    "notStaff": "This page is for verified centre staff."
+  },
+  "admin": {
+    "title": "Approve volunteers and centre staff",
+    "empty": "No one is waiting.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "notListed": "Not in our list",
+    "wantsRole": "Wants to be: {{role}}",
+    "call": "Call {{number}}"
+  },
+  "roles": {
+    "citizen": "Citizen",
+    "volunteer": "Volunteer",
+    "clinic_staff": "Centre staff",
+    "admin": "Admin"
+  },
+  "profile": {
+    "title": "Your profile",
+    "kind": "I am",
+    "kindCitizen": "Someone who wants to help when I find a bird",
+    "kindVolunteer": "A rescue volunteer",
+    "kindClinic": "Staff at a treatment or collection centre",
+    "photo": "Your photo",
+    "photoNote": "Printed on your volunteer ID card.",
+    "name": "Full name",
+    "phone": "Mobile number (+91)",
+    "district": "District",
+    "orgType": "Organization type",
+    "orgNGO": "NGO",
+    "orgForest": "Forest Department",
+    "orgOther": "Other organization",
+    "org": "Organization (pick from the list)",
+    "orgTyped": "Organization name",
+    "orgNotListed": "My organization isn't listed",
+    "confirmNote": "Our team will phone this organization to confirm you.",
+    "roleTitle": "Your role (optional)",
+    "centre": "Your centre",
+    "chooseCentre": "Choose your centre from the list.",
+    "isVet": "I am a veterinary doctor",
+    "save": "Save",
+    "saved": "Saved.",
+    "invalid": "Please check the form.",
+    "signInFirst": "Sign in with Google to create your profile."
+  },
+  "nav": {
+    "volunteer": "Volunteer",
+    "clinic": "Centre",
+    "admin": "Admin",
+    "profile": "Profile"
   }
 }
