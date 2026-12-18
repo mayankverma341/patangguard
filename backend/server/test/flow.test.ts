@@ -52,6 +52,9 @@ describe("rescue flow", () => {
     const collection = s.centres.find((x) => x.kind === "collection")!;
     await expect(s.service.setDestination(winner, r.caseId, collection.id)).rejects.toMatchObject({ code: "centre_not_suitable_for_severity" });
 
+    expect((await s.service.destinationsFor(winner, r.caseId)).map((d) => d.centre.id)).toEqual(picked.destinations.map((d) => d.centre.id));
+    const loserUser = winner === v1 ? v2 : v1;
+    await expect(s.service.destinationsFor(loserUser, r.caseId)).rejects.toMatchObject({ code: "forbidden" });
     const dest = picked.destinations[0]!.centre;
     await s.service.setDestination(winner, r.caseId, dest.id);
     await s.worker.handle({ type: "await", step: "delivery", caseId: r.caseId, taskToken: "tok-delivery" });

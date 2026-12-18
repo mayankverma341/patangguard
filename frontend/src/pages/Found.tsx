@@ -4,30 +4,22 @@ import { Link } from "react-router";
 import { CentreCard } from "../components/CentreCard";
 import { DosDonts } from "../components/DosDonts";
 import { HelplineCard } from "../components/HelplineCard";
+import { ReportForm } from "../components/ReportForm";
 import { eligibleFor, nearest } from "../lib/centres";
 import { useCentres } from "../lib/useCentres";
 import { useGeolocation } from "../lib/useGeolocation";
-import { buildMessage, type WhatsAppLabels } from "../lib/whatsapp";
+import { useWhatsAppLabels } from "../lib/useWhatsAppLabels";
+import { buildMessage } from "../lib/whatsapp";
 
 /**
- * First screen after "Found a bird": care instructions immediately, then the helplines and nearby centres.
- * The report form (phone, photos, checklist) is added with the API.
+ * "Found a bird": care instructions first, then the report form, the helplines and nearby centres.
+ * The helplines stay on screen the whole time, so the finder can call instead of waiting.
  */
 export function Found() {
   const { t } = useTranslation();
   const geo = useGeolocation();
   const { centres } = useCentres();
-
-  const labels: WhatsAppLabels = {
-    found: t("whatsapp.found"),
-    location: t("whatsapp.location"),
-    severity: t("whatsapp.severity"),
-    photo: t("whatsapp.photo"),
-    case: t("whatsapp.case"),
-    finder: t("whatsapp.finder"),
-    sentFrom: t("whatsapp.sentFrom"),
-    severityNames: { red: t("severity.red"), yellow: t("severity.yellow"), green: t("severity.green") },
-  };
+  const labels = useWhatsAppLabels();
   const message = geo.status === "ok" ? buildMessage({ lat: geo.lat, lng: geo.lng }, labels) : undefined;
 
   const near = useMemo(() => {
@@ -45,10 +37,12 @@ export function Found() {
       </Link>
       <h1>{t("found.title")}</h1>
       <DosDonts />
-      <HelplineCard whatsappText={message} />
 
       {geo.status === "locating" && <p className="status">{t("found.locating")}</p>}
       {geo.status === "denied" && <p className="status warn">{t("found.locationDenied")}</p>}
+
+      <ReportForm geo={geo} />
+      <HelplineCard whatsappText={message} />
 
       {near && (
         <>

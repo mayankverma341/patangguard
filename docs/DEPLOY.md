@@ -125,6 +125,11 @@ only. `.env.local` is git-ignored. The maps key is meant to sit in the browser, 
 
 When the Amplify domain exists, add it to `MapReferers` (comma-separated) and to `CallbackUrls`/`LogoutUrls`.
 
+## 7b. Update the core stack (photo uploads)
+
+The app uploads photos straight to S3 with a presigned POST, so the bucket's CORS rule now allows POST. Re-run the
+step 7 deploy command once (same parameters). When the Amplify domain exists, add it to `WebOrigins` too.
+
 ## 8. Backend on EKS Auto Mode
 
 **What gets created:**

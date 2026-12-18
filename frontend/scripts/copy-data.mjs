@@ -9,4 +9,10 @@ mkdirSync(out, { recursive: true });
 for (const f of ["centres.geojson", "orgs.json"]) {
   copyFileSync(resolve(root, "data", f), resolve(out, f));
 }
-console.log("Copied map data to public/data");
+// Firebase's standalone builds for the push service worker (public/firebase-messaging-sw.js).
+const fb = resolve(root, "frontend", "public", "firebase");
+mkdirSync(fb, { recursive: true });
+for (const f of ["firebase-app-compat.js", "firebase-messaging-compat.js"]) {
+  copyFileSync(resolve(root, "frontend", "node_modules", "firebase", f), resolve(fb, f));
+}
+console.log("Copied map data and Firebase service-worker scripts to public/");

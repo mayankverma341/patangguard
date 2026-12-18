@@ -182,6 +182,13 @@ export class CaseService {
     return ranked.slice(0, 3).map((r) => ({ centre: r.centre, km: Math.round(r.km * 10) / 10, minutes: r.seconds ? Math.round(r.seconds / 60) : null }));
   }
 
+  /** The same 3 options again, e.g. after the volunteer reloads the app between pickup and choosing. */
+  async destinationsFor(user: UserRecord, caseId: string, from?: LatLng) {
+    const c = await this.mustGet(caseId);
+    this.require(user, "MarkPickedUp", c);
+    return this.destinations(c, from ?? c);
+  }
+
   async setDestination(user: UserRecord, caseId: string, centreId: string) {
     const c = await this.mustGet(caseId);
     this.require(user, "MarkPickedUp", c);

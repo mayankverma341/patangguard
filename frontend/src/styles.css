@@ -279,3 +279,230 @@ dd {
   place-items: center;
   min-height: 50vh;
 }
+
+/* ---------- Forms ---------- */
+.field {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0 0 0.9rem;
+  border: 0;
+  padding: 0;
+}
+.field > span,
+.field > legend {
+  font-weight: 600;
+}
+input,
+select {
+  font: inherit;
+  padding: 0.6rem 0.7rem;
+  min-height: 44px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  width: 100%;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  min-height: 0;
+}
+input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+}
+.error-text {
+  color: var(--red);
+  font-size: 0.85rem;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.photo-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.thumb {
+  position: relative;
+  margin: 0;
+  width: 84px;
+  height: 84px;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.thumb .icon-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #fff;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  font-size: 1.1rem;
+}
+.add-photo {
+  width: 84px;
+  height: 84px;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.checklist {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.9rem;
+}
+.checklist legend {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.question {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+}
+.seg {
+  display: flex;
+  gap: 0.35rem;
+}
+.seg-btn {
+  flex: 1;
+  min-height: 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.seg-btn.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.seg-btn.ai:not(.on) {
+  border-style: dashed;
+  border-color: #6366f1;
+}
+.severity {
+  margin: 0.6rem 0 0;
+  font-weight: 600;
+}
+.sev-red {
+  color: var(--red);
+}
+.sev-yellow {
+  color: #b45309;
+}
+.sev-green {
+  color: var(--green);
+}
+.sev-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.sev-dot.sev-red {
+  background: var(--red);
+}
+.sev-dot.sev-yellow {
+  background: #f59e0b;
+}
+.sev-dot.sev-green {
+  background: var(--green);
+}
+
+/* ---------- Status ---------- */
+.status.big {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.status.muted {
+  background: #f3f4f6;
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.steps li {
+  padding: 0.35rem 0.6rem 0.35rem 1.8rem;
+  position: relative;
+  color: var(--muted);
+}
+.steps li::before {
+  content: "○";
+  position: absolute;
+  left: 0.5rem;
+}
+.steps li.done {
+  color: var(--ink);
+}
+.steps li.done::before {
+  content: "✓";
+  color: var(--green);
+}
+.steps li.now {
+  color: var(--ink);
+  font-weight: 600;
+  background: #eff6ff;
+  border-radius: 8px;
+}
+.steps li.now::before {
+  content: "●";
+  color: #2563eb;
+}
+.signs {
+  margin: 0.4rem 0;
+  padding-left: 1.2rem;
+}
+.dest {
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0.4rem 0;
+  text-align: left;
+}
+.demo-banner {
+  background: #fef3c7;
+  color: #92400e;
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 0.3rem;
+}
+.app-header nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.2rem;
+}
+.app-header nav a.active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.header-actions {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+.my-reports .badge {
+  text-decoration: none;
+  margin-right: 0.3rem;
+}

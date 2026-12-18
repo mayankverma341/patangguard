@@ -82,9 +82,10 @@ class LocalWorkflow implements Workflow {
   }
 }
 
+const PORT = Number(process.env.PORT ?? 8080);
 const photos: Photos = {
   async presignUpload(key) {
-    return { url: "http://localhost:8080/dev-upload", fields: { key } };
+    return { url: `http://localhost:${PORT}/dev-upload`, fields: { key } };
   },
   async presignGet() {
     return "https://placehold.co/600x400?text=Photo";
@@ -111,7 +112,7 @@ const service = new CaseService({
   authz,
   ai: new VisionChecker(null),
   centres,
-  publicApiUrl: "http://localhost:8080",
+  publicApiUrl: `http://localhost:${PORT}`,
   demoTimeFactor: FACTOR,
 });
 workflow.worker = new CaseWorker({ cases, users, workflow, push: new LogPush(), routes, service });
@@ -128,7 +129,11 @@ const app = await buildApp({
   },
   corsOrigins: ["http://localhost:5173"],
 });
-app.post("/dev-upload", async () => ({ ok: true }));
-const PORT = Number(process.env.PORT ?? 8080);
+// Accepts the browser's multipart photo upload and throws it away (photos aren't stored locally).
+app.addContentTypeParser(/^multipart\/form-data/, (_req, payload, done) => {
+  payload.resume();
+  payload.on("end", () => done(null, {}));
+});
+app.post("/dev-upload", async (_req, reply) => reply.status(204).send());
 await app.listen({ host: "127.0.0.1", port: PORT });
 console.info(`Local API on http://localhost:${PORT} (timers ÷${FACTOR}, in-memory, push logged)`);

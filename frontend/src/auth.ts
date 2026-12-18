@@ -4,9 +4,10 @@ import { Hub } from "aws-amplify/utils";
 import { useEffect, useState } from "react";
 import { config } from "./config";
 
-export const authConfigured = Boolean(config.userPoolId && config.userPoolClientId && config.cognitoDomain);
+export const authConfigured =
+  Boolean(config.devAuthUser) || Boolean(config.userPoolId && config.userPoolClientId && config.cognitoDomain);
 
-if (authConfigured) {
+if (authConfigured && !config.devAuthUser) {
   Amplify.configure({
     Auth: {
       Cognito: {
@@ -33,6 +34,7 @@ export interface AuthUser {
 }
 
 async function readUser(): Promise<AuthUser | null> {
+  if (config.devAuthUser) return { userId: `dev:${config.devAuthUser}`, email: `${config.devAuthUser}@example.com` };
   try {
     const u = await getCurrentUser();
     const attrs = await fetchUserAttributes().catch(() => ({}) as Record<string, string | undefined>);
@@ -50,6 +52,12 @@ export function useAuth(): { user: AuthUser | null | undefined; error: string | 
   useEffect(() => {
     if (!authConfigured) return;
     let live = true;
+    if (config.devAuthUser) {
+      void readUser().then((u) => live && setUser(u));
+      return () => {
+        live = false;
+      };
+    }
     const refresh = () => void readUser().then((u) => live && setUser(u));
     refresh();
     const stop = Hub.listen("auth", ({ payload }) => {
