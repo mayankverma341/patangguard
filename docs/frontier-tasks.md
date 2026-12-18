@@ -77,3 +77,16 @@ good ones into `data/name_translit.json` and refreshes `data/centres.geojson`. I
 You can also paste the replies to Kiro instead, and Kiro will merge them.
 
 `scripts/transliterate_names.py` (Gemini) remains as a fallback.
+
+---
+
+## Task 4: Review the new Gujarati UI strings
+
+Kiro added the `map`, `found`, `auth`, `lang`, `whatsapp` and `common` sections of
+`frontend/src/locales/gu/translation.json` (the earlier sections are from Task 1).
+
+**Prompt** (then paste those sections from both the English and the Gujarati file):
+
+> These Gujarati strings are for a bird-rescue app used by ordinary people in Gujarat. Compare them with the
+> English. List only strings that are wrong, unnatural or too formal, as JSON `{"<key path>": "<better Gujarati>"}`.
+> Keep `{{placeholders}}` unchanged. Return `{}` if all are fine.

@@ -92,6 +92,39 @@ git push -u origin data/english-names
 
 Then tell Kiro to open the PR, or open it on GitHub. If a batch is skipped, run the script again; it only sends the missing names.
 
+## 7. Map tiles key and running the web app locally
+
+The core stack now also creates a browser API key for Amazon Location map tiles. It can only fetch map tiles and
+only from the pages listed in `MapReferers`. Update the stack (same command as step 2 plus `MapReferers`):
+
+```powershell
+aws cloudformation deploy --region ap-south-1 `
+  --stack-name patangguard-dev-core `
+  --template-file infra/cloudformation/core.yaml `
+  --parameter-overrides `
+    Stage=dev `
+    GoogleClientId=276061055190-s8ipt8e211ckptqfbm84mrfcurfirplu.apps.googleusercontent.com `
+    GoogleClientSecretArn=arn:aws:secretsmanager:ap-south-1:632948245408:secret:google-oauth-client-secret-l5MUO8 `
+    CognitoDomainPrefix=patangguard-dev `
+    "MapReferers=http://localhost:5173/*"
+```
+
+Then create `frontend/.env.local` from the example and add the key:
+
+```powershell
+cd frontend
+Copy-Item .env.example .env.local
+$key = aws location describe-key --region ap-south-1 --key-name patangguard-dev-maps --query Key --output text
+Add-Content .env.local "VITE_LOCATION_API_KEY=$key"
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173. Without the key the map falls back to OpenStreetMap tiles, which is fine for development
+only. `.env.local` is git-ignored. The maps key is meant to sit in the browser, but keep it out of the repo anyway.
+
+When the Amplify domain exists, add it to `MapReferers` (comma-separated) and to `CallbackUrls`/`LogoutUrls`.
+
 ## Rebuilding the map data (only if the sheet changes)
 
 ```powershell
@@ -99,7 +132,16 @@ uv run scripts/fetch_districts.py   # district boundaries
 uv run scripts/clean_centres.py     # needs data/private/karuna_directory.csv for NGO names
 ```
 
-## Running the backend tests
+## Running the tests
+
+```powershell
+cd frontend
+npm ci
+npm run typecheck
+npm test
+```
+
+Backend:
 
 ```powershell
 cd backend/server
