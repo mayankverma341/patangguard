@@ -98,3 +98,55 @@ describe("HTTP API", () => {
     expect(codes).toContain(429);
   });
 });
+
+describe("origin check", () => {
+  it("refuses requests that didn't come through CloudFront, except health checks", async () => {
+    const t = setup();
+    const guarded = await buildApp({
+      cases: t.service,
+      usersSvc: t.usersSvc,
+      users: t.users,
+      links: t.links,
+      photos: fakePhotos,
+      verifyToken: async () => ({ sub: "x" }),
+      corsOrigins: [],
+      logger: false,
+      originVerifySecret: "s3cret-value",
+    });
+    expect((await guarded.inject({ method: "GET", url: "/health" })).statusCode).toBe(200);
+    expect((await guarded.inject({ method: "GET", url: "/p/abcdefgh" })).statusCode).toBe(403);
+    expect((await guarded.inject({ method: "GET", url: "/p/abcdefgh", headers: { "x-origin-verify": "wrong-value!" } })).statusCode).toBe(403);
+    expect((await guarded.inject({ method: "GET", url: "/p/abcdefgh", headers: { "x-origin-verify": "s3cret-value" } })).statusCode).toBe(404);
+    await guarded.close();
+  });
+
+  it("rate-limits by the real client IP behind two proxies, not a spoofed header", async () => {
+    const t = setup();
+    const proxied = await buildApp({
+      cases: t.service,
+      usersSvc: t.usersSvc,
+      users: t.users,
+      links: t.links,
+      photos: fakePhotos,
+      verifyToken: async () => ({ sub: "x" }),
+      corsOrigins: [],
+      logger: false,
+      trustProxyHops: 2,
+    });
+    const codes: number[] = [];
+    for (let i = 0; i < 12; i++) {
+      // Client → CloudFront → ALB → pod. The attacker rotates a fake entry; CloudFront records the real client
+      // (203.0.113.7), the ALB appends CloudFront's IP, and the ALB itself is the socket address.
+      const r = await proxied.inject({
+        method: "POST",
+        url: "/v1/cases",
+        remoteAddress: "10.0.0.5",
+        headers: { "x-forwarded-for": `1.1.1.${i}, 203.0.113.7, 130.176.0.1` },
+        payload: { ...AHMEDABAD, phone: "9876543210" },
+      });
+      codes.push(r.statusCode);
+    }
+    expect(codes).toContain(429);
+    await proxied.close();
+  });
+});

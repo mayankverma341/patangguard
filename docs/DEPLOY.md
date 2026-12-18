@@ -125,6 +125,136 @@ only. `.env.local` is git-ignored. The maps key is meant to sit in the browser, 
 
 When the Amplify domain exists, add it to `MapReferers` (comma-separated) and to `CallbackUrls`/`LogoutUrls`.
 
+## 8. Backend on EKS Auto Mode
+
+**What gets created:**
+
+```
+browser / Android app ──HTTPS──► CloudFront ──HTTP + X-Origin-Verify──► ALB ──► api pods (×2)
+Step Functions ──SQS offer queue──► worker pod ──► FCM, DynamoDB, Step Functions task tokens
+```
+
+**Cost while running:** about US$0.10/h for the EKS control plane, about US$0.045/h for the NAT gateway, plus
+the Auto Mode nodes (two small instances), the ALB and low CloudFront/Step Functions usage. Roughly US$7–9 per day.
+Tear down after judging (step 9).
+
+**Tools:** Docker Desktop (running), [eksctl](https://eksctl.io/installation/) and kubectl
+(`winget install -e --id Kubernetes.kubectl`), all on your PATH.
+
+### 8.1 Create the cluster (15–20 minutes)
+
+```powershell
+eksctl create cluster -f infra/eks/cluster.yaml
+kubectl get nodes    # may say "No resources found" until the first pod is scheduled; that's normal for Auto Mode
+```
+
+### 8.2 App stack: state machine, ECR repository, pod IAM roles
+
+```powershell
+$acct = "632948245408"
+$bucket = "patangguard-dev-artifacts-$acct"
+aws s3 mb "s3://$bucket" --region ap-south-1
+aws cloudformation package --region ap-south-1 `
+  --template-file infra/cloudformation/app.yaml `
+  --s3-bucket $bucket --output-template-file app.packaged.yaml
+aws cloudformation deploy --region ap-south-1 `
+  --stack-name patangguard-dev-app `
+  --template-file app.packaged.yaml `
+  --capabilities CAPABILITY_NAMED_IAM `
+  --parameter-overrides `
+    FirebaseSecretArn=arn:aws:secretsmanager:ap-south-1:632948245408:secret:patangguard/dev/firebase-service-account-Q2vB94 `
+    GeminiSecretArn=arn:aws:secretsmanager:ap-south-1:632948245408:secret:patangguard/dev/gemini-api-key-hYDf4P
+Remove-Item app.packaged.yaml
+```
+
+### 8.3 Build and push the server image
+
+```powershell
+$registry = "$acct.dkr.ecr.ap-south-1.amazonaws.com"
+$repo = "$registry/patangguard-dev-server"
+$tag = git rev-parse --short HEAD
+aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin $registry
+docker build --platform linux/amd64 -f backend/server/Dockerfile -t "${repo}:$tag" .
+docker push "${repo}:$tag"
+```
+
+The repository is immutable: each push needs a new tag (a new commit). For a rebuild of the same commit use
+`$tag = "$(git rev-parse --short HEAD)-2"`.
+
+### 8.4 Deploy to the cluster
+
+```powershell
+kubectl apply -f infra/k8s/cluster/
+kubectl apply -f infra/k8s/namespace.yaml
+
+# Shared secret between CloudFront and the API (keep this PowerShell window open for step 8.5).
+$bytes = New-Object byte[] 36
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+$originSecret = [Convert]::ToBase64String($bytes) -replace '[+/=]', 'x'
+kubectl -n patangguard create secret generic origin-verify --from-literal=value=$originSecret
+
+(Get-Content infra/k8s/kustomization.yaml) -replace 'newTag: .*', "newTag: $tag" | Set-Content infra/k8s/kustomization.yaml
+kubectl apply -k infra/k8s
+kubectl -n patangguard rollout status deployment/api
+kubectl -n patangguard rollout status deployment/worker
+kubectl -n patangguard logs deployment/worker      # should print "[worker] polling … (AI: gemini, push: FcmPush)"
+kubectl -n patangguard get ingress api -w         # wait until ADDRESS shows the ALB name (2–4 minutes), then Ctrl+C
+```
+
+### 8.5 CloudFront in front of the ALB
+
+```powershell
+$alb = kubectl -n patangguard get ingress api -o jsonpath='{.status.loadBalancer.ingress[0].hostname}'
+aws cloudformation deploy --region ap-south-1 `
+  --stack-name patangguard-dev-cdn `
+  --template-file infra/cloudformation/cdn.yaml `
+  --parameter-overrides AlbDnsName=$alb "OriginVerifySecret=$originSecret"
+$api = aws cloudformation describe-stacks --region ap-south-1 --stack-name patangguard-dev-cdn `
+  --query "Stacks[0].Outputs[?OutputKey=='ApiUrl'].OutputValue" --output text
+$api
+```
+
+CloudFront takes about 5 minutes to deploy. Then check:
+
+```powershell
+curl.exe -s "$api/health"                       # {"ok":true}
+curl.exe -s -o NUL -w "%{http_code}`n" "http://$alb/v1/me"   # 403: the ALB refuses requests that skip CloudFront
+```
+
+### 8.6 Final settings
+
+1. Find your own Cognito user id (sign in once on the web app first):
+
+   ```powershell
+   aws cognito-idp list-users --region ap-south-1 --user-pool-id ap-south-1_Fp4EN8yWB `
+     --query "Users[].[Attributes[?Name=='email']|[0].Value, Attributes[?Name=='sub']|[0].Value]" --output table
+   ```
+
+2. In `infra/k8s/config.env` set `PUBLIC_API_URL` to `$api` and `ADMIN_USER_IDS` to your `sub`, then re-apply.
+   The config map name changes with its content, so both deployments restart on their own:
+
+   ```powershell
+   kubectl apply -k infra/k8s
+   ```
+
+3. In `frontend/.env.local` add `VITE_API_URL=<the $api value>`.
+
+Send Kiro the `$api` URL. Never paste `$originSecret` anywhere.
+
+## 9. Tear down (after judging)
+
+Delete the Ingress first so the ALB is removed, then the stacks, then the cluster:
+
+```powershell
+kubectl delete -k infra/k8s
+aws cloudformation delete-stack --region ap-south-1 --stack-name patangguard-dev-cdn
+aws cloudformation delete-stack --region ap-south-1 --stack-name patangguard-dev-app
+eksctl delete cluster -f infra/eks/cluster.yaml
+```
+
+The core stack (tables, photo bucket, Cognito) costs almost nothing when idle and keeps your data. Delete it last
+if you want everything gone; the tables and bucket are retained by design and must be deleted by hand.
+
 ## Rebuilding the map data (only if the sheet changes)
 
 ```powershell

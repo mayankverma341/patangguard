@@ -1,0 +1,201 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  PatangGuard app resources: ECR repository, the case state machine, and least-privilege IAM roles for
+  the API pods, the worker pods (EKS Pod Identity) and Step Functions. Needs the core stack and the
+  EKS cluster. Package first so the state machine definition is uploaded:
+  aws cloudformation package --template-file infra/cloudformation/app.yaml --s3-bucket <bucket> --output-template-file app.packaged.yaml
+
+Parameters:
+  Stage:
+    Type: String
+    Default: dev
+  ClusterName:
+    Type: String
+    Default: patangguard-dev
+  Namespace:
+    Type: String
+    Default: patangguard
+  FirebaseSecretArn:
+    Type: String
+    Description: Full ARN of the Firebase service-account secret (JSON).
+  GeminiSecretArn:
+    Type: String
+    Description: Full ARN of the Gemini API key secret (plain string).
+
+Resources:
+  # ---------- Container image ----------
+  Repository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: !Sub patangguard-${Stage}-server
+      ImageScanningConfiguration:
+        ScanOnPush: true
+      ImageTagMutability: IMMUTABLE
+      EncryptionConfiguration:
+        EncryptionType: AES256
+      LifecyclePolicy:
+        LifecyclePolicyText: >-
+          {"rules":[{"rulePriority":1,"description":"Keep the last 10 images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}
+
+  # ---------- Step Functions ----------
+  StateMachineRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: states.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      Policies:
+        - PolicyName: send-to-offer-queue
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: sqs:SendMessage
+                Resource: { "Fn::ImportValue": !Sub "patangguard-${Stage}-OfferQueueArn" }
+
+  CaseStateMachine:
+    Type: AWS::StepFunctions::StateMachine
+    Properties:
+      StateMachineName: !Sub patangguard-${Stage}-case
+      StateMachineType: STANDARD
+      RoleArn: !GetAtt StateMachineRole.Arn
+      DefinitionS3Location: ../statemachine/case.asl.json
+      DefinitionSubstitutions:
+        OfferQueueUrl: { "Fn::ImportValue": !Sub "patangguard-${Stage}-OfferQueueUrl" }
+
+  # ---------- Shared data access for API and worker ----------
+  DataAccessPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: DynamoDB tables of this stage and the KMS key that encrypts them.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: Tables
+            Effect: Allow
+            Action:
+              - dynamodb:GetItem
+              - dynamodb:PutItem
+              - dynamodb:UpdateItem
+              - dynamodb:Query
+              - dynamodb:ConditionCheckItem
+            Resource:
+              - !Sub arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/patangguard-${Stage}-*
+              - !Sub arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/patangguard-${Stage}-*/index/*
+          - Sid: AdminPendingListScan
+            Effect: Allow
+            Action: dynamodb:Scan
+            Resource: !Sub arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/patangguard-${Stage}-users
+          - Sid: DataKey
+            Effect: Allow
+            Action: [kms:Decrypt, kms:Encrypt, kms:GenerateDataKey, kms:DescribeKey]
+            Resource: { "Fn::ImportValue": !Sub "patangguard-${Stage}-DataKeyArn" }
+          - Sid: TaskTokens
+            Effect: Allow
+            Action: [states:SendTaskSuccess, states:SendTaskFailure, states:SendTaskHeartbeat]
+            Resource: "*" # task-token actions don't support resource-level permissions
+          - Sid: Routing
+            Effect: Allow
+            Action: geo-routes:CalculateRouteMatrix
+            Resource: !Sub arn:${AWS::Partition}:geo-routes:${AWS::Region}::provider/default
+          - Sid: GeminiKey
+            Effect: Allow
+            Action: secretsmanager:GetSecretValue
+            Resource: !Ref GeminiSecretArn
+
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub patangguard-${Stage}-api
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: pods.eks.amazonaws.com }
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      ManagedPolicyArns: [!Ref DataAccessPolicy]
+      Policies:
+        - PolicyName: api
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: StartCase
+                Effect: Allow
+                Action: states:StartExecution
+                Resource: !Ref CaseStateMachine
+              - Sid: Photos
+                Effect: Allow
+                Action: [s3:PutObject, s3:GetObject]
+                Resource:
+                  - !Sub
+                    - arn:${AWS::Partition}:s3:::${Bucket}/cases/*
+                    - Bucket: { "Fn::ImportValue": !Sub "patangguard-${Stage}-PhotoBucket" }
+                  - !Sub
+                    - arn:${AWS::Partition}:s3:::${Bucket}/profiles/*
+                    - Bucket: { "Fn::ImportValue": !Sub "patangguard-${Stage}-PhotoBucket" }
+                  - !Sub
+                    - arn:${AWS::Partition}:s3:::${Bucket}/raw/*
+                    - Bucket: { "Fn::ImportValue": !Sub "patangguard-${Stage}-PhotoBucket" }
+
+  WorkerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub patangguard-${Stage}-worker
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: pods.eks.amazonaws.com }
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      ManagedPolicyArns: [!Ref DataAccessPolicy]
+      Policies:
+        - PolicyName: worker
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: OfferQueue
+                Effect: Allow
+                Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:ChangeMessageVisibility, sqs:GetQueueAttributes]
+                Resource: { "Fn::ImportValue": !Sub "patangguard-${Stage}-OfferQueueArn" }
+              - Sid: FirebaseServiceAccount
+                Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref FirebaseSecretArn
+
+  ApiPodIdentity:
+    Type: AWS::EKS::PodIdentityAssociation
+    Properties:
+      ClusterName: !Ref ClusterName
+      Namespace: !Ref Namespace
+      ServiceAccount: api
+      RoleArn: !GetAtt ApiRole.Arn
+
+  WorkerPodIdentity:
+    Type: AWS::EKS::PodIdentityAssociation
+    Properties:
+      ClusterName: !Ref ClusterName
+      Namespace: !Ref Namespace
+      ServiceAccount: worker
+      RoleArn: !GetAtt WorkerRole.Arn
+
+Outputs:
+  RepositoryUri:
+    Value: !GetAtt Repository.RepositoryUri
+  CaseStateMachineArn:
+    Value: !Ref CaseStateMachine
+  ApiRoleArn:
+    Value: !GetAtt ApiRole.Arn
+  WorkerRoleArn:
+    Value: !GetAtt WorkerRole.Arn

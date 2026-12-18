@@ -1,6 +1,6 @@
 import cors from "@fastify/cors";
 import rateLimit from "@fastify/rate-limit";
-import { randomUUID } from "node:crypto";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
 import { z } from "zod";
 import type { CaseService } from "./domain/caseService.js";
@@ -22,6 +22,10 @@ export interface AppDeps {
   verifyToken: TokenVerifier;
   corsOrigins: string[];
   logger?: boolean;
+  /** Shared secret CloudFront sends as X-Origin-Verify. Empty disables the check (local dev, tests). */
+  originVerifySecret?: string;
+  /** Number of proxies in front of the app; the client IP is read from X-Forwarded-For accordingly. */
+  trustProxyHops?: number;
 }
 
 const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
@@ -58,8 +62,12 @@ declare module "fastify" {
 
 export async function buildApp(d: AppDeps): Promise<FastifyInstance> {
   const app = Fastify({
-    logger: d.logger === false ? false : { level: "info", redact: ["req.headers.authorization", 'req.headers["x-case-token"]'] },
-    trustProxy: true, // behind the ALB; rate limits use the client IP
+    logger:
+      d.logger === false
+        ? false
+        : { level: "info", redact: ["req.headers.authorization", 'req.headers["x-case-token"]', 'req.headers["x-origin-verify"]'] },
+    // CloudFront → ALB → pod. Trusting exactly that many hops stops clients spoofing X-Forwarded-For.
+    trustProxy: (_addr: string, hop: number) => hop < (d.trustProxyHops ?? 0),
     bodyLimit: 64 * 1024,
   });
 
@@ -69,6 +77,17 @@ export async function buildApp(d: AppDeps): Promise<FastifyInstance> {
     allowedHeaders: ["content-type", "authorization", "x-case-token"],
   });
   await app.register(rateLimit, { global: false });
+
+  if (d.originVerifySecret) {
+    const expected = Buffer.from(d.originVerifySecret);
+    app.addHook("onRequest", async (req, reply) => {
+      if (req.url === "/health") return; // ALB health checks come straight to the pod
+      const got = Buffer.from(String(req.headers["x-origin-verify"] ?? ""));
+      if (got.length !== expected.length || !timingSafeEqual(got, expected)) {
+        return reply.status(403).send({ error: "forbidden" });
+      }
+    });
+  }
 
   // Action endpoints like /accept have no body; allow an empty JSON body instead of a 400.
   app.removeContentTypeParser("application/json");

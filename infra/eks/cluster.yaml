@@ -1,0 +1,18 @@
+# EKS Auto Mode cluster for PatangGuard (same approach as JunkSnap).
+# Auto Mode manages nodes, the load balancer controller and the Pod Identity agent.
+#   eksctl create cluster -f infra/eks/cluster.yaml        (about 15–20 minutes)
+#   eksctl delete cluster -f infra/eks/cluster.yaml        (after judging, to stop the cost)
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: patangguard-dev
+  region: ap-south-1
+  tags:
+    project: patangguard
+    stage: dev
+autoModeConfig:
+  enabled: true
+  nodePools: [general-purpose, system]
+vpc:
+  nat:
+    gateway: Single # one NAT gateway is enough for a hackathon and halves the cost

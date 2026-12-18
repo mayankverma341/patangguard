@@ -15,7 +15,8 @@ The full design is in [docs/SPEC.md](docs/SPEC.md). Deployment steps are in [doc
 | `data/` | Cleaned map data (`centres.geojson`, `orgs.json`, `gujarat_districts.geojson`), Do's/Don'ts text, cleaning report |
 | `scripts/` | Python (uv) data scripts |
 | `contracts/` | JSON Schemas shared by frontend and backend |
-| `infra/` | CloudFormation templates |
+| `infra/cloudformation/` | CloudFormation: core (data, auth, maps key), app (state machine, ECR, pod IAM roles), cdn (CloudFront) |
+| `infra/eks/`, `infra/k8s/` | EKS Auto Mode cluster (eksctl) and Kustomize manifests for the API and worker |
 | `backend/server/` | TypeScript (Node 24) API and worker: Fastify, DynamoDB, Step Functions task tokens, Cedar, FCM, AI provider switch ([README](backend/server/README.md)) |
 | `policies/` | Cedar authorization policies |
 | `infra/statemachine/` | Step Functions definition for a rescue case |
