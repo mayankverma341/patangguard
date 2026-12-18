@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { pendingUsers, verifyUser, type Me } from "../lib/api";
+import { hazardPhotoUrl, hazardReviews, pendingUsers, removeHazard, reviewHazard, verifyUser, type Hazard, type Me } from "../lib/api";
+import { timeAgo } from "../lib/time";
 import { useMe } from "../lib/useMe";
 import { useCentres } from "../lib/useCentres";
 import { displayName } from "../lib/centres";
@@ -11,10 +12,19 @@ export function Admin() {
   const { me } = useMe();
   const { byId } = useCentres();
   const [users, setUsers] = useState<Me[] | null>(null);
+  const [reviews, setReviews] = useState<Hazard[] | null>(null);
 
   useEffect(() => {
-    if (me?.role === "admin") void pendingUsers().then((r) => setUsers(r.users)).catch(() => setUsers([]));
+    if (me?.role !== "admin") return;
+    void pendingUsers().then((r) => setUsers(r.users)).catch(() => setUsers([]));
+    void hazardReviews().then((r) => setReviews(r.hazards)).catch(() => setReviews([]));
   }, [me?.role]);
+
+  async function decideHazard(h: Hazard, action: "clear" | "keep" | "remove") {
+    if (action === "remove") await removeHazard(h.hazardId);
+    else await reviewHazard(h.hazardId, action === "clear");
+    setReviews((rs) => rs?.filter((x) => x.hazardId !== h.hazardId) ?? null);
+  }
 
   async function decide(u: Me, approve: boolean) {
     await verifyUser(u.userId, approve);
@@ -75,6 +85,37 @@ export function Admin() {
           </article>
         );
       })}
+
+      <h2>{t("admin.hazardsTitle")}</h2>
+      {reviews?.length === 0 && <p>{t("admin.empty")}</p>}
+      {reviews?.map((h) => (
+        <article key={h.hazardId} className="card">
+          <p>
+            🧵 {timeAgo(h.lastReportedAt, i18n.language)} · {h.lat.toFixed(5)}, {h.lng.toFixed(5)}
+          </p>
+          <div className="before-after">
+            <figure>
+              <img src={hazardPhotoUrl(h.hazardId, "before")} alt="" />
+              <figcaption>{t("admin.before")}</figcaption>
+            </figure>
+            <figure>
+              <img src={hazardPhotoUrl(h.hazardId, "after")} alt="" />
+              <figcaption>{t("admin.after")}</figcaption>
+            </figure>
+          </div>
+          <div className="button-row">
+            <button className="btn btn-primary" onClick={() => void decideHazard(h, "clear")}>
+              {t("admin.confirmClear")}
+            </button>
+            <button className="btn" onClick={() => void decideHazard(h, "keep")}>
+              {t("admin.keepOnMap")}
+            </button>
+            <button className="btn" onClick={() => void decideHazard(h, "remove")}>
+              {t("admin.removeReport")}
+            </button>
+          </div>
+        </article>
+      ))}
     </main>
   );
 }

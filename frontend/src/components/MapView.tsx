@@ -1,30 +1,43 @@
-import { GeolocateControl, Map as MlMap, NavigationControl, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
-// MapLibre 6 loads its worker relative to its own file, which bundling moves. Point it at Vite's copy.
-import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+import { GeolocateControl, Map as MlMap, NavigationControl, type GeoJSONSource } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef } from "react";
 import { config, GUJARAT_BOUNDS } from "../config";
+import type { Hazard } from "../lib/api";
 import { layerOf, type Centre, type CentreCollection, type CentreLayer } from "../lib/centres";
-import { LAYER_COLOURS, mapStyle } from "../lib/mapStyle";
+import { HAZARD_COLOUR, HAZARD_RADIUS, LAYER_COLOURS, mapStyle } from "../lib/mapStyle";
+
+export type MapLayer = CentreLayer | "hazards";
 
 interface Props {
   fc: CentreCollection;
   byId: Map<string, Centre>;
-  visible: Record<CentreLayer, boolean>;
+  visible: Record<MapLayer, boolean>;
+  hazards?: Hazard[];
   onSelect: (c: Centre) => void;
+  onSelectHazard?: (h: Hazard) => void;
   onLocate?: (pos: { lat: number; lng: number }) => void;
+  /** Called after the map stops moving, with [minLng, minLat, maxLng, maxLat] and the zoom. */
+  onView?: (bbox: [number, number, number, number], zoom: number) => void;
 }
 
-setWorkerUrl(workerUrl);
-
 const SOURCE = "centres";
+const HAZARDS = "hazards";
 const LAYERS: CentreLayer[] = ["controlRoom", "collection", "treatmentNoVet", "treatmentVet"]; // bottom to top
 
-export function MapView({ fc, byId, visible, onSelect, onLocate }: Props) {
+const hazardGeoJson = (hs: Hazard[]): GeoJSON.FeatureCollection => ({
+  type: "FeatureCollection",
+  features: hs.map((h) => ({
+    type: "Feature",
+    geometry: { type: "Point", coordinates: [h.lng, h.lat] },
+    properties: { id: h.hazardId, pending: h.status === "clear_pending" },
+  })),
+});
+
+export function MapView({ fc, byId, visible, hazards = [], onSelect, onSelectHazard, onLocate, onView }: Props) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MlMap | null>(null);
-  const handlers = useRef({ onSelect, onLocate });
-  handlers.current = { onSelect, onLocate };
+  const handlers = useRef({ onSelect, onSelectHazard, onLocate, onView, hazards });
+  handlers.current = { onSelect, onSelectHazard, onLocate, onView, hazards };
 
   // MapLibre can't filter on derived values, so tag each feature with its layer once.
   const data = useMemo(
@@ -50,14 +63,15 @@ export function MapView({ fc, byId, visible, onSelect, onLocate }: Props) {
     });
     map.current = m;
     m.addControl(new NavigationControl({ showCompass: false }), "top-right");
-    const geo = new GeolocateControl({
-      positionOptions: { enableHighAccuracy: true },
-      trackUserLocation: false,
-    });
+    const geo = new GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: false });
     m.addControl(geo, "top-right");
-    geo.on("geolocate", (e) =>
-      handlers.current.onLocate?.({ lat: e.coords.latitude, lng: e.coords.longitude }),
-    );
+    geo.on("geolocate", (e) => handlers.current.onLocate?.({ lat: e.coords.latitude, lng: e.coords.longitude }));
+
+    const emitView = () => {
+      const b = m.getBounds();
+      handlers.current.onView?.([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], m.getZoom());
+    };
+    m.on("moveend", emitView);
 
     m.on("load", () => {
       m.addSource(SOURCE, { type: "geojson", data: data as GeoJSON.FeatureCollection });
@@ -82,6 +96,30 @@ export function MapView({ fc, byId, visible, onSelect, onLocate }: Props) {
         m.on("mouseenter", layer, () => (m.getCanvas().style.cursor = "pointer"));
         m.on("mouseleave", layer, () => (m.getCanvas().style.cursor = ""));
       }
+
+      // Manja reports on top: a ring of about 30 m, dashed while someone says it's cleared.
+      m.addSource(HAZARDS, { type: "geojson", data: hazardGeoJson(handlers.current.hazards) });
+      m.addLayer({
+        id: HAZARDS,
+        type: "circle",
+        source: HAZARDS,
+        paint: {
+          "circle-color": HAZARD_COLOUR,
+          "circle-opacity": ["case", ["get", "pending"], 0.08, 0.22],
+          "circle-radius": HAZARD_RADIUS as never,
+          "circle-stroke-color": HAZARD_COLOUR,
+          "circle-stroke-width": 2.5,
+          "circle-stroke-opacity": ["case", ["get", "pending"], 0.5, 1],
+        },
+      });
+      m.on("click", HAZARDS, (e) => {
+        const id = e.features?.[0]?.properties?.id as string | undefined;
+        const h = handlers.current.hazards.find((x) => x.hazardId === id);
+        if (h) handlers.current.onSelectHazard?.(h);
+      });
+      m.on("mouseenter", HAZARDS, () => (m.getCanvas().style.cursor = "pointer"));
+      m.on("mouseleave", HAZARDS, () => (m.getCanvas().style.cursor = ""));
+      emitView();
     });
     return () => {
       m.remove();
@@ -92,16 +130,18 @@ export function MapView({ fc, byId, visible, onSelect, onLocate }: Props) {
   }, []);
 
   useEffect(() => {
-    const m = map.current;
-    const src = m?.getSource(SOURCE) as GeoJSONSource | undefined;
-    src?.setData(data as GeoJSON.FeatureCollection);
+    (map.current?.getSource(SOURCE) as GeoJSONSource | undefined)?.setData(data as GeoJSON.FeatureCollection);
   }, [data]);
+
+  useEffect(() => {
+    (map.current?.getSource(HAZARDS) as GeoJSONSource | undefined)?.setData(hazardGeoJson(hazards));
+  }, [hazards]);
 
   useEffect(() => {
     const m = map.current;
     if (!m) return;
     const apply = () => {
-      for (const layer of LAYERS) {
+      for (const layer of [...LAYERS, HAZARDS] as MapLayer[]) {
         if (m.getLayer(layer)) m.setLayoutProperty(layer, "visibility", visible[layer] ? "visible" : "none");
       }
     };
@@ -109,5 +149,5 @@ export function MapView({ fc, byId, visible, onSelect, onLocate }: Props) {
     else m.once("load", apply);
   }, [visible]);
 
-  return <div ref={el} className="map" role="region" aria-label="Map of bird care centres" />;
+  return <div ref={el} className="map" role="region" aria-label="Map of bird care centres and manja reports" />;
 }

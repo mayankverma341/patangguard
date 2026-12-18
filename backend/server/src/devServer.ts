@@ -10,11 +10,14 @@ import { VisionChecker } from "./ai/index.js";
 import { buildApp } from "./app.js";
 import { CedarAuthorizer } from "./authz/cedar.js";
 import { CaseService, TIMERS } from "./domain/caseService.js";
+import { HazardService } from "./domain/hazardService.js";
+import { distanceKm } from "./lib/geo.js";
 import { loadCentres } from "./domain/centres.js";
 import { UserService } from "./domain/userService.js";
 import { LogPush } from "./services/fcm.js";
 import type { Photos, Routes, Workflow } from "./services/ports.js";
-import { MemoryCaseStore, MemoryShortLinkStore, MemoryUserStore } from "./store/memory.js";
+import { MemoryCaseStore, MemoryHazardStore, MemoryShortLinkStore, MemoryUserStore } from "./store/memory.js";
+import { ImageWorker } from "./worker/imageWorker.js";
 import { CaseWorker, ROUND_RADIUS_KM } from "./worker/caseWorker.js";
 
 const FACTOR = Number(process.env.DEMO_TIME_FACTOR ?? 10);
@@ -83,18 +86,36 @@ class LocalWorkflow implements Workflow {
 }
 
 const PORT = Number(process.env.PORT ?? 8080);
+const BASE = `http://localhost:${PORT}`;
+
+/** Photos kept in memory so blurring, photo links and the admin review work locally. */
+const stored = new Map<string, { bytes: Uint8Array; type: string }>();
 const photos: Photos = {
   async presignUpload(key) {
-    return { url: `http://localhost:${PORT}/dev-upload`, fields: { key } };
+    return { url: `${BASE}/dev-upload`, fields: { key } };
   },
-  async presignGet() {
-    return "https://placehold.co/600x400?text=Photo";
+  async presignGet(key) {
+    return `${BASE}/dev-photo/${encodeURIComponent(key)}`;
   },
-  async getBytes() {
-    return null;
+  async getBytes(key) {
+    return stored.get(key)?.bytes ?? null;
+  },
+  async putBytes(key, bytes, type) {
+    stored.set(key, { bytes, type });
+  },
+  async delete(key) {
+    stored.delete(key);
   },
 };
-const routes: Routes = { travelSeconds: async () => null, travelSecondsTo: async () => null };
+// No Amazon Location locally: a straight line at ~30 km/h stands in for the route.
+const routes: Routes = {
+  travelSeconds: async () => null,
+  travelSecondsTo: async () => null,
+  async route(from, to) {
+    const km = distanceKm(from, to);
+    return { line: [[from.lng, from.lat], [to.lng, to.lat]], seconds: Math.round(km * 120), meters: Math.round(km * 1000) };
+  },
+};
 
 const users = new MemoryUserStore();
 const cases = new MemoryCaseStore(users);
@@ -117,8 +138,20 @@ const service = new CaseService({
 });
 workflow.worker = new CaseWorker({ cases, users, workflow, push: new LogPush(), routes, service });
 
+const hazardStore = new MemoryHazardStore();
+// No Rekognition locally: no faces are found, but photos still go through the same normalise/blur path.
+const images = new ImageWorker({ hazards: hazardStore, photos, faces: { detect: async () => [] }, ai: new VisionChecker(null) });
+const hazards = new HazardService({
+  hazards: hazardStore,
+  photos,
+  imageQueue: { send: async (m) => void setTimeout(() => void images.handle(m).catch((e) => console.error("[image]", e)), 200) },
+  routes,
+  authz,
+});
+
 const app = await buildApp({
   cases: service,
+  hazards,
   usersSvc: new UserService(users, authz, centres, ["dev:admin"]),
   users,
   links,
@@ -129,11 +162,32 @@ const app = await buildApp({
   },
   corsOrigins: ["http://localhost:5173"],
 });
-// Accepts the browser's multipart photo upload and throws it away (photos aren't stored locally).
-app.addContentTypeParser(/^multipart\/form-data/, (_req, payload, done) => {
-  payload.resume();
-  payload.on("end", () => done(null, {}));
+// Minimal multipart parser for the browser's presigned-POST style upload (fields + one file).
+app.addContentTypeParser(/^multipart\/form-data/, { parseAs: "buffer", bodyLimit: 10 * 1024 * 1024 }, (req, body, done) => {
+  const boundary = /boundary=(.+)$/.exec(String(req.headers["content-type"]))?.[1];
+  const parts: Record<string, { value: Buffer; type?: string }> = {};
+  if (boundary) {
+    for (const chunk of (body as Buffer).toString("latin1").split(`--${boundary}`)) {
+      const i = chunk.indexOf("\r\n\r\n");
+      if (i < 0) continue;
+      const head = chunk.slice(0, i);
+      const name = /name="([^"]+)"/.exec(head)?.[1];
+      const type = /Content-Type: (\S+)/i.exec(head)?.[1];
+      if (name) parts[name] = { value: Buffer.from(chunk.slice(i + 4, chunk.lastIndexOf("\r\n")), "latin1"), type };
+    }
+  }
+  done(null, parts);
 });
-app.post("/dev-upload", async (_req, reply) => reply.status(204).send());
+app.post("/dev-upload", async (req, reply) => {
+  const parts = req.body as Record<string, { value: Buffer; type?: string }>;
+  const key = parts.key?.value.toString();
+  if (key && parts.file) stored.set(key, { bytes: parts.file.value, type: parts.file.type ?? "image/jpeg" });
+  return reply.status(204).send();
+});
+app.get("/dev-photo/*", async (req, reply) => {
+  const p = stored.get(decodeURIComponent((req.params as { "*": string })["*"]));
+  if (!p) return reply.status(404).send();
+  return reply.type(p.type).send(Buffer.from(p.bytes));
+});
 await app.listen({ host: "127.0.0.1", port: PORT });
 console.info(`Local API on http://localhost:${PORT} (timers ÷${FACTOR}, in-memory, push logged)`);

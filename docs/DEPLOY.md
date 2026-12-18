@@ -246,6 +246,21 @@ curl.exe -s -o NUL -w "%{http_code}`n" "http://$alb/v1/me"   # 403: the ALB refu
 
 Send Kiro the `$api` URL. Never paste `$originSecret` anywhere.
 
+## 8.7 Updating after a new PR
+
+When a PR changes the backend or `infra/cloudformation/app.yaml` (for example the manja hazards PR, which adds
+Rekognition, S3 and routing permissions):
+
+```powershell
+git pull
+# IAM changes: re-run 8.2 (package + deploy app stack)
+# New code: build and push a new image (8.3), then:
+(Get-Content infra/k8s/kustomization.yaml) -replace 'newTag: .*', "newTag: $tag" | Set-Content infra/k8s/kustomization.yaml
+kubectl apply -k infra/k8s
+kubectl -n patangguard rollout status deployment/api
+kubectl -n patangguard logs deployment/worker   # "[worker] polling offer and image queues …"
+```
+
 ## 9. Tear down (after judging)
 
 Delete the Ingress first so the ALB is removed, then the stacks, then the cluster:

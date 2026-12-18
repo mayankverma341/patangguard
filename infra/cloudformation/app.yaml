@@ -102,7 +102,7 @@ Resources:
             Resource: "*" # task-token actions don't support resource-level permissions
           - Sid: Routing
             Effect: Allow
-            Action: geo-routes:CalculateRouteMatrix
+            Action: [geo-routes:CalculateRouteMatrix, geo-routes:CalculateRoutes]
             Resource: !Sub arn:${AWS::Partition}:geo-routes:${AWS::Region}::provider/default
           - Sid: GeminiKey
             Effect: Allow
@@ -145,6 +145,16 @@ Resources:
                   - !Sub
                     - arn:${AWS::Partition}:s3:::${Bucket}/raw/*
                     - Bucket: { "Fn::ImportValue": !Sub "patangguard-${Stage}-PhotoBucket" }
+              - Sid: BlurredHazardPhotos
+                Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub
+                  - arn:${AWS::Partition}:s3:::${Bucket}/hazards/*
+                  - Bucket: { "Fn::ImportValue": !Sub "patangguard-${Stage}-PhotoBucket" }
+              - Sid: ImageJobs
+                Effect: Allow
+                Action: sqs:SendMessage
+                Resource: !Sub arn:${AWS::Partition}:sqs:${AWS::Region}:${AWS::AccountId}:patangguard-${Stage}-image
 
   WorkerRole:
     Type: AWS::IAM::Role
@@ -169,6 +179,24 @@ Resources:
                 Effect: Allow
                 Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:ChangeMessageVisibility, sqs:GetQueueAttributes]
                 Resource: { "Fn::ImportValue": !Sub "patangguard-${Stage}-OfferQueueArn" }
+              - Sid: ImageQueue
+                Effect: Allow
+                Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:ChangeMessageVisibility, sqs:GetQueueAttributes]
+                Resource: !Sub arn:${AWS::Partition}:sqs:${AWS::Region}:${AWS::AccountId}:patangguard-${Stage}-image
+              - Sid: HazardPhotos
+                Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+                Resource:
+                  - !Sub
+                    - arn:${AWS::Partition}:s3:::${Bucket}/raw/*
+                    - Bucket: { "Fn::ImportValue": !Sub "patangguard-${Stage}-PhotoBucket" }
+                  - !Sub
+                    - arn:${AWS::Partition}:s3:::${Bucket}/hazards/*
+                    - Bucket: { "Fn::ImportValue": !Sub "patangguard-${Stage}-PhotoBucket" }
+              - Sid: FaceDetection
+                Effect: Allow
+                Action: rekognition:DetectFaces
+                Resource: "*" # DetectFaces on image bytes has no resource to scope to
               - Sid: FirebaseServiceAccount
                 Effect: Allow
                 Action: secretsmanager:GetSecretValue

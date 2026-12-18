@@ -4,6 +4,7 @@ import { randomUUID, timingSafeEqual } from "node:crypto";
 import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
 import { z } from "zod";
 import type { CaseService } from "./domain/caseService.js";
+import type { HazardService } from "./domain/hazardService.js";
 import { AppError } from "./domain/errors.js";
 import type { UserRecord } from "./domain/types.js";
 import { indianMobile, ProfileInput, type UserService } from "./domain/userService.js";
@@ -15,6 +16,7 @@ export type TokenVerifier = (token: string) => Promise<{ sub: string; email?: st
 
 export interface AppDeps {
   cases: CaseService;
+  hazards: HazardService;
   usersSvc: UserService;
   users: UserStore;
   links: ShortLinkStore;
@@ -45,7 +47,7 @@ const ReportBody = z.object({
 });
 const PhotoKeys = z.object({ photoKeys: z.array(z.string()).min(1).max(3) });
 const UploadBody = z.object({
-  purpose: z.enum(["case", "profile"]),
+  purpose: z.enum(["case", "profile", "hazard"]),
   contentType: z.enum(Object.keys(CONTENT_TYPES) as [keyof typeof CONTENT_TYPES]),
 });
 const DutyBody = z.object({ onDuty: z.boolean(), lat: z.number().optional(), lng: z.number().optional() });
@@ -53,6 +55,16 @@ const VerifyBody = z.object({ approve: z.boolean() });
 const DestinationBody = z.object({ centreId: z.string().min(1) });
 const FcmBody = z.object({ token: z.string().min(20).max(4096) });
 const IdParam = z.object({ id: z.string().uuid() });
+const Point = z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) });
+const HazardBody = Point.extend({ photoKey: z.string(), phone: indianMobile.optional() });
+const ClearBody = Point.extend({ photoKey: z.string() });
+const RouteBody = z.object({ from: Point, to: Point });
+const BBox = z.object({
+  bbox: z
+    .string()
+    .transform((s) => s.split(",").map(Number))
+    .pipe(z.tuple([z.number(), z.number(), z.number(), z.number()])),
+});
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -148,7 +160,9 @@ export async function buildApp(d: AppDeps): Promise<FastifyInstance> {
   app.post("/v1/uploads", strict, async (req) => {
     const body = UploadBody.parse(req.body);
     if (body.purpose === "profile") await authed(req);
-    const key = `${body.purpose === "case" ? "cases" : "profiles"}/${randomUUID()}.${CONTENT_TYPES[body.contentType]}`;
+    // Hazard photos land in raw/ until the worker has blurred faces; raw/ is never served.
+    const prefix = { case: "cases", profile: "profiles", hazard: "raw" }[body.purpose];
+    const key = `${prefix}/${randomUUID()}.${CONTENT_TYPES[body.contentType]}`;
     const post = await d.photos.presignUpload(key, body.contentType, MAX_PHOTO_BYTES);
     return { key, ...post };
   });
@@ -172,6 +186,34 @@ export async function buildApp(d: AppDeps): Promise<FastifyInstance> {
   app.post("/v1/cases/:id/cancel", normal, async (req) => {
     const { id } = IdParam.parse(req.params);
     return d.cases.cancelByFinder(id, finderToken(req));
+  });
+
+  // ---------- Road manja hazards (public) ----------
+
+  app.post("/v1/hazards", strict, async (req, reply) => {
+    const b = HazardBody.parse(req.body);
+    // Signed-in users are identified by their token; anyone else must give a phone number.
+    let userId: string | undefined;
+    if (req.headers.authorization) {
+      await authed(req);
+      userId = req.auth!.sub;
+    }
+    const out = await d.hazards.report({ lat: b.lat, lng: b.lng, rawKey: b.photoKey, userId, phone: b.phone });
+    return reply.status(out.merged ? 200 : 201).send(out);
+  });
+
+  app.get("/v1/hazards", normal, async (req) => ({ hazards: await d.hazards.inBox(BBox.parse(req.query).bbox) }));
+  app.get("/v1/hazards/:id", normal, async (req) => d.hazards.get(IdParam.parse(req.params).id));
+  app.get("/v1/hazards/:id/photo", normal, async (req, reply) => {
+    const { id } = IdParam.parse(req.params);
+    const { which } = z.object({ which: z.enum(["before", "after"]).default("before") }).parse(req.query);
+    return reply.redirect(await d.hazards.photoUrl(id, which), 302);
+  });
+
+  // Amazon Location calls cost money, so routing has its own tighter limit.
+  app.post("/v1/route", { config: { rateLimit: { max: 30, timeWindow: "10 minutes" } } }, async (req) => {
+    const b = RouteBody.parse(req.body);
+    return d.hazards.route(b.from, b.to);
   });
 
   // ---------- Signed-in users ----------
@@ -212,6 +254,18 @@ export async function buildApp(d: AppDeps): Promise<FastifyInstance> {
     action("release", (u, id) => d.cases.release(u, id));
 
     r.get("/v1/clinic/inbox", normal, async (req) => ({ cases: await d.cases.clinicInbox(await me(req)) }));
+
+    r.post("/v1/hazards/:id/clear", strict, async (req) => {
+      const b = ClearBody.parse(req.body);
+      return d.hazards.requestClear(await me(req), IdParam.parse(req.params).id, { lat: b.lat, lng: b.lng, rawKey: b.photoKey });
+    });
+
+    r.get("/v1/admin/hazards", normal, async (req) => ({ hazards: await d.hazards.pendingReviews(await me(req)) }));
+    r.post("/v1/admin/hazards/:id/review", normal, async (req) => {
+      const { cleared } = z.object({ cleared: z.boolean() }).parse(req.body);
+      return d.hazards.review(await me(req), IdParam.parse(req.params).id, cleared);
+    });
+    r.post("/v1/admin/hazards/:id/remove", normal, async (req) => d.hazards.remove(await me(req), IdParam.parse(req.params).id));
 
     r.get("/v1/admin/pending", normal, async (req) => ({ users: await d.usersSvc.pending(req.auth!.sub) }));
     r.post("/v1/admin/users/:userId/verify", normal, async (req) => {

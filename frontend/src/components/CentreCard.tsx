@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { displayName, type Centre } from "../lib/centres";
 import { waUrl } from "../lib/whatsapp";
 
@@ -75,6 +76,9 @@ export function CentreCard({ centre: c, whatsappText, km, onClose }: Props) {
             💬 {t("centre.whatsapp")}
           </a>
         )}
+        <Link className="btn" to={`/route?lat=${c.lat}&lng=${c.lng}&name=${encodeURIComponent(name)}`}>
+          🧭 {t("centre.navigate")}
+        </Link>
         <a className="btn" href={gmaps} target="_blank" rel="noopener noreferrer">
           🗺️ {t("centre.googleMaps")}
         </a>

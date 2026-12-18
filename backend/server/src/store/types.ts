@@ -1,4 +1,4 @@
-import type { CaseEvent, CaseRecord, CaseStatus, UserRecord } from "../domain/types.js";
+import type { CaseEvent, CaseRecord, CaseStatus, HazardRecord, HazardStatus, UserRecord } from "../domain/types.js";
 
 export type AcceptResult = { ok: true; case: CaseRecord } | { ok: false; reason: "taken" | "busy" };
 
@@ -42,4 +42,14 @@ export interface UserStore {
 export interface ShortLinkStore {
   create(shortId: string, s3Key: string, ttlSeconds: number): Promise<void>;
   get(shortId: string): Promise<{ s3Key: string } | null>;
+}
+
+export interface HazardStore {
+  create(h: HazardRecord): Promise<void>;
+  get(hazardId: string): Promise<HazardRecord | null>;
+  /** Hazards in these geohash-5 cells, including expired ones (callers filter on expiresAt). */
+  inCells(cells: string[]): Promise<HazardRecord[]>;
+  /** Updates fields only if the hazard is currently in one of `onlyIn`. Returns null if it wasn't. */
+  update(hazardId: string, patch: Partial<HazardRecord>, onlyIn: HazardStatus[], remove?: (keyof HazardRecord)[]): Promise<HazardRecord | null>;
+  withStatus(status: HazardStatus): Promise<HazardRecord[]>;
 }

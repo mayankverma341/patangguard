@@ -8,8 +8,8 @@ import {
   TransactWriteCommand,
   UpdateCommand,
 } from "@aws-sdk/lib-dynamodb";
-import type { CaseEvent, CaseRecord, CaseStatus, UserRecord } from "../domain/types.js";
-import type { AcceptResult, CaseStore, ShortLinkStore, UserStore } from "./types.js";
+import type { CaseEvent, CaseRecord, CaseStatus, HazardRecord, HazardStatus, UserRecord } from "../domain/types.js";
+import type { AcceptResult, CaseStore, HazardStore, ShortLinkStore, UserStore } from "./types.js";
 
 export function documentClient(client = new DynamoDBClient({})): DynamoDBDocumentClient {
   return DynamoDBDocumentClient.from(client, { marshallOptions: { removeUndefinedValues: true } });
@@ -395,5 +395,75 @@ export class DynamoShortLinkStore implements ShortLinkStore {
     // TTL deletion can lag by hours; treat expired items as gone.
     if (!item || item.expiresAt < Date.now() / 1000) return null;
     return { s3Key: item.s3Key };
+  }
+}
+
+export class DynamoHazardStore implements HazardStore {
+  constructor(
+    private readonly db: DynamoDBDocumentClient,
+    private readonly table: string,
+  ) {}
+
+  async create(h: HazardRecord): Promise<void> {
+    await this.db.send(new PutCommand({ TableName: this.table, Item: h, ConditionExpression: "attribute_not_exists(hazardId)" }));
+  }
+
+  async get(hazardId: string): Promise<HazardRecord | null> {
+    const out = await this.db.send(new GetCommand({ TableName: this.table, Key: { hazardId }, ConsistentRead: true }));
+    return (out.Item as HazardRecord | undefined) ?? null;
+  }
+
+  async inCells(cells: string[]): Promise<HazardRecord[]> {
+    const results = await Promise.all(
+      cells.map((cell) =>
+        this.db.send(
+          new QueryCommand({
+            TableName: this.table,
+            IndexName: "ByCell",
+            KeyConditionExpression: "cell = :c",
+            ExpressionAttributeValues: { ":c": cell },
+          }),
+        ),
+      ),
+    );
+    return results.flatMap((r) => (r.Items as HazardRecord[]) ?? []);
+  }
+
+  async update(hazardId: string, patch: Partial<HazardRecord>, onlyIn: HazardStatus[], remove: (keyof HazardRecord)[] = []) {
+    const { expr, names, values } = updateParts(patch, remove as string[]);
+    names["#status"] = "status";
+    const keys = onlyIn.map((st, i) => {
+      values[`:in${i}`] = st;
+      return `:in${i}`;
+    });
+    try {
+      const out = await this.db.send(
+        new UpdateCommand({
+          TableName: this.table,
+          Key: { hazardId },
+          UpdateExpression: expr,
+          ConditionExpression: `attribute_exists(hazardId) AND #status IN (${keys.join(", ")})`,
+          ExpressionAttributeNames: names,
+          ExpressionAttributeValues: values,
+          ReturnValues: "ALL_NEW",
+        }),
+      );
+      return out.Attributes as HazardRecord;
+    } catch (err) {
+      if ((err as Error).name === "ConditionalCheckFailedException") return null;
+      throw err;
+    }
+  }
+
+  async withStatus(status: HazardStatus): Promise<HazardRecord[]> {
+    const out = await this.db.send(
+      new ScanCommand({
+        TableName: this.table,
+        FilterExpression: "#s = :s",
+        ExpressionAttributeNames: { "#s": "status" },
+        ExpressionAttributeValues: { ":s": status },
+      }),
+    );
+    return (out.Items as HazardRecord[]) ?? [];
   }
 }

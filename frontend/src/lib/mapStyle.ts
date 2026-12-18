@@ -1,4 +1,8 @@
-import type { StyleSpecification } from "maplibre-gl";
+import { setWorkerUrl, type StyleSpecification } from "maplibre-gl";
+// MapLibre 6 loads its worker relative to its own file, which bundling moves. Point it at Vite's copy.
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+
+setWorkerUrl(workerUrl);
 
 /**
  * Amazon Location Service (Maps v2) when an API key is configured.
@@ -31,3 +35,8 @@ export const LAYER_COLOURS = {
   collection: "#2563eb",
   controlRoom: "#7c3aed",
 } as const;
+
+export const HAZARD_COLOUR = "#e11d48";
+
+/** About 30 m on the ground at Gujarat's latitude, but never smaller than 6 px so it stays visible. */
+export const HAZARD_RADIUS = ["interpolate", ["exponential", 2], ["zoom"], 8, 6, 15, 8, 18, 55] as const;

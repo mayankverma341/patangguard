@@ -76,7 +76,7 @@ export interface FinderStatus {
 }
 
 /** Uploads one photo straight to S3 with a presigned POST. Returns the object key. */
-export async function uploadPhoto(file: Blob, purpose: "case" | "profile" = "case"): Promise<string> {
+export async function uploadPhoto(file: Blob, purpose: "case" | "profile" | "hazard" = "case"): Promise<string> {
   const contentType = (["image/jpeg", "image/png", "image/webp"].includes(file.type) ? file.type : "image/jpeg") as string;
   const p = await call<{ key: string; url: string; fields: Record<string, string> }>("POST", "/v1/uploads", {
     body: { purpose, contentType },
@@ -175,3 +175,44 @@ export const clinicInbox = () => call<{ cases: CaseView[] }>("GET", "/v1/clinic/
 export const pendingUsers = () => call<{ users: Me[] }>("GET", "/v1/admin/pending", { auth: true });
 export const verifyUser = (userId: string, approve: boolean) =>
   call<{ user: Me }>("POST", `/v1/admin/users/${encodeURIComponent(userId)}/verify`, { body: { approve }, auth: true });
+
+// ---------- Road manja hazards ----------
+
+export interface Hazard {
+  hazardId: string;
+  lat: number;
+  lng: number;
+  status: "active" | "clear_pending" | "cleared" | "removed";
+  reportCount: number;
+  createdAt: string;
+  lastReportedAt: string;
+  expiresAt: number;
+  hasPhoto: boolean;
+  hasClearPhoto: boolean;
+}
+
+/** Signed-in users are identified by their token; others must give a phone number. */
+export async function reportHazard(body: { lat: number; lng: number; photoKey: string; phone?: string }) {
+  const signedIn = Boolean(await idToken());
+  return call<{ hazard: Hazard; merged: boolean }>("POST", "/v1/hazards", { body, auth: signedIn });
+}
+export const listHazards = (bbox: [number, number, number, number]) =>
+  call<{ hazards: Hazard[] }>("GET", `/v1/hazards?bbox=${bbox.map((n) => n.toFixed(5)).join(",")}`);
+export const getHazard = (id: string) => call<Hazard>("GET", `/v1/hazards/${id}`);
+export const hazardPhotoUrl = (id: string, which: "before" | "after" = "before") => `${config.apiUrl}/v1/hazards/${id}/photo?which=${which}`;
+export const clearHazard = (id: string, body: { lat: number; lng: number; photoKey: string }) =>
+  call<Hazard>("POST", `/v1/hazards/${id}/clear`, { body, auth: true });
+
+export interface RouteResult {
+  line: [number, number][];
+  seconds: number | null;
+  meters: number | null;
+  avoided: number;
+  hazards: Hazard[];
+}
+export const getRoute = (from: { lat: number; lng: number }, to: { lat: number; lng: number }) =>
+  call<RouteResult>("POST", "/v1/route", { body: { from, to } });
+
+export const hazardReviews = () => call<{ hazards: Hazard[] }>("GET", "/v1/admin/hazards", { auth: true });
+export const reviewHazard = (id: string, cleared: boolean) => call<Hazard>("POST", `/v1/admin/hazards/${id}/review`, { body: { cleared }, auth: true });
+export const removeHazard = (id: string) => call<Hazard>("POST", `/v1/admin/hazards/${id}/remove`, { auth: true });

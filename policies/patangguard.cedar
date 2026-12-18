@@ -54,7 +54,13 @@ when {
   resource.status == "treated" && resource.hasVetSignoff
 };
 
+// ---------- Road manja hazards ----------
+
+// Any signed-in user can ask to clear a report (the server also checks they are within 50 m).
+permit (principal, action == Action::"ClearHazard", resource)
+when { principal.verified };
+
 // ---------- Admin ----------
 
-permit (principal, action in [Action::"VerifyUser", Action::"ListPendingUsers"], resource)
+permit (principal, action in [Action::"VerifyUser", Action::"ListPendingUsers", Action::"ReviewHazard"], resource)
 when { principal.role == "admin" };

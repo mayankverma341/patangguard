@@ -4,12 +4,15 @@ import { buildApp } from "./app.js";
 import { CedarAuthorizer } from "./authz/cedar.js";
 import { loadConfig } from "./config.js";
 import { CaseService } from "./domain/caseService.js";
+import { HazardService } from "./domain/hazardService.js";
 import { loadCentres } from "./domain/centres.js";
 import { UserService } from "./domain/userService.js";
-import { LocationRoutes, S3Photos, StepFunctionsWorkflow } from "./services/aws.js";
+import { LocationRoutes, S3Photos, SqsQueue, StepFunctionsWorkflow } from "./services/aws.js";
 import { FcmPush, LogPush } from "./services/fcm.js";
-import { DynamoCaseStore, DynamoShortLinkStore, DynamoUserStore, documentClient } from "./store/dynamo.js";
+import { RekognitionFaces } from "./services/rekognition.js";
+import { DynamoCaseStore, DynamoHazardStore, DynamoShortLinkStore, DynamoUserStore, documentClient } from "./store/dynamo.js";
 import { CaseWorker } from "./worker/caseWorker.js";
+import { ImageWorker } from "./worker/imageWorker.js";
 import { pollQueue } from "./worker/poller.js";
 
 /** One image, two roles: `node dist/src/main.js api` or `node dist/src/main.js worker`. */
@@ -21,6 +24,7 @@ async function main() {
   const users = new DynamoUserStore(db, cfg.USERS_TABLE);
   const cases = new DynamoCaseStore(db, cfg.CASES_TABLE, cfg.CASE_EVENTS_TABLE).withUsersTable(cfg.USERS_TABLE);
   const links = new DynamoShortLinkStore(db, cfg.SHORT_LINKS_TABLE);
+  const hazardStore = new DynamoHazardStore(db, cfg.HAZARDS_TABLE);
   const photos = new S3Photos(cfg.PHOTO_BUCKET);
   const workflow = new StepFunctionsWorkflow(cfg.CASE_STATE_MACHINE_ARN);
   const routes = new LocationRoutes(cfg.ROUTES_ENABLED);
@@ -42,13 +46,25 @@ async function main() {
     demoTimeFactor: cfg.DEMO_TIME_FACTOR,
   });
 
+  const hazards = new HazardService({
+    hazards: hazardStore,
+    photos,
+    imageQueue: new SqsQueue(cfg.IMAGE_QUEUE_URL),
+    routes,
+    authz,
+  });
+
   if (mode === "worker") {
     const push = cfg.FIREBASE_SECRET_ARN ? await FcmPush.create(cfg.FIREBASE_SECRET_ARN, cfg.APP_URL) : new LogPush();
     const worker = new CaseWorker({ cases, users, workflow, push, routes, service });
     const stop = new AbortController();
     for (const sig of ["SIGTERM", "SIGINT"] as const) process.on(sig, () => stop.abort());
-    console.info(`[worker] polling ${cfg.OFFER_QUEUE_URL} (AI: ${ai.provider}, push: ${push.constructor.name})`);
-    await pollQueue(cfg.OFFER_QUEUE_URL, (m) => worker.handle(m), { signal: stop.signal });
+    const images = new ImageWorker({ hazards: hazardStore, photos, faces: new RekognitionFaces(), ai });
+    console.info(`[worker] polling offer and image queues (AI: ${ai.provider}, push: ${push.constructor.name})`);
+    await Promise.all([
+      pollQueue(cfg.OFFER_QUEUE_URL, (m) => worker.handle(m), { signal: stop.signal }),
+      cfg.IMAGE_QUEUE_URL ? pollQueue(cfg.IMAGE_QUEUE_URL, (m) => images.handle(m), { signal: stop.signal }) : Promise.resolve(),
+    ]);
     return;
   }
 
@@ -59,6 +75,7 @@ async function main() {
   });
   const app = await buildApp({
     cases: service,
+    hazards,
     usersSvc: new UserService(users, authz, centres, cfg.ADMIN_USER_IDS),
     users,
     links,

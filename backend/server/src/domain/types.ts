@@ -115,3 +115,47 @@ export function offerView(c: CaseRecord) {
     createdAt: c.createdAt,
   };
 }
+
+export type HazardStatus = "active" | "clear_pending" | "cleared" | "removed";
+
+/** A kite string reported across or along a road. Shown for 24 hours unless cleared sooner. */
+export interface HazardRecord {
+  hazardId: string;
+  /** geohash-5 cell, key of the ByCell index. */
+  cell: string;
+  lat: number;
+  lng: number;
+  status: HazardStatus;
+  /** Unblurred upload under raw/. Deleted as soon as the blurred copy exists. */
+  rawKey?: string;
+  /** Face-blurred photo, the only one ever served. */
+  photoKey?: string;
+  reportCount: number;
+  reporterId?: string;
+  reporterPhone?: string;
+  createdAt: string;
+  lastReportedAt: string;
+  /** Epoch seconds. DynamoDB TTL attribute; reads also filter on it because TTL deletion lags. */
+  expiresAt: number;
+  clearRawKey?: string;
+  clearPhotoKey?: string;
+  clearedBy?: string;
+  clearRequestedAt?: string;
+  aiResult?: unknown;
+  reviewedBy?: string;
+}
+
+export function hazardView(h: HazardRecord) {
+  return {
+    hazardId: h.hazardId,
+    lat: h.lat,
+    lng: h.lng,
+    status: h.status,
+    reportCount: h.reportCount,
+    createdAt: h.createdAt,
+    lastReportedAt: h.lastReportedAt,
+    expiresAt: h.expiresAt,
+    hasPhoto: Boolean(h.photoKey),
+    hasClearPhoto: Boolean(h.clearPhotoKey),
+  };
+}

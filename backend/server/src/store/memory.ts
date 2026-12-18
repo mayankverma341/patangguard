@@ -1,5 +1,5 @@
-import type { CaseEvent, CaseRecord, CaseStatus, UserRecord } from "../domain/types.js";
-import type { AcceptResult, CaseStore, ShortLinkStore, UserStore } from "./types.js";
+import type { CaseEvent, CaseRecord, CaseStatus, HazardRecord, HazardStatus, UserRecord } from "../domain/types.js";
+import type { AcceptResult, CaseStore, HazardStore, ShortLinkStore, UserStore } from "./types.js";
 
 /**
  * In-memory stores with the same conditional semantics as the DynamoDB ones.
@@ -123,5 +123,30 @@ export class MemoryShortLinkStore implements ShortLinkStore {
   async get(shortId: string) {
     const l = this.links.get(shortId);
     return l && l.expiresAt > Date.now() / 1000 ? { s3Key: l.s3Key } : null;
+  }
+}
+
+export class MemoryHazardStore implements HazardStore {
+  readonly hazards = new Map<string, HazardRecord>();
+  async create(h: HazardRecord) {
+    if (this.hazards.has(h.hazardId)) throw new Error("exists");
+    this.hazards.set(h.hazardId, clone(h));
+  }
+  async get(id: string) {
+    const h = this.hazards.get(id);
+    return h ? clone(h) : null;
+  }
+  async inCells(cells: string[]) {
+    return [...this.hazards.values()].filter((h) => cells.includes(h.cell)).map(clone);
+  }
+  async update(id: string, patch: Partial<HazardRecord>, onlyIn: HazardStatus[], remove: (keyof HazardRecord)[] = []) {
+    const h = this.hazards.get(id);
+    if (!h || !onlyIn.includes(h.status)) return null;
+    Object.assign(h, patch);
+    for (const k of remove) delete h[k];
+    return clone(h);
+  }
+  async withStatus(status: HazardStatus) {
+    return [...this.hazards.values()].filter((h) => h.status === status).map(clone);
   }
 }

@@ -1,9 +1,9 @@
-import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { createPresignedPost } from "@aws-sdk/s3-presigned-post";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { SFNClient, SendTaskFailureCommand, SendTaskSuccessCommand, StartExecutionCommand } from "@aws-sdk/client-sfn";
 import { SQSClient, SendMessageCommand } from "@aws-sdk/client-sqs";
-import { CalculateRouteMatrixCommand, GeoRoutesClient } from "@aws-sdk/client-geo-routes";
+import { CalculateRouteMatrixCommand, CalculateRoutesCommand, GeoRoutesClient } from "@aws-sdk/client-geo-routes";
 import type { Photos, Queue, Routes, Workflow } from "./ports.js";
 
 export class StepFunctionsWorkflow implements Workflow {
@@ -74,6 +74,14 @@ export class S3Photos implements Photos {
       throw err;
     }
   }
+
+  async putBytes(key: string, bytes: Uint8Array, contentType: string): Promise<void> {
+    await this.s3.send(new PutObjectCommand({ Bucket: this.bucket, Key: key, Body: bytes, ContentType: contentType }));
+  }
+
+  async delete(key: string): Promise<void> {
+    await this.s3.send(new DeleteObjectCommand({ Bucket: this.bucket, Key: key }));
+  }
 }
 
 export class SqsQueue implements Queue {
@@ -122,5 +130,39 @@ export class LocationRoutes implements Routes {
   async travelSecondsTo(origin: { lat: number; lng: number }, destinations: { lat: number; lng: number }[]) {
     const m = await this.matrix([origin], destinations);
     return m?.[0] ? m[0].map((cell) => cell.Duration ?? null) : null;
+  }
+
+  async route(origin: { lat: number; lng: number }, destination: { lat: number; lng: number }, avoid: [number, number, number, number][]) {
+    if (!this.enabled) return null;
+    try {
+      const out = await this.client.send(
+        new CalculateRoutesCommand({
+          Origin: [origin.lng, origin.lat],
+          Destination: [destination.lng, destination.lat],
+          TravelMode: "Car",
+          DepartNow: true,
+          LegGeometryFormat: "Simple",
+          LegAdditionalFeatures: ["Summary"],
+          ...(avoid.length ? { Avoid: { Areas: avoid.map((b) => ({ Geometry: { BoundingBox: b } })) } } : {}),
+        }),
+      );
+      const r = out.Routes?.[0];
+      if (!r) return null;
+      const line = (r.Legs ?? []).flatMap((l) => (l.Geometry?.LineString ?? []) as [number, number][]);
+      const legs = r.Legs ?? [];
+      const sum = (pick: (l: (typeof legs)[number]) => number | undefined) =>
+        legs.reduce<number | null>((acc, l) => {
+          const v = pick(l);
+          return v === undefined || acc === null ? null : acc + v;
+        }, 0);
+      return {
+        line,
+        seconds: r.Summary?.Duration ?? sum((l) => l.VehicleLegDetails?.Summary?.Overview?.Duration),
+        meters: r.Summary?.Distance ?? sum((l) => l.VehicleLegDetails?.Summary?.Overview?.Distance),
+      };
+    } catch (err) {
+      this.log(`[routes] route failed: ${(err as Error).name}`);
+      return null;
+    }
   }
 }
