@@ -16,7 +16,9 @@ The full design is in [docs/SPEC.md](docs/SPEC.md). Deployment steps are in [doc
 | `scripts/` | Python (uv) data scripts |
 | `contracts/` | JSON Schemas shared by frontend and backend |
 | `infra/` | CloudFormation templates |
-| `backend/server/` | TypeScript (Node 24) API and worker code: AI provider switch, triage rules |
+| `backend/server/` | TypeScript (Node 24) API and worker: Fastify, DynamoDB, Step Functions task tokens, Cedar, FCM, AI provider switch ([README](backend/server/README.md)) |
+| `policies/` | Cedar authorization policies |
+| `infra/statemachine/` | Step Functions definition for a rescue case |
 | `frontend/` | Web app: React 19 + Vite + MapLibre, English and Gujarati, Google sign-in through Cognito |
 | `tests/` | Data checks (`uv run --group dev pytest`) |
 | `docs/frontier-tasks.md` | One-time translation and review jobs for a chat model |

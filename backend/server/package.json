@@ -7,17 +7,38 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "start": "node dist/main.js api",
+    "start:worker": "node dist/main.js worker",
+    "dev:local": "tsx src/devServer.ts"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.1193.0",
+    "@aws-sdk/client-dynamodb": "^3.1193.0",
+    "@aws-sdk/client-geo-routes": "^3.1193.0",
+    "@aws-sdk/client-s3": "^3.1193.0",
     "@aws-sdk/client-secrets-manager": "^3.1193.0",
+    "@aws-sdk/client-sfn": "^3.1193.0",
+    "@aws-sdk/client-sqs": "^3.1193.0",
+    "@aws-sdk/lib-dynamodb": "^3.1193.0",
+    "@aws-sdk/s3-presigned-post": "^3.1193.0",
+    "@aws-sdk/s3-request-presigner": "^3.1193.0",
+    "@cedar-policy/cedar-wasm": "^4.16.0",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/rate-limit": "^11.3.0",
+    "aws-jwt-verify": "^5.2.1",
+    "fastify": "^5.12.10",
+    "firebase-admin": "^14.7.0",
+    "ngeohash": "^0.6.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/ngeohash": "^0.6.8",
     "@types/node": "^26.6.12",
+    "aws-sdk-client-mock": "^4.1.0",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }

@@ -21,3 +21,12 @@ describe("severityFrom", () => {
     expect(severityFrom({ bleeding: "unsure", alert_no_injury: "unsure" })).toBe("yellow");
   });
 });
+
+describe("checklist contract", () => {
+  it("has exactly the question ids the TypeScript type lists", async () => {
+    const { QUESTION_IDS } = await import("../src/triage/severity.js");
+    expect([...QUESTION_IDS].sort()).toEqual(
+      ["alert_no_injury", "bleeding", "cannot_fly", "cannot_stand", "string_on_body", "string_on_wing_or_leg", "unresponsive", "wing_hanging"],
+    );
+  });
+});
