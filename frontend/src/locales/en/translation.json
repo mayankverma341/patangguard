@@ -1,0 +1,85 @@
+{
+  "app": {
+    "name": "PatangGuard",
+    "tagline": "Help birds hurt by kite string"
+  },
+  "home": {
+    "foundBird": "Found a bird",
+    "reportManja": "Report manja on road",
+    "goOnDuty": "Go on duty",
+    "goOffDuty": "Go off duty"
+  },
+  "report": {
+    "phoneLabel": "Your mobile number",
+    "phoneHelp": "Only the volunteer who accepts your report will see it.",
+    "phoneInvalid": "Enter a 10-digit mobile number.",
+    "addPhotos": "Add 2–3 photos (optional)",
+    "checklistTitle": "Quick checklist (optional)",
+    "checklistAiNote": "Answers were suggested from your photos. Please check each one.",
+    "answerYes": "Yes",
+    "answerNo": "No",
+    "answerUnsure": "Not sure",
+    "send": "Send report",
+    "savedOffline": "No network. Your report is saved and will be sent automatically.",
+    "routingNote": "Routing priority, not a diagnosis."
+  },
+  "severity": {
+    "red": "Urgent",
+    "yellow": "Needs care",
+    "green": "Mild"
+  },
+  "case": {
+    "waiting": "Alerting volunteers near you…",
+    "noVolunteer": "No volunteer yet. Please call the helpline now.",
+    "accepted": "{{name}} is on the way.",
+    "pickedUp": "The bird has been picked up.",
+    "atClinic": "The bird has reached the centre.",
+    "released": "The bird was treated and released.",
+    "died": "Sadly, the bird could not be saved.",
+    "cancel": "The bird flew away",
+    "accept": "Accept",
+    "alreadyTaken": "Another volunteer already took this bird.",
+    "cantMakeIt": "I can't make it"
+  },
+  "helpline": {
+    "title": "Helplines",
+    "forest": "Forest helpline 1926",
+    "ambulance": "Karuna animal ambulance 1962",
+    "whatsapp": "Karuna Abhiyan WhatsApp 8320002000",
+    "districtControlRoom": "District control rooms"
+  },
+  "centre": {
+    "treatment": "Treatment centre",
+    "collection": "Collection centre",
+    "controlRoom": "Control room",
+    "ownerAH": "Animal Husbandry",
+    "ownerForest": "Forest",
+    "ownerNGO": "NGO / Private",
+    "vetsListed_one": "{{count}} vet listed",
+    "vetsListed_other": "{{count}} vets listed",
+    "noVetListed": "No vet listed",
+    "taluka": "Taluka",
+    "district": "District",
+    "contactPerson": "Contact person",
+    "call": "Call {{number}}",
+    "whatsapp": "WhatsApp",
+    "navigate": "Navigate (avoids manja)",
+    "googleMaps": "Open in Google Maps",
+    "callFirst": "Call before you go. If a centre doesn't answer, call 1926."
+  },
+  "hazard": {
+    "reported": "Manja reported {{time}}",
+    "noneReported": "No manja reported here",
+    "clear": "String removed? Take an after-photo",
+    "tooFar": "Move within 50 m of the report to clear it.",
+    "clearPending": "Thanks. An admin will confirm it's clear."
+  },
+  "dos": {
+    "title": "Do",
+    "dontTitle": "Don't"
+  },
+  "demo": {
+    "banner": "Demo mode: timers run 10× faster",
+    "account": "Demo account"
+  }
+}

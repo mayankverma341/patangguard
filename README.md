@@ -16,8 +16,10 @@ The full design is in [docs/SPEC.md](docs/SPEC.md). Deployment steps are in [doc
 | `scripts/` | Python (uv) data scripts |
 | `contracts/` | JSON Schemas shared by frontend and backend |
 | `infra/` | CloudFormation templates |
-| `frontend/` | Web app (React + Vite), coming next |
+| `backend/server/` | TypeScript (Node 24) API and worker code: AI provider switch, triage rules |
+| `frontend/` | Web app (React + Vite); English UI strings so far |
 | `tests/` | Data checks (`uv run --group dev pytest`) |
+| `docs/frontier-tasks.md` | One-time translation and review jobs for a chat model |
 
 ## Data sources
 
@@ -29,12 +31,16 @@ The full design is in [docs/SPEC.md](docs/SPEC.md). Deployment steps are in [doc
 | Do's and Don'ts | Official Karuna Abhiyan guidance | |
 | Helplines 1926, 1962, 8320002000 | Official Gujarat government sites | |
 
+## AI
+
+Photo checks (checklist pre-fill, "string removed" check) and the one-time English transliteration of centre names go through a single provider switch, `AI_PROVIDER = gemini | bedrock | off`. We built for Amazon Bedrock (Nova Lite), but our AWS account's Bedrock on-demand quotas are 0, so the deployed app uses the Gemini API. Switching back is one setting. AI only suggests: severity comes from fixed rules on answers the finder confirms, and any AI failure falls back to the manual path. Only bird photos and face-blurred road photos are sent to the provider.
+
 ## What's real and what's demo
 
 | Real | Demo (labelled on screen) |
 |---|---|
 | Centre data, helplines, Do's/Don'ts | Volunteer and clinic accounts are team test logins marked "Demo account" |
-| The full pipeline: push alerts, conditional accept, Step Functions reassignment, Cedar checks, face blur, Nova checks, routing around hazards | Hazard reports in the video are staged by the team |
+| The full pipeline: push alerts, conditional accept, Step Functions reassignment, Cedar checks, face blur, AI photo checks, routing around hazards | Hazard reports in the video are staged by the team |
 | Bird photos taken live on a phone | Timers run 10× faster in demo mode |
 
 Centre capacity, vet duty status and opening hours are **not** shown or simulated, because that data doesn't exist. The app asks people to call first.
