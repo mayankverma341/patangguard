@@ -9,6 +9,8 @@ import { config } from "./config";
 import { Header } from "./components/Header";
 import "./i18n";
 import { flushQueue } from "./lib/offlineQueue";
+import { enablePush, pushPermission } from "./lib/push";
+import { handleNotificationTaps, isNative, routeExternalLinks } from "./native";
 import { Admin } from "./pages/Admin";
 import { AuthCallback } from "./pages/AuthCallback";
 import { ClearHazard } from "./pages/ClearHazard";
@@ -38,6 +40,15 @@ function Layout() {
     return () => window.removeEventListener("online", flush);
   }, [navigate]);
 
+  // Android app: open rescue links from notifications, and refresh this install's push token.
+  useEffect(() => {
+    if (!isNative) return;
+    let stop = () => {};
+    void handleNotificationTaps((p) => void navigate(p)).then((s) => (stop = s));
+    if (pushPermission() === "granted") void enablePush();
+    return () => stop();
+  }, [navigate]);
+
   return (
     <>
       {config.demoMode && <div className="demo-banner">{t("demo.banner")}</div>}
@@ -46,6 +57,8 @@ function Layout() {
     </>
   );
 }
+
+routeExternalLinks();
 
 const router = createBrowserRouter([
   {

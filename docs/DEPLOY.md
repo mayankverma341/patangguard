@@ -261,6 +261,85 @@ kubectl -n patangguard rollout status deployment/api
 kubectl -n patangguard logs deployment/worker   # "[worker] polling offer and image queues …"
 ```
 
+## 10. Android app
+
+The app is the same web UI inside Tauri 2, with Kotlin for push notifications. Sign-in opens Google in the
+system browser and comes back to the app through the `patangguard://auth/callback` deep link.
+
+### 10.1 Allow the app's origins (once)
+
+The Android WebView's origin is `http://tauri.localhost`. Re-deploy the core stack with the app added to the
+sign-in redirects, photo-upload origins and maps-key pages:
+
+```powershell
+aws cloudformation deploy --region ap-south-1 `
+  --stack-name patangguard-dev-core `
+  --template-file infra/cloudformation/core.yaml `
+  --parameter-overrides `
+    Stage=dev `
+    GoogleClientId=276061055190-s8ipt8e211ckptqfbm84mrfcurfirplu.apps.googleusercontent.com `
+    GoogleClientSecretArn=arn:aws:secretsmanager:ap-south-1:632948245408:secret:google-oauth-client-secret-l5MUO8 `
+    CognitoDomainPrefix=patangguard-dev `
+    "CallbackUrls=http://localhost:5173/auth/callback,patangguard://auth/callback" `
+    "LogoutUrls=http://localhost:5173/,patangguard://signed-out" `
+    "WebOrigins=http://localhost:5173,http://tauri.localhost" `
+    "MapReferers=http://localhost:5173/*,http://tauri.localhost/*"
+```
+
+`infra/k8s/config.env` now has the CloudFront `PUBLIC_API_URL` and `http://tauri.localhost` in `CORS_ORIGINS`.
+Apply it (the pods restart on their own):
+
+```powershell
+kubectl apply -k infra/k8s
+```
+
+### 10.2 GitHub secrets for the APK build
+
+Repo → Settings → Secrets and variables → Actions → New repository secret. PowerShell copies a file as base64:
+`[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\path\file")) | Set-Clipboard`
+
+| Secret | Value |
+|---|---|
+| `GOOGLE_SERVICES_JSON_B64` | base64 of `google-services.json` (Firebase console → Project settings → Android app) |
+| `ANDROID_KEYSTORE_B64` | base64 of your release keystore (the one whose SHA-1 is `1A:26:12:…:36:98`) |
+| `ANDROID_KEYSTORE_PASSWORD` | keystore password |
+| `ANDROID_KEY_ALIAS` | key alias in that keystore |
+| `ANDROID_KEY_PASSWORD` | key password |
+| `LOCATION_MAPS_API_KEY` | output of `aws location describe-key --region ap-south-1 --key-name patangguard-dev-maps --query Key --output text` |
+
+The APK must be signed with that keystore: the Firebase Android key is restricted to its SHA-1, so push
+notifications only work in an APK signed with it.
+
+### 10.3 Build and publish
+
+- Test build: Actions → **Android APK** → **Run workflow**. The APK is attached to the run as an artifact.
+- Release: `git tag v0.1.0; git push origin v0.1.0`. The workflow also creates a GitHub Release with the APK.
+
+Install on a phone: open the release page in Chrome on the phone, download the APK, allow "Install unknown apps"
+for Chrome when asked.
+
+### 10.4 Building on your own machine (optional)
+
+Needs JDK 21, Android SDK with `platforms;android-37.0`, `build-tools;35.0.0` and `ndk;27.2.12479018`, Rust with
+the `aarch64-linux-android` target, and Node 24. Copy `google-services.json` into
+`apps/android-tauri/src-tauri/gen/android/app/`, create `apps/android-tauri/src-tauri/gen/android/keystore.properties`:
+
+```properties
+storeFile=C:\\path\\to\\release.jks
+storePassword=…
+keyAlias=…
+keyPassword=…
+```
+
+then:
+
+```powershell
+cd apps/android-tauri
+npm ci; npm ci --prefix ../../frontend
+$env:NDK_HOME = "$env:ANDROID_HOME\ndk\27.2.12479018"
+npx tauri android build --apk --target aarch64
+```
+
 ## 9. Tear down (after judging)
 
 Delete the Ingress first so the ALB is removed, then the stacks, then the cluster:

@@ -1,0 +1,3 @@
+[default]
+description = "Push token and notification taps for the PatangGuard app"
+permissions = ["allow-get-push-token", "allow-take-launch-link"]

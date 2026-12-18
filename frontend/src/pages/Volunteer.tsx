@@ -4,20 +4,13 @@ import { Link } from "react-router";
 import { signInWithGoogle } from "../auth";
 import { setDuty } from "../lib/api";
 import { enablePush, pushPermission } from "../lib/push";
+import { getPosition } from "../native";
 import { useMe } from "../lib/useMe";
 
 /** How often the app refreshes the volunteer's position while on duty and the page is open. */
 const POSITION_EVERY_MS = 5 * 60 * 1000;
 
-function currentPosition(): Promise<{ lat: number; lng: number }> {
-  return new Promise((resolve, reject) =>
-    navigator.geolocation.getCurrentPosition(
-      (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude }),
-      reject,
-      { enableHighAccuracy: true, timeout: 15_000, maximumAge: 60_000 },
-    ),
-  );
-}
+const currentPosition = () => getPosition().then(({ lat, lng }) => ({ lat, lng }));
 
 export function Volunteer() {
   const { t } = useTranslation();
