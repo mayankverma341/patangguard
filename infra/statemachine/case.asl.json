@@ -1,0 +1,127 @@
+{
+  "Comment": "PatangGuard rescue case: offer rounds with growing radius, then pickup and delivery. Reassigns on dropout or timeout. Ends when the clinic marks the bird received. ${OfferQueueUrl} is substituted by CloudFormation.",
+  "StartAt": "Init",
+  "States": {
+    "Init": {
+      "Type": "Pass",
+      "Parameters": { "caseId.$": "$.caseId", "timers.$": "$.timers", "round": 1 },
+      "Next": "OfferRound"
+    },
+    "OfferRound": {
+      "Type": "Task",
+      "Comment": "Worker picks volunteers in this round's radius, sends push offers and stores the token. The accept API completes it.",
+      "Resource": "arn:aws:states:::sqs:sendMessage.waitForTaskToken",
+      "Parameters": {
+        "QueueUrl": "${OfferQueueUrl}",
+        "MessageBody": { "type": "offer_round", "caseId.$": "$.caseId", "round.$": "$.round", "taskToken.$": "$$.Task.Token" }
+      },
+      "TimeoutSecondsPath": "$.timers.offer",
+      "ResultPath": "$.accept",
+      "Next": "WaitPickup",
+      "Catch": [
+        { "ErrorEquals": ["States.Timeout"], "ResultPath": "$.error", "Next": "MoreRounds" },
+        { "ErrorEquals": ["Cancelled", "CaseNotFound"], "ResultPath": "$.error", "Next": "Cancelled" }
+      ]
+    },
+    "MoreRounds": {
+      "Type": "Choice",
+      "Choices": [{ "Variable": "$.round", "NumericLessThan": 3, "Next": "NextRound" }],
+      "Default": "MarkNoVolunteer"
+    },
+    "NextRound": {
+      "Type": "Pass",
+      "Parameters": { "caseId.$": "$.caseId", "timers.$": "$.timers", "round.$": "States.MathAdd($.round, 1)" },
+      "Next": "OfferRound"
+    },
+    "MarkNoVolunteer": {
+      "Type": "Task",
+      "Comment": "Finder's screen switches to 'No volunteer yet, call the helpline now'.",
+      "Resource": "arn:aws:states:::sqs:sendMessage",
+      "Parameters": { "QueueUrl": "${OfferQueueUrl}", "MessageBody": { "type": "no_volunteer", "caseId.$": "$.caseId" } },
+      "ResultPath": null,
+      "Next": "WaitLateAccept"
+    },
+    "WaitLateAccept": {
+      "Type": "Task",
+      "Comment": "Volunteers who were offered the bird can still accept for a while.",
+      "Resource": "arn:aws:states:::sqs:sendMessage.waitForTaskToken",
+      "Parameters": {
+        "QueueUrl": "${OfferQueueUrl}",
+        "MessageBody": { "type": "await", "step": "accept", "caseId.$": "$.caseId", "taskToken.$": "$$.Task.Token" }
+      },
+      "TimeoutSecondsPath": "$.timers.lateAccept",
+      "ResultPath": "$.accept",
+      "Next": "WaitPickup",
+      "Catch": [
+        { "ErrorEquals": ["States.Timeout"], "ResultPath": "$.error", "Next": "Unresolved" },
+        { "ErrorEquals": ["Cancelled", "CaseNotFound"], "ResultPath": "$.error", "Next": "Cancelled" }
+      ]
+    },
+    "WaitPickup": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sqs:sendMessage.waitForTaskToken",
+      "Parameters": {
+        "QueueUrl": "${OfferQueueUrl}",
+        "MessageBody": { "type": "await", "step": "pickup", "caseId.$": "$.caseId", "taskToken.$": "$$.Task.Token" }
+      },
+      "TimeoutSecondsPath": "$.timers.pickup",
+      "ResultPath": "$.pickup",
+      "Next": "WaitDelivery",
+      "Catch": [
+        { "ErrorEquals": ["States.Timeout"], "ResultPath": "$.error", "Next": "ReleaseAfterTimeout" },
+        { "ErrorEquals": ["Dropout"], "ResultPath": "$.error", "Next": "ReleaseAfterDropout" },
+        { "ErrorEquals": ["Cancelled", "CaseNotFound"], "ResultPath": "$.error", "Next": "Cancelled" }
+      ]
+    },
+    "WaitDelivery": {
+      "Type": "Task",
+      "Comment": "Completed when clinic staff mark the bird received.",
+      "Resource": "arn:aws:states:::sqs:sendMessage.waitForTaskToken",
+      "Parameters": {
+        "QueueUrl": "${OfferQueueUrl}",
+        "MessageBody": { "type": "await", "step": "delivery", "caseId.$": "$.caseId", "taskToken.$": "$$.Task.Token" }
+      },
+      "TimeoutSecondsPath": "$.timers.delivery",
+      "ResultPath": "$.delivery",
+      "Next": "Received",
+      "Catch": [
+        { "ErrorEquals": ["States.Timeout"], "ResultPath": "$.error", "Next": "ReleaseAfterTimeout" },
+        { "ErrorEquals": ["Dropout"], "ResultPath": "$.error", "Next": "ReleaseAfterDropout" },
+        { "ErrorEquals": ["Cancelled", "CaseNotFound"], "ResultPath": "$.error", "Next": "Cancelled" }
+      ]
+    },
+    "ReleaseAfterTimeout": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sqs:sendMessage.waitForTaskToken",
+      "Parameters": {
+        "QueueUrl": "${OfferQueueUrl}",
+        "MessageBody": { "type": "release_volunteer", "reason": "timeout", "caseId.$": "$.caseId", "taskToken.$": "$$.Task.Token" }
+      },
+      "TimeoutSeconds": 120,
+      "ResultPath": null,
+      "Next": "RestartOffers",
+      "Catch": [{ "ErrorEquals": ["Cancelled", "CaseNotFound"], "ResultPath": "$.error", "Next": "Cancelled" }]
+    },
+    "ReleaseAfterDropout": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sqs:sendMessage.waitForTaskToken",
+      "Parameters": {
+        "QueueUrl": "${OfferQueueUrl}",
+        "MessageBody": { "type": "release_volunteer", "reason": "dropout", "caseId.$": "$.caseId", "taskToken.$": "$$.Task.Token" }
+      },
+      "TimeoutSeconds": 120,
+      "ResultPath": null,
+      "Next": "RestartOffers",
+      "Catch": [{ "ErrorEquals": ["Cancelled", "CaseNotFound"], "ResultPath": "$.error", "Next": "Cancelled" }]
+    },
+    "RestartOffers": {
+      "Type": "Pass",
+      "Comment": "New offer rounds from the smallest radius, without the volunteer who dropped out.",
+      "Parameters": { "caseId.$": "$.caseId", "timers.$": "$.timers", "round": 1 },
+      "Next": "OfferRound"
+    },
+    "Received": { "Type": "Succeed" },
+    "Unresolved": { "Type": "Succeed", "Comment": "Nobody accepted. The finder was told to call the helpline." },
+    "Cancelled": { "Type": "Succeed" }
+  }
+}
