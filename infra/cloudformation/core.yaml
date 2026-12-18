@@ -279,6 +279,9 @@ Resources:
       KeyName: !Sub patangguard-${Stage}-maps
       Description: Browser key for map tiles only. Routing and places go through the backend with IAM.
       NoExpiry: true
+      # Amazon Location refuses to change the restrictions of a key used in the last 7 days unless forced.
+      # Our changes only add allowed pages, so existing users keep access.
+      ForceUpdate: true
       Restrictions:
         AllowActions:
           - geo-maps:*
