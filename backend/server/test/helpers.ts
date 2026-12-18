@@ -1,13 +1,14 @@
 import { VisionChecker } from "../src/ai/index.js";
 import { CedarAuthorizer } from "../src/authz/cedar.js";
 import { CaseService } from "../src/domain/caseService.js";
+import { HazardService } from "../src/domain/hazardService.js";
 import { loadCentres } from "../src/domain/centres.js";
 import type { UserRecord } from "../src/domain/types.js";
 import { UserService } from "../src/domain/userService.js";
 import { dutyCell } from "../src/lib/geo.js";
 import { LogPush } from "../src/services/fcm.js";
 import type { Photos, Routes, Workflow } from "../src/services/ports.js";
-import { MemoryCaseStore, MemoryShortLinkStore, MemoryUserStore } from "../src/store/memory.js";
+import { MemoryCaseStore, MemoryHazardStore, MemoryShortLinkStore, MemoryUserStore } from "../src/store/memory.js";
 import { CaseWorker } from "../src/worker/caseWorker.js";
 
 export const AHMEDABAD = { lat: 23.0225, lng: 72.5714 };
@@ -28,20 +29,30 @@ export class FakeWorkflow implements Workflow {
   }
 }
 
-export const fakePhotos: Photos = {
+export const fakePhotos: Photos & { store: Map<string, Uint8Array> } = {
+  store: new Map(),
+  async putBytes(key, bytes) {
+    this.store.set(key, bytes);
+  },
+  async delete(key) {
+    this.store.delete(key);
+  },
   async presignUpload(key) {
     return { url: "https://bucket.example/upload", fields: { key } };
   },
   async presignGet(key) {
     return `https://bucket.example/${key}?sig=1`;
   },
-  async getBytes() {
-    return new Uint8Array([1, 2, 3]);
+  async getBytes(key) {
+    return this.store.get(key) ?? new Uint8Array([1, 2, 3]);
   },
 };
 
 /** Straight-line only, like when Amazon Location is unavailable. */
 export const noRoutes: Routes = {
+  async route() {
+    return null;
+  },
   async travelSeconds() {
     return null;
   },
@@ -72,8 +83,17 @@ export function setup() {
     demoTimeFactor: 1,
   });
   const usersSvc = new UserService(users, authz, centres, ["admin-1"]);
+  const hazardStore = new MemoryHazardStore();
+  const imageJobs: Record<string, unknown>[] = [];
+  const hazards = new HazardService({
+    hazards: hazardStore,
+    photos: fakePhotos,
+    imageQueue: { send: async (m) => void imageJobs.push(m) },
+    routes: noRoutes,
+    authz,
+  });
   const worker = new CaseWorker({ cases, users, workflow, push, routes: noRoutes, service, log: () => {} });
-  return { users, cases, links, workflow, push, authz, centres, service, usersSvc, worker };
+  return { users, cases, links, workflow, push, authz, centres, service, usersSvc, worker, hazardStore, hazards, imageJobs };
 }
 
 let n = 0;

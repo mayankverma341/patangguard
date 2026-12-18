@@ -10,6 +10,7 @@ beforeAll(async () => {
   s = setup();
   app = await buildApp({
     cases: s.service,
+    hazards: s.hazards,
     usersSvc: s.usersSvc,
     users: s.users,
     links: s.links,
@@ -104,6 +105,7 @@ describe("origin check", () => {
     const t = setup();
     const guarded = await buildApp({
       cases: t.service,
+      hazards: t.hazards,
       usersSvc: t.usersSvc,
       users: t.users,
       links: t.links,
@@ -124,6 +126,7 @@ describe("origin check", () => {
     const t = setup();
     const proxied = await buildApp({
       cases: t.service,
+      hazards: t.hazards,
       usersSvc: t.usersSvc,
       users: t.users,
       links: t.links,
@@ -148,5 +151,28 @@ describe("origin check", () => {
     }
     expect(codes).toContain(429);
     await proxied.close();
+  });
+});
+
+describe("hazard endpoints", () => {
+  it("accepts a public report with a phone, lists it, and keeps raw photos private", async () => {
+    const up = await app.inject({ method: "POST", url: "/v1/uploads", remoteAddress: "10.1.1.1", payload: { purpose: "hazard", contentType: "image/jpeg" } });
+    const key = up.json().key as string;
+    expect(key).toMatch(/^raw\//);
+    const noPhone = await app.inject({ method: "POST", url: "/v1/hazards", remoteAddress: "10.1.1.1", payload: { lat: 23.03, lng: 72.58, photoKey: key } });
+    expect(noPhone.json().error).toBe("phone_required");
+    const ok = await app.inject({ method: "POST", url: "/v1/hazards", remoteAddress: "10.1.1.1", payload: { lat: 23.03, lng: 72.58, photoKey: key, phone: "9876543210" } });
+    expect(ok.statusCode).toBe(201);
+    const list = await app.inject({ method: "GET", url: "/v1/hazards?bbox=72.57,23.02,72.59,23.04" });
+    expect(list.json().hazards).toHaveLength(1);
+    expect(list.json().hazards[0]).not.toHaveProperty("reporterPhone");
+    // Not blurred yet → no photo is served.
+    const photo = await app.inject({ method: "GET", url: `/v1/hazards/${ok.json().hazard.hazardId}/photo` });
+    expect(photo.statusCode).toBe(404);
+  });
+
+  it("requires sign-in to clear a report", async () => {
+    const r = await app.inject({ method: "POST", url: "/v1/hazards/00000000-0000-4000-8000-000000000000/clear", payload: { lat: 23, lng: 72, photoKey: "raw/x.jpg" } });
+    expect(r.statusCode).toBe(401);
   });
 });

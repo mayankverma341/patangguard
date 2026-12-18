@@ -11,6 +11,20 @@ export interface Photos {
   presignUpload(key: string, contentType: string, maxBytes: number): Promise<{ url: string; fields: Record<string, string> }>;
   presignGet(key: string, seconds: number): Promise<string>;
   getBytes(key: string): Promise<Uint8Array | null>;
+  putBytes(key: string, bytes: Uint8Array, contentType: string): Promise<void>;
+  delete(key: string): Promise<void>;
+}
+
+/** Face boxes as fractions of the image (0–1), like Rekognition's BoundingBox. */
+export interface FaceBox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export interface FaceDetector {
+  detect(jpeg: Uint8Array): Promise<FaceBox[]>;
 }
 
 export interface PushMessage {
@@ -31,6 +45,12 @@ export interface Routes {
   travelSeconds(origins: { lat: number; lng: number }[], destination: { lat: number; lng: number }): Promise<(number | null)[] | null>;
   /** Driving seconds from the origin to each destination. */
   travelSecondsTo(origin: { lat: number; lng: number }, destinations: { lat: number; lng: number }[]): Promise<(number | null)[] | null>;
+  /** A driving route that avoids the given boxes ([minLng, minLat, maxLng, maxLat]), or null if routing is unavailable. */
+  route(
+    origin: { lat: number; lng: number },
+    destination: { lat: number; lng: number },
+    avoid: [number, number, number, number][],
+  ): Promise<{ line: [number, number][]; seconds: number | null; meters: number | null } | null>;
 }
 
 export interface Queue {

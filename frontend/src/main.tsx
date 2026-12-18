@@ -11,12 +11,15 @@ import "./i18n";
 import { flushQueue } from "./lib/offlineQueue";
 import { Admin } from "./pages/Admin";
 import { AuthCallback } from "./pages/AuthCallback";
+import { ClearHazard } from "./pages/ClearHazard";
 import { Clinic } from "./pages/Clinic";
 import { Found } from "./pages/Found";
 import { Home } from "./pages/Home";
 import { Profile } from "./pages/Profile";
+import { ReportHazard } from "./pages/ReportHazard";
 import { ReportStatus } from "./pages/ReportStatus";
 import { Rescue } from "./pages/Rescue";
+import { RoutePage } from "./pages/RoutePage";
 import { Volunteer } from "./pages/Volunteer";
 import "./styles.css";
 
@@ -56,6 +59,9 @@ const router = createBrowserRouter([
       { path: "/clinic", element: <Clinic /> },
       { path: "/admin", element: <Admin /> },
       { path: "/profile", element: <Profile /> },
+      { path: "/hazard/new", element: <ReportHazard /> },
+      { path: "/hazard/:id/clear", element: <ClearHazard /> },
+      { path: "/route", element: <RoutePage /> },
       { path: "/auth/callback", element: <AuthCallback /> },
     ],
   },

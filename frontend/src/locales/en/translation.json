@@ -85,7 +85,35 @@
     "noneReported": "No manja reported here",
     "clear": "String removed? Take an after-photo",
     "tooFar": "Move within 50 m of the report to clear it.",
-    "clearPending": "Thanks. An admin will confirm it's clear."
+    "clearPending": "Thanks. An admin will confirm it's clear.",
+    "reportCount_one": "Reported {{count}} time",
+    "reportCount_other": "Reported {{count}} times",
+    "photoAlt": "Photo of the string (faces blurred)",
+    "beingChecked": "Someone says the string is removed. Checking.",
+    "expiresNote": "Reports disappear after 24 hours unless someone reports the string again.",
+    "gone": "This report is no longer on the map.",
+    "signInToClear": "Sign in to mark a report as removed.",
+    "clearTitle": "Mark the string as removed",
+    "clearHelp": "Stand where the string was and take a photo of the same spot.",
+    "distance": "You are {{metres}} m from the report.",
+    "retake": "Take again",
+    "takeAfterPhoto": "Take the after-photo",
+    "takePhoto": "Take a photo",
+    "checking": "Checking your photo…",
+    "markCleared": "Mark as removed",
+    "cleared": "Thank you! The report is cleared.",
+    "backToMap": "Back to the map",
+    "newTitle": "Report manja on a road",
+    "newHelp": "Take a photo of the string and send it with your location. Riders and volunteers will see it on the map.",
+    "safety": "Stay off the road while you take the photo.",
+    "photo": "Photo",
+    "photoNeeded": "Please add a photo of the string.",
+    "blurNote": "Faces are blurred automatically before anyone sees the photo.",
+    "phoneNote": "Only used if our team needs to ask about this report.",
+    "send": "Send report",
+    "thanks": "Thank you! The string is now on the map.",
+    "thanksMerged": "Thank you! Someone already reported this string; your report keeps it on the map longer.",
+    "profileFirst": "Create your profile first (name and mobile), then try again."
   },
   "dos": {
     "title": "Do",
@@ -102,7 +130,10 @@
     "collection": "Collection centres",
     "controlRoom": "Control rooms",
     "loading": "Loading centres…",
-    "loadFailed": "Couldn't load the centres. Check your connection."
+    "loadFailed": "Couldn't load the centres. Check your connection.",
+    "hazards": "Manja reports",
+    "zoomForManja": "Zoom in to see manja reports.",
+    "manjaNote": "Red rings: kite string reported in the last 24 hours. No ring means nothing has been reported there, not that the road is safe."
   },
   "found": {
     "title": "Keep the bird safe",
@@ -205,7 +236,13 @@
     "reject": "Reject",
     "notListed": "Not in our list",
     "wantsRole": "Wants to be: {{role}}",
-    "call": "Call {{number}}"
+    "call": "Call {{number}}",
+    "hazardsTitle": "Check removed-string photos",
+    "before": "Before",
+    "after": "After",
+    "confirmClear": "Confirm removed",
+    "keepOnMap": "Keep on map",
+    "removeReport": "Delete report"
   },
   "roles": {
     "citizen": "Citizen",
@@ -246,5 +283,14 @@
     "clinic": "Centre",
     "admin": "Admin",
     "profile": "Profile"
+  },
+  "route": {
+    "title": "Route",
+    "loading": "Finding a route that avoids reported manja…",
+    "unavailable": "Route not available right now. Use Google Maps.",
+    "avoided_one": "Avoids {{count}} manja report",
+    "avoided_other": "Avoids {{count}} manja reports",
+    "noneReported": "No manja reported on the way",
+    "googleNote": "Google Maps doesn't know about manja reports. Use it for turn-by-turn directions and watch for the red rings."
   }
 }

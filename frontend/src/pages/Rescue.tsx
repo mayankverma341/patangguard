@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { ApiError, caseAction, getCase, getDestinations, type CaseView, type Destination } from "../lib/api";
 import { displayName, distanceKm } from "../lib/centres";
 import { QUESTIONS } from "../lib/checklist";
 
-const directions = (lat: number, lng: number) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
+const inAppRoute = (lat: number, lng: number, name: string) => `/route?lat=${lat}&lng=${lng}&name=${encodeURIComponent(name)}`;
 
 /** A volunteer's view of one rescue: the offer, then each step until the centre has the bird. */
 export function Rescue() {
@@ -99,9 +99,9 @@ export function Rescue() {
                 📞 {t("rescue.callFinder")}
               </a>
             )}
-            <a className="btn" href={directions(c.lat, c.lng)} target="_blank" rel="noopener noreferrer">
+            <Link className="btn" to={inAppRoute(c.lat, c.lng, c.code)}>
               🧭 {t("rescue.navigateBird")}
-            </a>
+            </Link>
           </div>
           <button className="btn btn-big btn-danger" disabled={busy} onClick={() => void act("picked-up")}>
             {t("rescue.pickedUp")}
@@ -130,9 +130,9 @@ export function Rescue() {
         <section className="card">
           <h2>🏥 {displayName(c.centre, lang)}</h2>
           <div className="button-row">
-            <a className="btn" href={directions(c.centre.lat, c.centre.lng)} target="_blank" rel="noopener noreferrer">
+            <Link className="btn" to={inAppRoute(c.centre.lat, c.centre.lng, displayName(c.centre, lang))}>
               🧭 {t("rescue.navigateCentre")}
-            </a>
+            </Link>
             {c.centre.phones.map((p) => (
               <a key={p} className="btn btn-call" href={`tel:${p}`}>
                 📞 {p}

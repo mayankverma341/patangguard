@@ -13,7 +13,7 @@ export type CaseAction =
   | "MarkDied"
   | "VetSignoff"
   | "ReleaseBird";
-export type UserAction = "GoOnDuty" | "VerifyUser" | "ListPendingUsers";
+export type UserAction = "GoOnDuty" | "VerifyUser" | "ListPendingUsers" | "ClearHazard" | "ReviewHazard";
 
 const loadPolicies = () => readRepoFile("policies/patangguard.cedar");
 
