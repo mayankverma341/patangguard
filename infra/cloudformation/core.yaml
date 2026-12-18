@@ -31,6 +31,11 @@ Parameters:
     Type: CommaDelimitedList
     Default: http://localhost:5173
     Description: Origins allowed to upload photos straight to S3 with presigned URLs.
+  MapReferers:
+    Type: CommaDelimitedList
+    Default: "http://localhost:5173/*"
+    Description: >-
+      Web pages allowed to use the browser maps key (Amplify domain, the Android WebView origin).
 
 Resources:
   # ---------- Encryption ----------
@@ -266,6 +271,20 @@ Resources:
         deadLetterTargetArn: !GetAtt ImageDLQ.Arn
         maxReceiveCount: 3
 
+  # ---------- Maps (browser key, maps only, locked to our web origins) ----------
+  MapsApiKey:
+    Type: AWS::Location::APIKey
+    Properties:
+      KeyName: !Sub patangguard-${Stage}-maps
+      Description: Browser key for map tiles only. Routing and places go through the backend with IAM.
+      NoExpiry: true
+      Restrictions:
+        AllowActions:
+          - geo-maps:*
+        AllowResources:
+          - !Sub arn:${AWS::Partition}:geo-maps:${AWS::Region}::provider/default
+        AllowReferers: !Ref MapReferers
+
   # ---------- Cognito (Google sign-in) ----------
   UserPool:
     Type: AWS::Cognito::UserPool
@@ -356,6 +375,9 @@ Outputs:
     Export: { Name: !Sub "patangguard-${Stage}-OfferQueueArn" }
   ImageQueueUrl:
     Value: !Ref ImageQueue
+  MapsApiKeyName:
+    Description: Read the key value with `aws location describe-key --key-name <this> --query Key`.
+    Value: !Sub patangguard-${Stage}-maps
   UserPoolId:
     Value: !Ref UserPool
   UserPoolClientId:

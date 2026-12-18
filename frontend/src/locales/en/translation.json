@@ -81,5 +81,46 @@
   "demo": {
     "banner": "Demo mode: timers run 10× faster",
     "account": "Demo account"
+  },
+  "map": {
+    "layers": "Map layers",
+    "treatmentVet": "Treatment (vet listed)",
+    "treatmentNoVet": "Treatment (no vet listed)",
+    "collection": "Collection centres",
+    "controlRoom": "Control rooms",
+    "loading": "Loading centres…",
+    "loadFailed": "Couldn't load the centres. Check your connection."
+  },
+  "found": {
+    "title": "Keep the bird safe",
+    "nearest": "Nearest centres",
+    "nearestVet": "Nearest centres with a vet",
+    "locating": "Finding your location…",
+    "locationDenied": "Location is off. Turn it on so we can find centres near you.",
+    "km": "{{km}} km away",
+    "straightLine": "Straight-line distance"
+  },
+  "auth": {
+    "signIn": "Volunteer sign in",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as {{email}}",
+    "signingIn": "Signing you in…",
+    "failed": "Sign-in failed. Please try again."
+  },
+  "lang": {
+    "switchTo": "ગુજરાતી"
+  },
+  "whatsapp": {
+    "found": "Injured bird found",
+    "location": "Location",
+    "severity": "Severity",
+    "photo": "Photo",
+    "case": "Case",
+    "finder": "Finder",
+    "sentFrom": "Sent from PatangGuard"
+  },
+  "common": {
+    "back": "Back",
+    "close": "Close"
   }
 }

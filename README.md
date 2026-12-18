@@ -17,7 +17,7 @@ The full design is in [docs/SPEC.md](docs/SPEC.md). Deployment steps are in [doc
 | `contracts/` | JSON Schemas shared by frontend and backend |
 | `infra/` | CloudFormation templates |
 | `backend/server/` | TypeScript (Node 24) API and worker code: AI provider switch, triage rules |
-| `frontend/` | Web app (React + Vite); English UI strings so far |
+| `frontend/` | Web app: React 19 + Vite + MapLibre, English and Gujarati, Google sign-in through Cognito |
 | `tests/` | Data checks (`uv run --group dev pytest`) |
 | `docs/frontier-tasks.md` | One-time translation and review jobs for a chat model |
 
