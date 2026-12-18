@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { ApiError, caseAction, getCase, getDestinations, type CaseView, type Destination } from "../lib/api";
 import { displayName, distanceKm } from "../lib/centres";
 import { QUESTIONS } from "../lib/checklist";
+import { getPosition } from "../native";
 
 const inAppRoute = (lat: number, lng: number, name: string) => `/route?lat=${lat}&lng=${lng}&name=${encodeURIComponent(name)}`;
 
@@ -28,7 +29,9 @@ export function Rescue() {
 
   useEffect(() => {
     void load();
-    navigator.geolocation?.getCurrentPosition((p) => setHere({ lat: p.coords.latitude, lng: p.coords.longitude }), () => {});
+    void getPosition()
+      .then(({ lat, lng }) => setHere({ lat, lng }))
+      .catch(() => {});
   }, [load]);
 
   // After a reload between "picked up" and choosing a centre, fetch the options again.

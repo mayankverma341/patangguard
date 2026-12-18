@@ -1,0 +1,8 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/schemas/
+# Firebase config for the Android app comes from config/ locally and from a GitHub secret in CI.
+src-tauri/gen/android/app/google-services.json
+*.keystore
+*.jks
+keystore.properties

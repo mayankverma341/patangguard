@@ -1,10 +1,37 @@
-import { GeolocateControl, Map as MlMap, NavigationControl, type GeoJSONSource } from "maplibre-gl";
+import { GeolocateControl, Map as MlMap, NavigationControl, type GeoJSONSource, type IControl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef } from "react";
 import { config, GUJARAT_BOUNDS } from "../config";
 import type { Hazard } from "../lib/api";
 import { layerOf, type Centre, type CentreCollection, type CentreLayer } from "../lib/centres";
 import { HAZARD_COLOUR, HAZARD_RADIUS, LAYER_COLOURS, mapStyle } from "../lib/mapStyle";
+import { getPosition, isNative } from "../native";
+
+/** In the Android app the WebView has no navigator.geolocation; this button uses the native location instead. */
+class NativeLocateControl implements IControl {
+  private el = document.createElement("div");
+  constructor(private readonly onFix: (p: { lat: number; lng: number }) => void) {}
+  onAdd(map: MlMap) {
+    this.el.className = "maplibregl-ctrl maplibregl-ctrl-group";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "maplibregl-ctrl-geolocate";
+    b.title = "My location";
+    b.innerHTML = '<span class="maplibregl-ctrl-icon" aria-hidden="true"></span>';
+    b.onclick = () =>
+      void getPosition()
+        .then((p) => {
+          map.flyTo({ center: [p.lng, p.lat], zoom: 15 });
+          this.onFix(p);
+        })
+        .catch(() => {});
+    this.el.appendChild(b);
+    return this.el;
+  }
+  onRemove() {
+    this.el.remove();
+  }
+}
 
 export type MapLayer = CentreLayer | "hazards";
 
@@ -63,9 +90,13 @@ export function MapView({ fc, byId, visible, hazards = [], onSelect, onSelectHaz
     });
     map.current = m;
     m.addControl(new NavigationControl({ showCompass: false }), "top-right");
-    const geo = new GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: false });
-    m.addControl(geo, "top-right");
-    geo.on("geolocate", (e) => handlers.current.onLocate?.({ lat: e.coords.latitude, lng: e.coords.longitude }));
+    if (isNative) {
+      m.addControl(new NativeLocateControl((p) => handlers.current.onLocate?.(p)), "top-right");
+    } else {
+      const geo = new GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: false });
+      m.addControl(geo, "top-right");
+      geo.on("geolocate", (e) => handlers.current.onLocate?.({ lat: e.coords.latitude, lng: e.coords.longitude }));
+    }
 
     const emitView = () => {
       const b = m.getBounds();

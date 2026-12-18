@@ -1,0 +1,31 @@
+[package]
+name = "patangguard"
+version = "0.1.0"
+description = "PatangGuard: kite-string bird rescue and road manja hazards for Gujarat"
+edition = "2021"
+rust-version = "1.92"
+
+[lib]
+# Android loads the app as a shared library.
+name = "patangguard_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-deep-link = "2"
+tauri-plugin-http = "2"
+tauri-plugin-geolocation = "2"
+tauri-plugin-pgnative = { path = "../plugins/tauri-plugin-pgnative" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

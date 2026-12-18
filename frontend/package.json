@@ -15,6 +15,11 @@
   },
   "dependencies": {
     "@fontsource/noto-sans-gujarati": "^5.3.1",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-deep-link": "^2.6.3",
+    "@tauri-apps/plugin-geolocation": "^2.5.0",
+    "@tauri-apps/plugin-http": "^2.10.0",
+    "@tauri-apps/plugin-opener": "^2.7.3",
     "aws-amplify": "^6.22.3",
     "firebase": "^13.5.1",
     "i18next": "^27.2.15",

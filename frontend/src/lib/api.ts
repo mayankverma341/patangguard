@@ -1,5 +1,7 @@
 import { fetchAuthSession } from "aws-amplify/auth";
 import { config } from "../config";
+import { isNative } from "../native";
+import { nativeIdToken } from "../native/nativeAuth";
 import type { Severity } from "./centres";
 
 export type Answer = "yes" | "no" | "unsure";
@@ -29,6 +31,7 @@ export class ApiError extends Error {
 /** ID token for the API. In local dev against `npm run dev:local`, VITE_DEV_AUTH_USER fakes the sign-in. */
 export async function idToken(): Promise<string | null> {
   if (config.devAuthUser) return `dev:${config.devAuthUser}`;
+  if (isNative) return nativeIdToken();
   try {
     return (await fetchAuthSession()).tokens?.idToken?.toString() ?? null;
   } catch {

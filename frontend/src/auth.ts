@@ -3,11 +3,14 @@ import { fetchUserAttributes, getCurrentUser, signInWithRedirect, signOut } from
 import { Hub } from "aws-amplify/utils";
 import { useEffect, useState } from "react";
 import { config } from "./config";
+import { isNative } from "./native";
+import { currentUser, nativeSignIn, nativeSignOut, onUserChange, startNativeAuth } from "./native/nativeAuth";
 
 export const authConfigured =
   Boolean(config.devAuthUser) || Boolean(config.userPoolId && config.userPoolClientId && config.cognitoDomain);
 
-if (authConfigured && !config.devAuthUser) {
+if (isNative) startNativeAuth();
+else if (authConfigured && !config.devAuthUser) {
   Amplify.configure({
     Auth: {
       Cognito: {
@@ -34,6 +37,7 @@ export interface AuthUser {
 }
 
 async function readUser(): Promise<AuthUser | null> {
+  if (isNative) return currentUser();
   if (config.devAuthUser) return { userId: `dev:${config.devAuthUser}`, email: `${config.devAuthUser}@example.com` };
   try {
     const u = await getCurrentUser();
@@ -52,6 +56,14 @@ export function useAuth(): { user: AuthUser | null | undefined; error: string | 
   useEffect(() => {
     if (!authConfigured) return;
     let live = true;
+    if (isNative) {
+      setUser(currentUser());
+      const stop = onUserChange((u) => live && setUser(u));
+      return () => {
+        live = false;
+        stop();
+      };
+    }
     if (config.devAuthUser) {
       void readUser().then((u) => live && setUser(u));
       return () => {
@@ -74,5 +86,5 @@ export function useAuth(): { user: AuthUser | null | undefined; error: string | 
   return { user, error };
 }
 
-export const signInWithGoogle = () => signInWithRedirect({ provider: "Google" });
-export const signOutUser = () => signOut();
+export const signInWithGoogle = () => (isNative ? nativeSignIn() : signInWithRedirect({ provider: "Google" }));
+export const signOutUser = async () => (isNative ? nativeSignOut() : signOut());

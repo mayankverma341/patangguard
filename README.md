@@ -21,6 +21,7 @@ The full design is in [docs/SPEC.md](docs/SPEC.md). Deployment steps are in [doc
 | `policies/` | Cedar authorization policies |
 | `infra/statemachine/` | Step Functions definition for a rescue case |
 | `frontend/` | Web app: React 19 + Vite + MapLibre, English and Gujarati, Google sign-in through Cognito |
+| `apps/android-tauri/` | Android app: Tauri 2 shell around the web app, Kotlin plugin for FCM push and notification taps, system-browser Google sign-in via deep link |
 | `tests/` | Data checks (`uv run --group dev pytest`) |
 | `docs/frontier-tasks.md` | One-time translation and review jobs for a chat model |
 
