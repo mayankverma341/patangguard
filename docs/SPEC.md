@@ -42,7 +42,7 @@ PatangGuard is a Gujarat-only web and Android app for the Uttarayan season. It d
 
 1. The finder taps **Found a bird**. The app takes GPS and shows the **Do's and Don'ts card** straight away. The text is the official guidance, stored in `data/content/dos_donts.json`. If the network is down, the report is saved in an IndexedDB queue (`idb`, as in JunkSnap) and sent when the connection returns.
 2. The finder enters a mobile number (**required**, 10-digit check, not OTP-verified). Only the volunteer who accepts the case ever sees it.
-3. **Optional:** 2–3 photos and the checklist. Nova Lite looks at the photos and **pre-fills** the checklist answers, and the finder confirms or changes them. **Severity comes only from the fixed rules below**, never from the AI directly.
+3. **Optional:** 2–3 photos and the checklist. The AI provider (section 9.1) looks at the photos and **pre-fills** the checklist answers, and the finder confirms or changes them. **Severity comes only from the fixed rules below**, never from the AI directly.
 4. The case is created and the Step Functions workflow starts. Nearby on-duty volunteers get a push notification showing the severity and distance.
 5. The **helpline card** is visible at every step. If nobody accepts within the time limit, the finder gets a "No volunteer yet, call now" prompt (see 2.3).
 6. A volunteer accepts. Only the first acceptance succeeds (conditional write). The finder sees "Volunteer on the way" with the volunteer's first name.
@@ -110,7 +110,7 @@ Further steps:
 - Map the 7 Gujarati type labels to `kind` (`treatment`, `collection`, `control_room`) and `owner` (`AH`, `Forest`, `NGO`).
 - Read the vet count (`વેટરીનરી ડોકટરો ની સંખ્યા`) as an integer. **Blank counts as 0**, because a vet that isn't listed can't be assumed.
 - Assign each taluka to one of the 33 districts. The default is a point-in-polygon check against a 33-district boundary file, if one with a usable licence is found. The fallback is a hand-made `taluka_district.csv` (227 rows; case is normalised, so `BHUJ` = `Bhuj`).
-- Keep the Gujarati `nameGu`. Add `nameEn`, a transliteration made once by Nova Lite at build time and spot-checked by hand.
+- Keep the Gujarati `nameGu`. Add `nameEn`, a transliteration made once at build time by the AI provider and spot-checked with a frontier model (`docs/frontier-tasks.md`).
 - Don't parse the `Desc` HTML; it only repeats the other columns.
 - **Output:** `data/centres.geojson`, validated against a JSON Schema in `contracts/` (as in JunkSnap). It is copied into the frontend build and into the backend image. There is no database table, because the data is static.
 - `data/orgs.json`: the 273 NGO names plus the Forest range office names.
@@ -185,7 +185,7 @@ Finder: +91 98XXXXXX12
 3. **Show.** The map shows the report with "Manja reported 25 min ago". Map wording says "no manja reported", never "safe".
 4. **Avoid.** Active hazards along a route are sent as about 30 m avoid polygons to `CalculateRoutes`. Check the per-request avoid-area limit on day 1.
 5. **Expire.** Reports expire after 24 hours. `expiresAt` is a DynamoDB TTL attribute, and reads also filter `expiresAt > now` because TTL deletion is delayed. A second report within 30 m extends the existing report instead of creating a new one.
-6. **Clear.** A logged-in user who is **within 50 m** (GPS check on the server) takes an after-photo. Nova Lite gets the before and after photos and must answer in JSON: `same_place` (yes/no), `string_visible` (yes/no), `confidence`.
+6. **Clear.** A logged-in user who is **within 50 m** (GPS check on the server) takes an after-photo. The AI provider gets the before and after photos and must answer in JSON: `samePlace`, `stringVisible`, `confidence`.
    - Same place, no string, confidence ≥ 0.7: cleared.
    - Otherwise: `clear_pending`, so the report stays on the map and the admin sees it.
    - The after-photo is blurred the same way.
@@ -267,7 +267,7 @@ Cedar denies anything not explicitly permitted. The demo shows a non-vet tapping
 | `Users` | PK `userId` | role, verified, isVet, centreId, district, orgName, orgListed, phone, photoKey, fcmTokens, onDuty, dutyGeohash, lastSeen, activeCaseId | GSI `OnDuty`: PK `dutyCell` (geohash-5, present only when on duty), SK `userId` |
 | `Cases` | PK `caseId` | status, version, lat, lng, geohash, severity, checklist, aiPrefill, photoKeys, finderPhone, offeredTo, excluded, assignee, centreId, taskToken, vetSignoff, timestamps | GSI `ByCentre`: PK `centreId`, SK `updatedAt` (clinic inbox) |
 | `CaseEvents` | PK `caseId`, SK `ts#event` | actor, from, to | Timeline and audit log |
-| `Hazards` | PK `hazardId` | lat, lng, geohash, status, photoKey, clearPhotoKey, reporter, expiresAt (TTL), novaResult | GSI `ByCell`: PK geohash-5 |
+| `Hazards` | PK `hazardId` | lat, lng, geohash, status, photoKey, clearPhotoKey, reporter, expiresAt (TTL), aiResult | GSI `ByCell`: PK geohash-5 |
 | `ShortLinks` | PK `shortId` | s3Key, expiresAt (TTL) | Photo links for WhatsApp messages |
 
 **Accepting a case** uses `TransactWriteItems`:
@@ -291,28 +291,43 @@ apps/android-tauri/  Tauri 2 wrapper + Kotlin (FCM plugin, App Links, permission
         │ HTTPS + Cognito JWT
 CloudFront → ALB → EKS Auto Mode (images in ECR)
    ├─ api     Fastify 5 (TypeScript, Node 24), Zod, aws-jwt-verify, Pino, Turf.js, ngeohash
-   └─ worker  same image, SQS consumer: offer rounds + FCM, face blur (sharp), Nova checks
+   └─ worker  same image, SQS consumer: offer rounds + FCM, face blur (sharp), AI checks
 backend AWS services:
    DynamoDB · S3 + KMS · SQS (offer-queue, image-queue, each with a DLQ) · Step Functions
-   Verified Permissions (Cedar) · Cognito · Secrets Manager · Rekognition · Bedrock Nova Lite
+   Verified Permissions (Cedar) · Cognito · Secrets Manager · Rekognition · AI provider: Gemini now, Bedrock Nova Lite when unblocked
    Amazon Location: Maps (MapLibre tiles), Routes v2 (CalculateRouteMatrix, CalculateRoutes with avoid areas),
                     Places v2 reverse geocoding (the address in an offer, e.g. "near Nikol Gam Road")
 data/, scripts/, contracts/   Python + uv: centre cleaning, orgs.json, JSON Schemas shared by frontend and backend
 infra/                        CloudFormation, eksctl, Kustomize, Dockerfile
 ```
 
-- **Region:** ap-south-1 (Mumbai). On day 1, confirm that Routes v2 and the Nova Lite APAC inference profile work there. If not, call those two from us-east-1.
+- **Region:** ap-south-1 (Mumbai). On day 1, confirm that Routes v2 works there. If not, call it from us-east-1.
 - **EKS + ALB are used.** The infra matches JunkSnap, so its CloudFormation, eksctl and Kustomize files can be reused instead of written from scratch. The worker is a long-running SQS consumer, which fits a pod. One image serves both the API and the worker.
   - Cost: about US$0.10/hour for the EKS control plane plus the Auto Mode nodes. Delete the cluster after judging.
 - **SQS is used** to take offer rounds, FCM calls and image work out of the API's request time, with retries and a DLQ. It also carries the Step Functions task tokens.
 - **Not carried over from JunkSnap:**
-  - onnxruntime-web and YOLO, and the `backend/ml` FastAPI service. Nova Lite does the image checks.
+  - onnxruntime-web and YOLO, and the `backend/ml` FastAPI service. The AI provider does the image checks.
   - The ward crawler.
   - The OpenAI and OpenRouter fallbacks.
   - The print bridge, unless you decide to print ID cards.
 - **Testing:** Vitest, ESLint, pytest and Ruff, as in JunkSnap, plus Cedar policy tests.
 - **Licence:** JunkSnap is AGPL-3.0. Copying its code or infra files makes PatangGuard AGPL-3.0 with credit to JunkSnap.
 - **Clean-up before starting:** remove the leftover JunkSnap URL and APK notes from your flow document.
+
+### 9.1 AI provider
+
+Bedrock is blocked on this AWS account: the on-demand Nova Lite quotas are 0 and not adjustable in both ap-south-1 and us-east-1. Only AWS Support can lift that. The worker therefore talks to AI through one interface, `VisionChecker` (`backend/server/src/ai/`), switched by `AI_PROVIDER`:
+
+| `AI_PROVIDER` | Provider |
+|---|---|
+| `gemini` (current) | Gemini API (`gemini-3.8-flash`), key read from Secrets Manager |
+| `bedrock` | Bedrock Converse with Nova Lite (`apac.amazon.nova-lite-v1:0`) |
+| `off` | No AI. The finder fills the checklist; a hazard clear waits for an admin |
+
+- Every AI call returns `null` on any failure (timeout, 429, bad JSON), and the caller takes the `off` path. AI never blocks a rescue.
+- Severity is always computed by `severityFrom()` from answers the finder confirmed. The hazard clear decision is a fixed rule on top of the model answer (`decideHazardClear`: same place, no string, confidence ≥ 0.7).
+- Only bird photos and face-blurred road photos are sent. Phone numbers and locations never are.
+- The README states that Gemini is used because Bedrock was blocked at account level, and that switching back is one setting.
 
 ---
 
@@ -324,7 +339,7 @@ infra/                        CloudFormation, eksctl, Kustomize, Dockerfile
 | Helplines 1926, 1962 and 8320002000 (checked on official sites) | Hazard reports in the video are staged by the team |
 | Do's and Don'ts text from the official Karuna Abhiyan website | Timers run 10× faster in demo mode (banner) |
 | Bird photos are your own, taken on the phone during the demo | |
-| Full pipeline: push, conditional accept, Step Functions reassignment, Cedar deny, blur, Nova checks, routing that avoids hazards | |
+| Full pipeline: push, conditional accept, Step Functions reassignment, Cedar deny, blur, AI checks, routing that avoids hazards | |
 | OSM flyover layer | |
 
 **Not simulated:** centre capacity, vet on-duty status and opening hours. The app tells people to call instead.
@@ -355,8 +370,8 @@ infra/                        CloudFormation, eksctl, Kustomize, Dockerfile
 - Clinic inbox and the received / treated / released / died actions; admin verify screen.
 
 **Sun 20 Dec**
-- Hazard report: blur, expiry, avoid areas, 50 m + Nova clear check.
-- Nova checklist pre-fill.
+- Hazard report: blur, expiry, avoid areas, 50 m + AI clear check.
+- AI checklist pre-fill.
 - APK built by GitHub Actions and published on GitHub Releases.
 - README: sources, real versus demo, architecture.
 - Record the video and **submit by 20:00 IST**, leaving a 4-hour buffer.
@@ -364,7 +379,7 @@ infra/                        CloudFormation, eksctl, Kustomize, Dockerfile
 **Cut order if behind:**
 1. Flyover layer
 2. Places reverse geocoding (show coordinates instead)
-3. Nova clear check (replace with admin clears the report)
+3. AI clear check (replace with admin clears the report)
 4. Android push (the APK polls every 30 s; web push stays)
 
 ---
