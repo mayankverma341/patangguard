@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://patangguard/contracts/centre.schema.json",
+  "title": "Centre feature",
+  "description": "One Karuna Abhiyan bird care centre in data/centres.geojson.",
+  "type": "object",
+  "required": ["type", "id", "geometry", "properties"],
+  "properties": {
+    "type": { "const": "Feature" },
+    "id": { "type": "string", "pattern": "^c_[0-9a-f]{10}$" },
+    "geometry": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": { "const": "Point" },
+        "coordinates": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": 68.0, "maximum": 74.6 },
+            { "type": "number", "minimum": 20.0, "maximum": 24.8 }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "properties": {
+      "type": "object",
+      "required": ["id", "kind", "owner", "nameGu", "district", "phones", "whatsapp", "vets"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["treatment", "collection", "control_room"] },
+        "owner": { "enum": ["AH", "Forest", "NGO", null] },
+        "nameGu": { "type": ["string", "null"] },
+        "nameEn": { "type": ["string", "null"] },
+        "taluka": { "type": ["string", "null"] },
+        "district": { "type": "string" },
+        "contactPerson": { "type": ["string", "null"] },
+        "phones": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{10,11}$" } },
+        "whatsapp": { "type": "array", "items": { "type": "string", "pattern": "^[6-9][0-9]{9}$" } },
+        "vets": { "type": "integer", "minimum": 0 },
+        "otherStaff": { "type": "integer", "minimum": 0 },
+        "sourceRows": { "type": "array", "items": { "type": "integer" } }
+      }
+    }
+  }
+}

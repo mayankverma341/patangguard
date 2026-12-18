@@ -1,0 +1,2447 @@
+[
+ {
+  "name": "ગંગાપુરા નર્સરી ઊમરેઠ",
+  "type": "Forest",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "વન્યપ્રાણી પુન:વસન કેન્દ્ર, બીલાસીયા",
+  "type": "Forest",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "ગીર(પૂર્વ) વન વિભાગ ઘારી નર્મદેશ્વર મહાદેવ મંદીર વેકરીયા૫રા ઘારી",
+  "type": "Forest",
+  "district": "Amreli"
+ },
+ {
+  "name": "રે.ફો.ઓ.ની કચેરી, ખંભાળા રોડ, ફોરેસ્ટ કોલોની બાબરા",
+  "type": "Forest",
+  "district": "Amreli"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફીસરશ્રી તુલસીશ્યામ રેન્જ ખાંભા",
+  "type": "Forest",
+  "district": "Amreli"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરની કચેરી,સાવ.વ રેન્જ, રાજુલા",
+  "type": "Forest",
+  "district": "Amreli"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી લાઠી",
+  "type": "Forest",
+  "district": "Amreli"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, ચંદ્રમોલી સોસાયટી, હાથસણી રોડ, સાવરકુંડલા",
+  "type": "Forest",
+  "district": "Amreli"
+ },
+ {
+  "name": "વન ચેતના કેન્દ્ર નર્સરી, ઓમનગર ચિતલ રોડ અમરેલી",
+  "type": "Forest",
+  "district": "Amreli"
+ },
+ {
+  "name": "વન્યજીવ રેન્જ લીલીયા",
+  "type": "Forest",
+  "district": "Amreli"
+ },
+ {
+  "name": "/વઘવાલા નર્સરી",
+  "type": "Forest",
+  "district": "Anand"
+ },
+ {
+  "name": "કૅનાલ સાઇડ નર્સરી, સોજીત્રા",
+  "type": "Forest",
+  "district": "Anand"
+ },
+ {
+  "name": "કોસીંદ્રા નર્સરી એલર્ટ ગ્રુપ",
+  "type": "Forest",
+  "district": "Anand"
+ },
+ {
+  "name": "દંતાલી નર્સરી આશી રોડ",
+  "type": "Forest",
+  "district": "Anand"
+ },
+ {
+  "name": "મેહળાવ નર્સરી સુણાવ મહેળાવ રોડ",
+  "type": "Forest",
+  "district": "Anand"
+ },
+ {
+  "name": "મોટી કૅનાલ, ખોડીયાર નર્સરી હોટેલ બાજુમાં, તારાપુર",
+  "type": "Forest",
+  "district": "Anand"
+ },
+ {
+  "name": "સામરખા નર્સરી",
+  "type": "Forest",
+  "district": "Anand"
+ },
+ {
+  "name": "અંબાજી રેસ્ટ હાઉસ",
+  "type": "Forest",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "જલારામ ગોશાળા, ભાભર",
+  "type": "Forest",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "ડીસા વાઇલ્ડલાઇફ રેસ્ક્યુ સેન્ટર, પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, વિ.રેંજ ડીસા, મામલતદાર કચેરી પાછળ, સરકારી વસાહત ડીસા",
+  "type": "Forest",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "દિયોદર વાઇલ્ડલાઇફ રેસ્ક્યુ સેન્ટર પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, વિ.રેંજ, દિયોદર, દિયોદાર કોર્ટને પાછળ, જી.આઇ.ડી.સી.ની સામે દિયોદર",
+  "type": "Forest",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, ઠે. થરાદ- સાંચોર હાઇવે, ગાયત્રી સ્કુલની બાજુમાં, થરાદ",
+  "type": "Forest",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "રાણકપુર નર્સરી, મુ.રાણકપુર",
+  "type": "Forest",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "વેરા રેસ્ટ હાઉસ",
+  "type": "Forest",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "ગટ્ટુ વિદ્યાલય જી.આઇ.ડી.સી-અંકલેશ્વર",
+  "type": "Forest",
+  "district": "Bharuch"
+ },
+ {
+  "name": "નીલકંઠ નર્સરી, ઝાડેશ્વર",
+  "type": "Forest",
+  "district": "Bharuch"
+ },
+ {
+  "name": "પાંજરોલી નર્સરી,મુ.પો પાંજરોલી તા-હાંસોટ",
+  "type": "Forest",
+  "district": "Bharuch"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફીસ સામાજીક વનીકરણ રેંજ આમોદ, ટેલીફોન એક્સચેન્જ સામે, આમોદ",
+  "type": "Forest",
+  "district": "Bharuch"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફીસ સામાજીક વનીકરણ રેંજ જંબુસર કલક રોડ , સદભાવના નર્સરી જંબુસર",
+  "type": "Forest",
+  "district": "Bharuch"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફીસ સામાજીક વનીકરણ રેંજ ઝઘડીયા વાલીયા રોડ ઝઘડીયા",
+  "type": "Forest",
+  "district": "Bharuch"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફીસ સામાજીક વનીકરણ રેંજ વાગરા, રેફરલ હોસ્પિટલ સામે મામલતદાર કચેરીની બાજુમાં વાગરા",
+  "type": "Forest",
+  "district": "Bharuch"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફીસ સામાજીક વનીકરણ રેંજ વાલીયા, વાલીયાથી હીરાપોર રોડ તા-વાલીયા જિ-ભરૂચ",
+  "type": "Forest",
+  "district": "Bharuch"
+ },
+ {
+  "name": "રેવા વન કેન્દ્ર, ઝાડેશ્વર",
+  "type": "Forest",
+  "district": "Bharuch"
+ },
+ {
+  "name": "શાલીમાર નર્સરી , જયાબેન હોસ્પિટલની સામે, વાલીયા રોડ, અંકલેશ્વર",
+  "type": "Forest",
+  "district": "Bharuch"
+ },
+ {
+  "name": "કાળીયાર રાષ્ટ્રીય ઉદ્યાન, વેળાવદર (ભાલ)",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "ગાયત્રી મંદિર ગૌશાળા ટ્રસ્ટ, માણાવદર",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "ઘાંસ ગોડાઉન કમ્પાઉન્ડ, વલ્લભીપુર",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "જેસર ફરતું દવાખાનું, તાલુકા સેવા સદન, જેસર",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી સામાજીક વનીકરણ રેંજ, પાલીતાણા",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી સામાજીક વનીકરણ રેંજ, સ્ટાફ કવાર્ટર નર્સરી, નવાગામ રોડ, માર્કેટીંગ યાર્ડની બાજુમાં, ગારીયાધાર.",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી સામાજીક વનીકરણ રેંજ, સ્ટાફ ફોરેસ્ટ કોલોની, તાલુકા પંચાયતની બાજુમાં, ઘોઘા",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, પાલીતાણા",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, વિજય પેલેસ હોટલની સામે. શિહોર",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, વિજય પેલેસ હોટલની સામે. શિહોર (SF રેન્જ)",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, વિજય પેલેસ હોટલની સામે. શિહોર (નોર્મલ રેન્જ)",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "વિકટોરીયા પાર્ક, પાણીની ટાંકી ગેઈટ",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "સાંખડાસર નર્સરી, તળાજા",
+  "type": "Forest",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "ખમીદાણા દરવાજા, એસ.બી.આઇ.ની બાજુમા ,બરવાળા",
+  "type": "Forest",
+  "district": "Botad"
+ },
+ {
+  "name": "પોલીસ સ્ટેશન પાસે, માલધારી ચોક રાણપુર",
+  "type": "Forest",
+  "district": "Botad"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, સા.વ.રેંજ ગઢડાઘેલો નદીના કાંઠે, નીલકંઠ મહાદેવ મંદિરની બાજુમા, ગઢડા",
+  "type": "Forest",
+  "district": "Botad"
+ },
+ {
+  "name": "Shri I V Rathva RFO Kawant",
+  "type": "Forest",
+  "district": "Chhota Udepur"
+ },
+ {
+  "name": "Shri N T Bariya RFO SF Sankheda",
+  "type": "Forest",
+  "district": "Chhota Udepur"
+ },
+ {
+  "name": "Shri. R.J. Vankar RFo Nasvadi",
+  "type": "Forest",
+  "district": "Chhota Udepur"
+ },
+ {
+  "name": "Shri.J.P.Rathva RFO Bodeli",
+  "type": "Forest",
+  "district": "Chhota Udepur"
+ },
+ {
+  "name": "Shri.N.C.Rathva RFO Chhotaudepur",
+  "type": "Forest",
+  "district": "Chhota Udepur"
+ },
+ {
+  "name": "Shri.V.P.Solanki RFO Jetpur pavi",
+  "type": "Forest",
+  "district": "Chhota Udepur"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસ,સામાજીક વનીકરણ રેંજ, સંખેડા",
+  "type": "Forest",
+  "district": "Chhota Udepur"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીની કચેરી, નોર્મલ રેન્જ વાસીયાડુંગરી",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેજ સીગવડ",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ કંજેટા",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ ગરબાડા",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ ઝાલોદ",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ દાહોદ",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ ધાનપુર",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ ફતેપુરા",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ બારીયા",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ રામપુરા",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ લીમખેડા",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ સરજૂમી",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ સાગટાળા",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, નોર્મલ રેન્જ, સંજેલી",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, વિસ્તરણ રેન્જ ગરબાડા",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, વિસ્તરણ રેન્જ ઘાનપુર",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, વિસ્તરણ રેન્જ ઝાલોદ",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, વિસ્તરણ રેન્જ દાહોદ",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, વિસ્તરણ રેન્જ ફતેપુરા",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, વિસ્તરણ રેન્જ બારીયા",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, વિસ્તરણ રેન્જ લીમખેડા",
+  "type": "Forest",
+  "district": "Dahod"
+ },
+ {
+  "name": "આહવા ફોરેસ્ટ રેસ્ટ હાઉસ",
+  "type": "Forest",
+  "district": "Dang"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી ઉર્જા ચ-૦ નર્સરી ગાંધીનગર",
+  "type": "Forest",
+  "district": "Gandhinagar"
+ },
+ {
+  "name": "આંકોલવાડી રેંજ- રાઉન્ડ ફોરેસ્ટરની કચેરી,બામણાસા રાઉન્ડ",
+  "type": "Forest",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી,બાબરીયા રેન્જ,મુ.બાબરીયા",
+  "type": "Forest",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી,સા.વ.રેન્જ,પ્ર.પાટણ",
+  "type": "Forest",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "પશુદવાખાના ઉના શંકર બેકરીની બાજુમાં, ઉના",
+  "type": "Forest",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "પશુદવાખાના તાલાલા પોસ્ટ ઓફીસની બાજુમાં, તાલાલા",
+  "type": "Forest",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "પ્રક્રુતિ નેચર ક્લબ- કોડીનાર",
+  "type": "Forest",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "બાબરીયા રેંજ, રાઉન્ડ ફોરેસ્ટરની કચેરી, ઝાંખીયા રાઉન્ડ,મુ.ઝાંખીયા",
+  "type": "Forest",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "રે.ફો.ઓ. ની કચેરી, દેવળીયા રેન્જ",
+  "type": "Forest",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી,તાલાળા રેન્જ,તાલાલા, \"વન ભવન\" તાલાલા-સાસણ રોડ, મુ.તાલાલા",
+  "type": "Forest",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફીસરશ્રીની કચેરી સાસણ રેન્જ, સાસણ",
+  "type": "Forest",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "શ્રી વલ્લભ ગૌશાળા,આંકોલવાડી",
+  "type": "Forest",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "અર્બન વાઇલ્ડ્લાઇફ ઇન્ફર્મરી & પ્રાથમીક સારવાર કેન્દ્ર ઠેબા ચોકડી પાસે , ઠેબા",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "ખીજડીયા પક્ષી અભયારણ્ય. મુ. ખીજડીયા",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "ધ્રોલ - જોડીયા રોડ, ભાદરા",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફીસરશ્રીની કચેરી, સામાજીક વનીકરણ રેંજ, ટંકારા, તાલુકા પંચાયત કચેરી પાછળ, ટંકારા",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "રેંન્જ ફોરેસ્ટ ઓફિસર શ્રી ની કચેરી -કોટડા સાંગાણી",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, ગંજીવાડા નાગનાથ ગેટ પાસે જામનગર",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, તાલુકા પંચાયતની બાજુમા, જોડીયા",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, મરીન નેશનલ પાર્ક રેંજ, જામનગર, ગંજીવાડા નાગનાથ ગેટ પાસે જામનગર",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, મરીન નેશનલ પાર્ક, સિક્કા રેન્જ, જકાતનાકા પાસે, ગામ-સિક્કા, તા.જામનગર જી.જામનગર",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, લાલપુર નોર્મલ રેન્જ, એસ.ટી.બસ સ્ટેન્ડની પાછળ, લાલપુર તા.લાલપુર, જી.જામનગર",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, સામાજીક વનિકરણ રેન્જ , ભગવતી પરા , કાલાવડ.",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, સામાજીક વનિકરણ રેન્જ લાલપુર",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફીસરશ્રીની કચેરી, ધ્રોલ નોર્મલ રેન્જ, રાજકોટ - જામનગર હાઇવે, જુના રેલ્વે સ્ટેશન ધ્રોલ. જી. જામનગર",
+  "type": "Forest",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "એનીમલ કેર સેન્ટર અમરાપુર",
+  "type": "Forest",
+  "district": "Junagadh"
+ },
+ {
+  "name": "ખોખરડા નર્સરી",
+  "type": "Forest",
+  "district": "Junagadh"
+ },
+ {
+  "name": "ભવનાથ રેસ્ટ હાઉસ, ભવનાથ",
+  "type": "Forest",
+  "district": "Junagadh"
+ },
+ {
+  "name": "ભેંસાણ ગોડાઉન",
+  "type": "Forest",
+  "district": "Junagadh"
+ },
+ {
+  "name": "માંગરોળ રેન્જ કચેરી",
+  "type": "Forest",
+  "district": "Junagadh"
+ },
+ {
+  "name": "રે.ફો.અ.શ્રીની કચેરી માળીયા હાટીના",
+  "type": "Forest",
+  "district": "Junagadh"
+ },
+ {
+  "name": "રે.ફો.ઓ. ડેડકડી રેન્જ મેંદરડા",
+  "type": "Forest",
+  "district": "Junagadh"
+ },
+ {
+  "name": "રે.ફો.ઓ.શ્રીની કચેરી સા.વ.રેન્જ ભેંસાણ, બસ સ્ટેન્ડ સામે ફોરેસ્ટ કવાર્ટર, ભેંસાણ",
+  "type": "Forest",
+  "district": "Junagadh"
+ },
+ {
+  "name": "રે.ફો.ઓ.શ્રીની કચેરી સા.વ.રેન્જ માણાવદર",
+  "type": "Forest",
+  "district": "Junagadh"
+ },
+ {
+  "name": "રેન્જ ઓફીસ વિસાવદરશ્રી ની કચેરી વિસાવદર",
+  "type": "Forest",
+  "district": "Junagadh"
+ },
+ {
+  "name": "અંજાર નોર્મલ રેંજ અંજાર",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "આડેસર નોર્મલ રેંજ આડેસર",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "ઝંડા ચોક ગાંધીધામ",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "ધોરડો (વ્હાઈટ રણ)",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "નલિયા નોર્મલ રેંજ નલિયા",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "પશુ દવાખાનુ, છઠ્ઠી બારી પાસે, ભુજ",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "રાપર દક્ષીણ રેંજ કચેરી , રાપર",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "રામધુન, હમીરસર તળાવ પાસે, ભુજ",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી ભચાઉ નોર્મલ રેન્જ",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી મુન્દ્રા નોર્મલ રેન્જ",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, દયાપર દક્ષીણ રેંજ, ફોરેસ્ટ કોલોની, સુભાષપર રોડ, દયાપર-કચ્છ",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, નખત્રાણા પશ્ચિમ રેંજ, બેરુ રોડ, ફોરેસ્ટ કોલોની, નખત્રાણા-કચ્છ",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "લાયન્સ ક્લબ, માધાપર",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "વન ચેતના કેન્દ્ર, પબ્લિક બીચ પાસે, માંડવી",
+  "type": "Forest",
+  "district": "Kachchh"
+ },
+ {
+  "name": "મેનપુરા નર્સરી, મુ.મેનપુરા, તા.ગળતેશ્વર",
+  "type": "Forest",
+  "district": "Kheda"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસ,સામાજીક વનીકરણ રેંજ, ડભોઇ",
+  "type": "Forest",
+  "district": "Kheda"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસ,સામાજીક વનીકરણ રેંજ, શિનોર",
+  "type": "Forest",
+  "district": "Kheda"
+ },
+ {
+  "name": "વનચેતના કેન્દ્ર, ગાયોના વાડા પાસે, રાધાકુંડ રોડ, ડાકોર, તા.ઠાસરા",
+  "type": "Forest",
+  "district": "Kheda"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી માણસા",
+  "type": "Forest",
+  "district": "Mahesana"
+ },
+ {
+  "name": "પરીક્ષેત્ર વન અધિકારીની કચેરી, વિસ્તરણ રેંજ, ઉંઝા શુભ કોમ્પ્લેક્ષના સામે, ઉંઝા પાટણ રોડ",
+  "type": "Forest",
+  "district": "Mahesana"
+ },
+ {
+  "name": "પરીક્ષેત્ર વન અધિકારીની કચેરી, વિસ્તરણ રેંજ, કડી સુજાતપુરા ફાટક પાસે",
+  "type": "Forest",
+  "district": "Mahesana"
+ },
+ {
+  "name": "પરીક્ષેત્ર વન અધિકારીની કચેરી, વિસ્તરણ રેંજ, ખેરાલુ નવી કોર્ટની બાજુમાં,",
+  "type": "Forest",
+  "district": "Mahesana"
+ },
+ {
+  "name": "પરીક્ષેત્ર વન અધિકારીની કચેરી, વિસ્તરણ રેંજ, બેચરાજી મોઢેરા નર્સરી",
+  "type": "Forest",
+  "district": "Mahesana"
+ },
+ {
+  "name": "પરીક્ષેત્ર વન અધિકારીની કચેરી, વિસ્તરણ રેંજ, રામોસણા કોલોની, મહેસાણા",
+  "type": "Forest",
+  "district": "Mahesana"
+ },
+ {
+  "name": "પરીક્ષેત્ર વન અધિકારીની કચેરી, વિસ્તરણ રેંજ, વડનગર તાલુકા સંઘની બાજુમાં",
+  "type": "Forest",
+  "district": "Mahesana"
+ },
+ {
+  "name": "પરીક્ષેત્ર વન અધિકારીની કચેરી, વિસ્તરણ રેંજ, વિજાપુર મહેસાણા હિંમતનગર હાઇવે, સહકાર પેટ્રોલ પંપની સામે",
+  "type": "Forest",
+  "district": "Mahesana"
+ },
+ {
+  "name": "પરીક્ષેત્ર વન અધિકારીની કચેરી, વિસ્તરણ રેંજ, વિસનગર તાલુકા પંચાયતની પાછળ",
+  "type": "Forest",
+  "district": "Mahesana"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રી ગ્રામ વન રેંજ સાંતલપુરની કચેરી મુ. વારાહી રેલ્વે સ્ટેશનની બાજુમાં",
+  "type": "Forest",
+  "district": "Mahesana"
+ },
+ {
+  "name": "વાઈલ્ડ લાઈફ કેર સેન્ટર બોડકદેવ",
+  "type": "Forest",
+  "district": "Mahesana"
+ },
+ {
+  "name": "ઊખરેલી નર્સરી",
+  "type": "Forest",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "કડાણા રાઉન્ડ ફોરેસ્ટની કચેરી",
+  "type": "Forest",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "જાલાસાગ",
+  "type": "Forest",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "રા.ફો. નરોડા",
+  "type": "Forest",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "રા.ફો. બાકોર",
+  "type": "Forest",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "રા.ફો. રામપુર (૫)",
+  "type": "Forest",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "રા.ફો. રામભેમના મુવાડા",
+  "type": "Forest",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "રા.ફો.સીમલીયા",
+  "type": "Forest",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "સંતરામપુર ફોરેસ્ટ કોલોની",
+  "type": "Forest",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કેચેરી, વૈજનાથ મંદીર સામે, સરા ચોકડી, હળવદ-૩૬૩૩૩૦",
+  "type": "Forest",
+  "district": "Morbi"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફીસરશ્રીની કચેરી, મોરબી રેંજ, ભીમસર ગંજીવાડા, અરૂણોદય મીલ રોડ, મોરબી- 2",
+  "type": "Forest",
+  "district": "Morbi"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફીસરશ્રીની કચેરી, સામાજીક વનીકરણ રેંજ, વાંકાનેર પંચાસર નર્સરી, જ્યોતી સિરામીકની બાજુમાં વાંકાનેર",
+  "type": "Forest",
+  "district": "Morbi"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફીસરશ્રીની કચેરી, સામાજીક વનીકરણ રેંજ, હળવદ યુનીક હોસ્પીટલ સામે સરા રોડ, હળવદ",
+  "type": "Forest",
+  "district": "Morbi"
+ },
+ {
+  "name": "વેટરનરી ઓફીસરશ્રીની કચેરી રામપરા સેન્ચ્યુરી",
+  "type": "Forest",
+  "district": "Morbi"
+ },
+ {
+  "name": "વિસ્તરણ વન વિભાગ,ફોરેસ્ટ કોલોની,રાજપીપલા",
+  "type": "Forest",
+  "district": "Narmada"
+ },
+ {
+  "name": "Range Forest Office, Godhra East",
+  "type": "Forest",
+  "district": "Panchmahal"
+ },
+ {
+  "name": "Range Forest Office, Halol",
+  "type": "Forest",
+  "district": "Panchmahal"
+ },
+ {
+  "name": "Range Forest Office, Morwa hadaf",
+  "type": "Forest",
+  "district": "Panchmahal"
+ },
+ {
+  "name": "Range Forest Office, Rajgadh",
+  "type": "Forest",
+  "district": "Panchmahal"
+ },
+ {
+  "name": "કોમ્યુનિટી હોલ, કંડલા હાઇવે, સરકારી રેસ્ટ હાઉસની બાજુમાં, રાધનપુર",
+  "type": "Forest",
+  "district": "Patan"
+ },
+ {
+  "name": "નાયબ વન સંરક્ષકશ્રીની કચેરી, પાટણ વન વિભાગ, પાટણ, રાજમહેલ રોડ, રેલ્વે ફાટકની બાજુમા, પાટણ, તા. જી.પાટણ",
+  "type": "Forest",
+  "district": "Patan"
+ },
+ {
+  "name": "પરિક્ષેત્ર વન અધિકારીશ્રીની કચેરી, રોડ સાઈડ રેંજ રાધનપુર, વિશ્રામ ગૃહની બાજુમાં, રાધનપુર",
+  "type": "Forest",
+  "district": "Patan"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રી વિ. રેંજ ચાણસ્મા તા. ચાણસ્મા જી.પાટણ",
+  "type": "Forest",
+  "district": "Patan"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી , તાવડીયા ચાર રસ્તા, ભારત હોટલની પાસે, સિધ્ધપુર",
+  "type": "Forest",
+  "district": "Patan"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી નોર્મલ રેંજ સાંતલપુર રેલ્વે સ્ટેશન રોડ, સાંતલપુર",
+  "type": "Forest",
+  "district": "Patan"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, નોર્મલ રેંજ વારાહી, વારાહી રેંજ ફોરેસ્ટ કોલોની, કંડલા હાઈવે રોડ, વારાહી",
+  "type": "Forest",
+  "district": "Patan"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસરશ્રીની કચેરી, વિસ્તરણ રેંજ હારીજ, ફોરેસ્ટ કોલોની, મુ.હારીજ",
+  "type": "Forest",
+  "district": "Patan"
+ },
+ {
+  "name": "સમી ચેક પોસ્ટ, તા.સમી જી.પાટણ",
+  "type": "Forest",
+  "district": "Patan"
+ },
+ {
+  "name": "પક્ષી અભયારણ્ય પોરબંદર, ગોઢાણીયા મહિલા કોલેજ પાસે, પોરબંદર",
+  "type": "Forest",
+  "district": "Porbandar"
+ },
+ {
+  "name": "ઈમ્પીરયલ હાઈટ્સ",
+  "type": "Forest",
+  "district": "Rajkot"
+ },
+ {
+  "name": "ખીરસરા ગોડાઉન - મુ. ખીરસરા, ચીભડા ચોકડી પાસે.",
+  "type": "Forest",
+  "district": "Rajkot"
+ },
+ {
+  "name": "મુંજકા કંટ્રોલરૂમ",
+  "type": "Forest",
+  "district": "Rajkot"
+ },
+ {
+  "name": "રે.ફો.ઓ.ની કચેરી સા.વ.રે. રાયકાનગર કેશોદ",
+  "type": "Forest",
+  "district": "Rajkot"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરની કચેરી, ઉપલેટા",
+  "type": "Forest",
+  "district": "Rajkot"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફિસરની કચેરી, ધોરાજી",
+  "type": "Forest",
+  "district": "Rajkot"
+ },
+ {
+  "name": "રેન્જ ફોરેસ્ટ ઓફીસ,ગોંડલ",
+  "type": "Forest",
+  "district": "Rajkot"
+ },
+ {
+  "name": "નાયબ વન સંરક્ષકશ્રીની કચેરી, સા.કા. વન વિભાગ, ટાવર સામે, હિંમતનગર",
+  "type": "Forest",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "પ.વ.અ.શ્રીની કચેરી, આર.ડી.એફ. પોશીના, પોશીના ફોરેસ્ટ કોલોની, પોશીના",
+  "type": "Forest",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "પ.વ.અ.શ્રીની કચેરી, પોશીના, પોશીના ફોરેસ્ટ કોલોની, પોશીના",
+  "type": "Forest",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "પ.વ.અ.શ્રીની કચેરી, રાયગઢ",
+  "type": "Forest",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "પ.વ.અ.શ્રીની કચેરી, વડાલી",
+  "type": "Forest",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "પ.વ.અ.શ્રીની કચેરી, વાસણા રોડ, પાણીની ટાંકીની પાસે, ખેડબ્રહ્મા",
+  "type": "Forest",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "પ.વ.અ.શ્રીની કચેરી, વિજયનગર",
+  "type": "Forest",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "પ.વ.અ.શ્રીની કચેરી, વિસ્તરણ રેંજ, ઇડર,ગંભીરપુરા ફોરેસ્ટ કોલોની, ઈડર",
+  "type": "Forest",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "પ.વ.અ.શ્રીની કચેરી, વિસ્તરણ રેંજ, તલોદ,એચ.ડી.એફ.સી. બેંકની સામે, નગરપાલિકા કોમ્પલેક્ષની બાજુમાં, તલોદ",
+  "type": "Forest",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "પ.વ.અ.શ્રીની કચેરી, વિસ્તરણ રેંજ, પ્રાંતિજ, ફોરેસ્ટ ક્વાર્ટર્સ, નેશનલ હાઇવે નં. ૮, નાની ભાગોલ, પ્રાંતિજ",
+  "type": "Forest",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "પ.વ.અ.શ્રીનીકચેરી ધોલવાણી, મુ.પો. આતરસુબા, તા. વિજયનગર",
+  "type": "Forest",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "વન દર્પણ ફોરેસ્ટ કોલોની, માંડવી, જિ.સુરત",
+  "type": "Forest",
+  "district": "Surat"
+ },
+ {
+  "name": "શ્રી એ.એસ.સંઘાણી રેંજ ફોરેસ્ટ ઓફિસર વ્યારાની કચેરી કોશિશ ચેરીટેબલ ટ્રસ્ટ વાલોડ સરિસૃપ સંરક્ષણ સોસાયટી સુરત ગુજરાત",
+  "type": "Forest",
+  "district": "Tapi"
+ },
+ {
+  "name": "શ્રી એ.એસ.સંઘાણી રેંજ ફોરેસ્ટ ઓફિસર વ્યારાની કચેરી સરિસૃપ સંરક્ષણ સોસાયટી સુરત ગુજરાત ધી તાપી ગાર્ડીયન અનવિષ્કા હયુમન રાઈટસ ફાઉન્ડેશન વ્યારા",
+  "type": "Forest",
+  "district": "Tapi"
+ },
+ {
+  "name": "શ્રી એમ.એ.પટેલ (ઈચા) આર.એફ.ઓ. નેશુપશ્વિમ ની કચેરી ઉચ્છલ સરિસૃપ સંરક્ષણ સોસાયટી સુરત ગુજરાત",
+  "type": "Forest",
+  "district": "Tapi"
+ },
+ {
+  "name": "શ્રી એમ.એ.પટેલ આર.એફ.ઓ. નેશુપુર્વ ની કચેરી સરિસૃપ સંરક્ષણ સોસાયટી સુરત ગુજરાત",
+  "type": "Forest",
+  "district": "Tapi"
+ },
+ {
+  "name": "શ્રી એમ.એ.પટેલ આર.એફ.ઓ. નેશુપુર્વ ની કચેરી સરીસરૂપ સંરક્ષણ સોસાયટી સુરત ગુજરાત",
+  "type": "Forest",
+  "district": "Tapi"
+ },
+ {
+  "name": "શ્રી સી.કે.આજરા (ઈચા) આર.એફ.ઓ ફોર્ટ સોનગઢની કચેરી ફોરેસ્ટ કેમ્પસ સોનગઢ સરિસૃપ સંરક્ષણ સોસાયટી સુરત ગુજરાત વાઈલ્ડ એનિમલ રેસકયુ ટીમ સોનગઢ બાકડા બોઈઝ પાથરડા ઉકાઈ",
+  "type": "Forest",
+  "district": "Tapi"
+ },
+ {
+  "name": "Range Forest Office, Shahera",
+  "type": "Forest",
+  "district": "Vadodara"
+ },
+ {
+  "name": "Range Forest Office, Vejalpur",
+  "type": "Forest",
+  "district": "Vadodara"
+ },
+ {
+  "name": "shri.N.N.Bariya RFO Vadodara",
+  "type": "Forest",
+  "district": "Vadodara"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસ,સામાજીક વનીકરણ રેંજ પાદરા",
+  "type": "Forest",
+  "district": "Vadodara"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસ,સામાજીક વનીકરણ રેંજ, કરજણ",
+  "type": "Forest",
+  "district": "Vadodara"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસ,સામાજીક વનીકરણ રેંજ, વાઘોડીયા",
+  "type": "Forest",
+  "district": "Vadodara"
+ },
+ {
+  "name": "રેંજ ફોરેસ્ટ ઓફિસ,સામાજીક વનીકરણ રેંજ, સાવલી",
+  "type": "Forest",
+  "district": "Vadodara"
+ },
+ {
+  "name": "વન્યજીવ સુરક્ષા કેન્દ્ર, સામાજીક વનીકરણ રેંજ, વડોદરા",
+  "type": "Forest",
+  "district": "Vadodara"
+ },
+ {
+  "name": "RANG FOREST OFFICE VALSAD",
+  "type": "Forest",
+  "district": "Valsad"
+ },
+ {
+  "name": "RANGE FOREST OFFCIE KAPRADA",
+  "type": "Forest",
+  "district": "Valsad"
+ },
+ {
+  "name": "RANGE FOREST OFFCIE PANGARBARI",
+  "type": "Forest",
+  "district": "Valsad"
+ },
+ {
+  "name": "RANGE FOREST OFFICE",
+  "type": "Forest",
+  "district": "Valsad"
+ },
+ {
+  "name": "RANGE FOREST OFFICE DHARAMPUR",
+  "type": "Forest",
+  "district": "Valsad"
+ },
+ {
+  "name": "RANGE FOREST OFFICE HANMANTMAL",
+  "type": "Forest",
+  "district": "Valsad"
+ },
+ {
+  "name": "RANGE FOREST OFFICE HANUMANTMAL",
+  "type": "Forest",
+  "district": "Valsad"
+ },
+ {
+  "name": "RANGE FOREST OFFICE LAVKAR",
+  "type": "Forest",
+  "district": "Valsad"
+ },
+ {
+  "name": "RANGE FOREST OFFICE SANJAN RANGE",
+  "type": "Forest",
+  "district": "Valsad"
+ },
+ {
+  "name": "RANGE OFFICE VAPI",
+  "type": "Forest",
+  "district": "Valsad"
+ },
+ {
+  "name": "શ્રીમતી એસ.વી.ચૌધરી (ઈચા) આર.એફ.ઓ. ઉનાઈ ( ખાતાકીય ડોલવણ ડેપો) એનીમલ સેવીંગ સોસાયટી ઉનાઈ સરિસૃપ સંરક્ષણ સોસાયટી સુરત ગુજરાત",
+  "type": "Forest",
+  "district": "Valsad"
+ },
+ {
+  "name": "4-Leg Rescue Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Aangan Charitable Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Aavakar Charitabal Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Ahamadshah Army",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Animal Care Charitable Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Animal Life Care",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Arihant Parivar Sadhu Seva Kendra,Ahemedabad",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Bejuban Charitable Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Bindu Group",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Burhani Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Darshan Animal Life Care",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Gau Sevak Animal Welfare",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Gitaben Rambhiya Smruti Ahinsa Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Gopal Seva Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Green Hand Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Het Dhara",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Jatayu Mitra Mandal",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Jay Hind Seva Sameeti",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Jay Mevad Yuva Sangh",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Jinagna Yuva Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Jituba Seva Group",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Jivan Uday Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Jivdaya Charitable Trust.",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Karuna Charitable Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Kudarat Group",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Lok Kalyan Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Manav Kalyaan Seva Welfare",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Manav Shadhana(I.D.R.R.C)",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Manavta Seva Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Matrucharan Charitable Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Mission Safe Uttarayan",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Namaste Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Namo Namah Parivar",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Nature Animal Cere Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Nature Preservation Group Of Ahmedabad (Npga)",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Nature Saviour Charitable Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Nishwarth Charitable Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Parevada Charitable Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Police File",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Rescue Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Rohidas Jivdaya Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Rpgt Parivar",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Sadbhavna Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Sai Ram Group",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Sajag Group",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Samvedana Bird & Animal Helpline Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Samvedana Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Sanjivni Group",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Sarus Nature Society",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Sarva Dharam Rakshak Seva Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Save Bird Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Seva Shakti Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Shathiya Charitable Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Shree Cultural Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Shree Danev Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Shri Ganesh Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Sw. Parvatiben Mafatlal Hiragar Gaushala Charitable Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Swabhiman Group",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "The Indian Social Development Trust",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Trust Papa",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "We Care Foundation",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "Wild Life Rescue Team",
+  "type": "NGO",
+  "district": "Ahmedabad"
+ },
+ {
+  "name": "વન પ્રકૃતિ ચેરીટેબલ ટ્રસ્ટ, સાવરકુંડલા",
+  "type": "NGO",
+  "district": "Amreli"
+ },
+ {
+  "name": "હ્યુમન હેલ્પ હાઉસ ટ્રસ્ટ એન્ડ ફાઉન્ડેશન બાબરા",
+  "type": "NGO",
+  "district": "Amreli"
+ },
+ {
+  "name": "Anand Animal Helpline",
+  "type": "NGO",
+  "district": "Anand"
+ },
+ {
+  "name": "Borivali-Khambhati Jai Mitra Mandal",
+  "type": "NGO",
+  "district": "Anand"
+ },
+ {
+  "name": "Daya Foundation",
+  "type": "NGO",
+  "district": "Anand"
+ },
+ {
+  "name": "Jain Alert Group",
+  "type": "NGO",
+  "district": "Anand"
+ },
+ {
+  "name": "Nature Help Foundation",
+  "type": "NGO",
+  "district": "Anand"
+ },
+ {
+  "name": "Sarv Dharm Jivdaya Sangh",
+  "type": "NGO",
+  "district": "Anand"
+ },
+ {
+  "name": "Satyam Foundation",
+  "type": "NGO",
+  "district": "Anand"
+ },
+ {
+  "name": "કોટડ રાજેશભાઈ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "ચૌધરી મીહીરભાઈ રમેશભાઈ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "તાહીર ધનસુરીયા એમ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "દરજી ધવલ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "પંચાલ વિપુલભાઈ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "પંડયા કૃણાલ અનંતભાઈ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "પટેલ દીપેનશુ અશાેકભાઈ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "ભટૃ જયેશ હરસાદરી",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "ભાવસાર કેતનભાઈ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "ભીલ જગદીશભાઈ ગોવિંદભાઈ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "રાઠોડ પીન્ટુકુમાર ડાહયાભાઈ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "વગડો ચેરીટેબલ ટ્રસ્ટ સાઠંબા રાજ પટેલ, તા.બાયડ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "સોલંકી પાર્થ રમેશભાઈ",
+  "type": "NGO",
+  "district": "Arvalli"
+ },
+ {
+  "name": "ડો . રમેશ. એન.ઇલાસરીયા",
+  "type": "NGO",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "ડો.જાનકી પટેલ",
+  "type": "NGO",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "ડો.પ્રતીક એન.પંચાલ",
+  "type": "NGO",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "શ્રી ઉર્વિષકુમાર સોલકી",
+  "type": "NGO",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "શ્રી પરેશભાઇ પઢીયાર",
+  "type": "NGO",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "શ્રી પ્રકાશ ભાઇ બોરસા",
+  "type": "NGO",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "શ્રી મોક્ષ દિનેશભાઇ માળી",
+  "type": "NGO",
+  "district": "Banaskantha"
+ },
+ {
+  "name": "એનિમલ રેસ્ક્યુ ટ્રસ્ટ ભરૂચ",
+  "type": "NGO",
+  "district": "Bharuch"
+ },
+ {
+  "name": "નેચર પ્રોટેક્શન ચેરીટેબલ ટ્રસ્ટ ભરૂચ",
+  "type": "NGO",
+  "district": "Bharuch"
+ },
+ {
+  "name": "મન મૈત્રી સેવા ફાઉન્ડેશન શક્તિનાથ,ભરૂચ",
+  "type": "NGO",
+  "district": "Bharuch"
+ },
+ {
+  "name": "રોટરી ક્લ્બ ભરૂચ",
+  "type": "NGO",
+  "district": "Bharuch"
+ },
+ {
+  "name": "સંસ્કૃતિ સમાજ સેવા સંસ્થા ટ્ર્સ્ટ",
+  "type": "NGO",
+  "district": "Bharuch"
+ },
+ {
+  "name": "સાર્થક ફાઉન્ડેશન એસ ટી ડેપો પાસે ભરૂચ",
+  "type": "NGO",
+  "district": "Bharuch"
+ },
+ {
+  "name": "ઇ.સી.વાય.સી.",
+  "type": "NGO",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "ગીર નેચર ક્લબ",
+  "type": "NGO",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "નેચર એન્ડ વાઇલ્ડલાઇફ ડેવલપમેન્ટ ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "પ્રયાસ નેચર ક્લબ",
+  "type": "NGO",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "ફ્રી પાવ્ઝ ટીમ",
+  "type": "NGO",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "લાઇન નેચર યુથ ફાન્ડેશન",
+  "type": "NGO",
+  "district": "Bhavnagar"
+ },
+ {
+  "name": "Botad Green Mission",
+  "type": "NGO",
+  "district": "Botad"
+ },
+ {
+  "name": "Charanki Group",
+  "type": "NGO",
+  "district": "Botad"
+ },
+ {
+  "name": "ઓલ એનીમલ રેસ્ક્યુ ગ્રુપ દાહોદ",
+  "type": "NGO",
+  "district": "Dahod"
+ },
+ {
+  "name": "કીંગ ઓફ રાજમહેલ એનીમલ રેસ્ક્યુ ટીમ",
+  "type": "NGO",
+  "district": "Dahod"
+ },
+ {
+  "name": "ગૌરક્ષા દળ દહોદ",
+  "type": "NGO",
+  "district": "Dahod"
+ },
+ {
+  "name": "નેચર હેલ્પ ફાઉન્ડેસન",
+  "type": "NGO",
+  "district": "Dahod"
+ },
+ {
+  "name": "પ્રક્રુતિ મિત્ર મંડળ દાહોદ",
+  "type": "NGO",
+  "district": "Dahod"
+ },
+ {
+  "name": "પ્રક્રુતિ મિત્ર મંડળ લીમડી",
+  "type": "NGO",
+  "district": "Dahod"
+ },
+ {
+  "name": "પ્રાણી ક્રુરતા નિવારણ સંસ્થા",
+  "type": "NGO",
+  "district": "Dahod"
+ },
+ {
+  "name": "અશોકભાઇ ભટ્ટ",
+  "type": "NGO",
+  "district": "Devbhumi Dwarka"
+ },
+ {
+  "name": "રવિરાજસિંહ બી.જાડેજા",
+  "type": "NGO",
+  "district": "Devbhumi Dwarka"
+ },
+ {
+  "name": "શીવ શક્તિ ગૈ સેવા સમિતિ",
+  "type": "NGO",
+  "district": "Devbhumi Dwarka"
+ },
+ {
+  "name": "શ્રી કીશોર ચંદ્વ મહેતા",
+  "type": "NGO",
+  "district": "Devbhumi Dwarka"
+ },
+ {
+  "name": "શ્રી દેવાંગ શુકલા",
+  "type": "NGO",
+  "district": "Devbhumi Dwarka"
+ },
+ {
+  "name": "શ્રી નીકુંજભાઇ વ્યાસ",
+  "type": "NGO",
+  "district": "Devbhumi Dwarka"
+ },
+ {
+  "name": "શ્રી હાર્દિક જોશી",
+  "type": "NGO",
+  "district": "Devbhumi Dwarka"
+ },
+ {
+  "name": "Smt Anjana Nimavat",
+  "type": "NGO",
+  "district": "Gandhinagar"
+ },
+ {
+  "name": "કાદરભાઈ મેમણ",
+  "type": "NGO",
+  "district": "Gandhinagar"
+ },
+ {
+  "name": "શ્રી અહેમદભાઇ પઠાણ",
+  "type": "NGO",
+  "district": "Gandhinagar"
+ },
+ {
+  "name": "શ્રી તેજસભાઇ ગામીત",
+  "type": "NGO",
+  "district": "Gandhinagar"
+ },
+ {
+  "name": "શ્રી હીતેશભાઇ કે પંચાલ",
+  "type": "NGO",
+  "district": "Gandhinagar"
+ },
+ {
+  "name": "પ્રક્રુતિ નેચર ક્લબ-કોડીનાર",
+  "type": "NGO",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "શ્રી અરવિંદભાઇ ભગવાનભાઇ મેર (આગાખાન એજન્સી ફોર હેબીટાટ ઇન્ડીયા ચિત્રાવડ )",
+  "type": "NGO",
+  "district": "Gir Somnath"
+ },
+ {
+  "name": "જીવ સેવા ફાઉન્ડેશન, જામનગર",
+  "type": "NGO",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "લાખોટા નેચર કલબ, જામનગર",
+  "type": "NGO",
+  "district": "Jamnagar"
+ },
+ {
+  "name": "વસુંઘરા નેચરલ કલબ",
+  "type": "NGO",
+  "district": "Junagadh"
+ },
+ {
+  "name": "શ્રી જીવદયા ચેરિટેબલ ટ્રસ્ટ સંચાલિત એનિમલ હેલ્પલાઇન જુનાગઢ",
+  "type": "NGO",
+  "district": "Junagadh"
+ },
+ {
+  "name": "સંજીવની નેચર ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Junagadh"
+ },
+ {
+  "name": "એલર્ટ ગ્રુપ, માનકુવા, તા.ભુજ",
+  "type": "NGO",
+  "district": "Kachchh"
+ },
+ {
+  "name": "કચ્છ નેચર ક્લબ, ભુજ",
+  "type": "NGO",
+  "district": "Kachchh"
+ },
+ {
+  "name": "કોર્બેટ ફાઉન્ડેશન , તેરા તા.અબડાસા",
+  "type": "NGO",
+  "district": "Kachchh"
+ },
+ {
+  "name": "ગૌરક્ષા સેવા સમિતિ ગળપાદર , ગળપાદર, તા.ગાંધીધામ",
+  "type": "NGO",
+  "district": "Kachchh"
+ },
+ {
+  "name": "પર્યાવરણ જાગ્રુતી ગ્રુપ, મુ.પો.કોઠારા, તા.અબડાસા-કચ્છ",
+  "type": "NGO",
+  "district": "Kachchh"
+ },
+ {
+  "name": "ભચાઉ જીવદયા મંડળ કનકસૂરી અહિંસાધામ ભચાઉ",
+  "type": "NGO",
+  "district": "Kachchh"
+ },
+ {
+  "name": "રોટરી ક્લબ, ભુજ",
+  "type": "NGO",
+  "district": "Kachchh"
+ },
+ {
+  "name": "સુપાર્શ્વ જૈન સંસ્થા, ભુજ",
+  "type": "NGO",
+  "district": "Kachchh"
+ },
+ {
+  "name": "સેવા ગૃપ ગાંધીધામ, ગોપાલપુરી રોડ , ગાંધીધામ",
+  "type": "NGO",
+  "district": "Kachchh"
+ },
+ {
+  "name": "Daya Foundation-Dakor",
+  "type": "NGO",
+  "district": "Kheda"
+ },
+ {
+  "name": "Nature Conservancy-Dakor",
+  "type": "NGO",
+  "district": "Kheda"
+ },
+ {
+  "name": "Nature Help Foundation-Dakor",
+  "type": "NGO",
+  "district": "Kheda"
+ },
+ {
+  "name": "Prakriti Youth Club-Nadiad",
+  "type": "NGO",
+  "district": "Kheda"
+ },
+ {
+  "name": "Wildlife Rescue Trust-Dakor",
+  "type": "NGO",
+  "district": "Kheda"
+ },
+ {
+  "name": "અક્ષયકુમાર નરેન્દ્રભાઇ ભાવસાર",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "અલ્કેશકુમાર મોહનલાલ પટેલ",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "ઉડાન ફાઉન્ડેશન ગૃપ, મહેસાણા",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "એડવેન્ચર ગૃપ, મહેસાણા",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "એનીમલ સેવીયર્સ ગૃપ, મહેસાણા",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "એનીમલ હેલ્પલાઇન, મહેસાણા",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "નમનકુમાર હિમાંશુભાઇ ખમાર (વૃક્ષ ફાઉન્ડેશન, કડી)",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "નિજાનંદ ગૃપ પ્રક્રુતિમંડળ, મહેસાણા",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "શીવગંગા એનીમલ હેલ્પલાઇન, પાંચોટ",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "શ્રી રામેશ્વર જીવદયા ચેરીટેબલ ટ્રસ્ટ, ખેરાલુ",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "શ્રી શ્યામ હ્યુમન હેલ્પ એન્ડ એનીમલ હેલ્પલાઇન ફાઉન્ડેશન, મહેસાણા",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "હર્ષકુમાર કાન્તીભાઇ પ્રજાપતિ (વૃક્ષ ફાઉન્ડેશન, કડી)",
+  "type": "NGO",
+  "district": "Mahesana"
+ },
+ {
+  "name": "શ્રી દિપેશ એસ પ્રજાપતિ",
+  "type": "NGO",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "શ્રી મયુર પી શર્મા",
+  "type": "NGO",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "શ્રી મયુરભાઈ કાન્તીભાઈ પ્રજાપત",
+  "type": "NGO",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "શ્રી મુકુંદકુમાર ડી પંચાલ",
+  "type": "NGO",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "શ્રી હિતેશભાઈ પ્રજાપતિ",
+  "type": "NGO",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "શ્રીમતિ કે.પી.શાહ",
+  "type": "NGO",
+  "district": "Mahisagar"
+ },
+ {
+  "name": "કર્તવ્ય જીવદયા કેન્દ્ર",
+  "type": "NGO",
+  "district": "Morbi"
+ },
+ {
+  "name": "નકલંક નેજાધારી ગૌસેવા ગ્રુપ",
+  "type": "NGO",
+  "district": "Morbi"
+ },
+ {
+  "name": "સત દેવીદાસ ગૌસેવા ગ્રુપ- રવાપર",
+  "type": "NGO",
+  "district": "Morbi"
+ },
+ {
+  "name": "અજીતભાઈ અમરસીંગભાઈ વસાવા",
+  "type": "NGO",
+  "district": "Narmada"
+ },
+ {
+  "name": "અશોકભાઈ સામાભાઈ વસાવા",
+  "type": "NGO",
+  "district": "Narmada"
+ },
+ {
+  "name": "જગદિશભાઈ દામુભઈ વસાવા",
+  "type": "NGO",
+  "district": "Narmada"
+ },
+ {
+  "name": "હેમંતભાઈ પી.વસાવા વસાવા",
+  "type": "NGO",
+  "district": "Narmada"
+ },
+ {
+  "name": "શ્રી જૈનમ મહેતા",
+  "type": "NGO",
+  "district": "Navsari"
+ },
+ {
+  "name": "શ્રી નિરવ શાહ",
+  "type": "NGO",
+  "district": "Navsari"
+ },
+ {
+  "name": "શ્રી બિ્રજેશ સખીવાલા",
+  "type": "NGO",
+  "district": "Navsari"
+ },
+ {
+  "name": "શ્રી ભાવેશ પટેલ",
+  "type": "NGO",
+  "district": "Navsari"
+ },
+ {
+  "name": "શ્રીમતિ અંકિતા સ્નેહલકુમાર પટેલ",
+  "type": "NGO",
+  "district": "Navsari"
+ },
+ {
+  "name": "શ્રી મનજીતકુમાર વિશ્વકર્મા",
+  "type": "NGO",
+  "district": "Panchmahal"
+ },
+ {
+  "name": "શ્રી રોકી ૫ટેલ",
+  "type": "NGO",
+  "district": "Panchmahal"
+ },
+ {
+  "name": "શ્રીમતી ટી.બી.માલ",
+  "type": "NGO",
+  "district": "Panchmahal"
+ },
+ {
+  "name": "અંબાજી નેળીયુ, પાટણ",
+  "type": "NGO",
+  "district": "Patan"
+ },
+ {
+  "name": "અબોલ જીવસેવા ટ્રસ્ટ, પાટણ",
+  "type": "NGO",
+  "district": "Patan"
+ },
+ {
+  "name": "અર્થ પ્રોટેક્ટેડ, પાટણ",
+  "type": "NGO",
+  "district": "Patan"
+ },
+ {
+  "name": "ઓમ શિવસેવા સંસ્થા",
+  "type": "NGO",
+  "district": "Patan"
+ },
+ {
+  "name": "કિંગબર્ડ ચેરીટેબલ ટ્રસ્ટ,પાટણ",
+  "type": "NGO",
+  "district": "Patan"
+ },
+ {
+  "name": "જય જલારામ સેવા સમિતિ, હારીજ જી. પાટણ",
+  "type": "NGO",
+  "district": "Patan"
+ },
+ {
+  "name": "પાટણ જીવદયા પરીવાર, પાટણ",
+  "type": "NGO",
+  "district": "Patan"
+ },
+ {
+  "name": "પ્રાણી અત્યાચાર નિવારણ સોસાયટી, પાટણ",
+  "type": "NGO",
+  "district": "Patan"
+ },
+ {
+  "name": "શિવદલ ગૃપ પાટણ",
+  "type": "NGO",
+  "district": "Patan"
+ },
+ {
+  "name": "શ્રી રામસેવા સમિતિ રાધનપુર, જી. પાટણ",
+  "type": "NGO",
+  "district": "Patan"
+ },
+ {
+  "name": "Green Earth Club Porbandar",
+  "type": "NGO",
+  "district": "Porbandar"
+ },
+ {
+  "name": "Green Wild Life Conservation Society",
+  "type": "NGO",
+  "district": "Porbandar"
+ },
+ {
+  "name": "Nature Club Porbandar",
+  "type": "NGO",
+  "district": "Porbandar"
+ },
+ {
+  "name": "Prakruti The Youth Society",
+  "type": "NGO",
+  "district": "Porbandar"
+ },
+ {
+  "name": "Sanjivani Nature Foundation Madhavpur (Ghed)",
+  "type": "NGO",
+  "district": "Porbandar"
+ },
+ {
+  "name": "Save The Nature Club",
+  "type": "NGO",
+  "district": "Porbandar"
+ },
+ {
+  "name": "Shree Bhaveshbhai Trivedi - Wild Saurashtra Group",
+  "type": "NGO",
+  "district": "Rajkot"
+ },
+ {
+  "name": "Shree Pratik Sanghani-Shree Karuna Foundation Trust- Animal Help Line",
+  "type": "NGO",
+  "district": "Rajkot"
+ },
+ {
+  "name": "Shree Yash Shah-Jivdaya Ghar",
+  "type": "NGO",
+  "district": "Rajkot"
+ },
+ {
+  "name": "શ્રી અશોકભાઈ સાકરીયા",
+  "type": "NGO",
+  "district": "Rajkot"
+ },
+ {
+  "name": "શ્રી કુલદિપભાઈ ચૌહાણ",
+  "type": "NGO",
+  "district": "Rajkot"
+ },
+ {
+  "name": "શ્રી જીગરભાઈ આરદેશણા",
+  "type": "NGO",
+  "district": "Rajkot"
+ },
+ {
+  "name": "શ્રી ધર્મેશભાઈ કગથરા",
+  "type": "NGO",
+  "district": "Rajkot"
+ },
+ {
+  "name": "શ્રી નરેન્દ્રસિંહ રાયજાદા",
+  "type": "NGO",
+  "district": "Rajkot"
+ },
+ {
+  "name": "શ્રી નિમિષભાઈ જેઠવા",
+  "type": "NGO",
+  "district": "Rajkot"
+ },
+ {
+  "name": "શ્રી ભાવીનભાઈ વાઢેર",
+  "type": "NGO",
+  "district": "Rajkot"
+ },
+ {
+  "name": "શ્રી રવિભાઈ આરદેશણા",
+  "type": "NGO",
+  "district": "Rajkot"
+ },
+ {
+  "name": "કર્મયોગી જીવદયા ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "જીવદયા મિત્ર મંડળ ખેડબ્રહ્મા",
+  "type": "NGO",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "નેચર ક્લબ હિંમતનગર",
+  "type": "NGO",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "વિશ્વ ઉમીયા ફાઉન્‍ડેશન",
+  "type": "NGO",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "શ્રી વસંતભાઇ ત્રિવેદી, સાબરકાંઠા જિલ્લા પ્રાણી અત્યાચાર નિવારણ સોસાયટી",
+  "type": "NGO",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "સાબરકાંઠા જિલ્લા પ્રાણી અત્યાચાર નિવારણ સોસાયટી",
+  "type": "NGO",
+  "district": "Sabarkantha"
+ },
+ {
+  "name": "Bardoli Friends Of Animals Welfare Trust",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "Hemalakha Charitable Trust",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "Prayas Team Environment Charitable Trust",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "એનિમલ ફ્રેંડસ",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "ઓમકાર યુવક મંડળ",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "કરૂણા જીવદયા ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "જાનકી જીવદયા ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "જીરાવાલા પ્રાશ્વનાથ ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "નેચર ક્લબ",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "પ્રેમાળ જીવદયા ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "બ્યુટી વિધાઉટ બ્યુટાલીટી ટ્રસ્ટ (બર્ડ હોસ્પિટલ)",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "મારૂતી જીવદયા ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "લાઈફ ફોર વાઈલ્ડ ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "શ્રી જય મોમાઇ જીવદયા ગૌશાળા ગ્રુપ",
+  "type": "NGO",
+  "district": "Surat"
+ },
+ {
+  "name": "માંડવરાયજી યુવા ગૃપ, મુળી",
+  "type": "NGO",
+  "district": "Surendranagar"
+ },
+ {
+  "name": "માનવી ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Surendranagar"
+ },
+ {
+  "name": "રીપલભાઇ શાહ, જીવદયા ચેરીટેબલ ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Surendranagar"
+ },
+ {
+  "name": "સેવા ચેરીટેબલ ટ્રસ્ટ થાનગઢ",
+  "type": "NGO",
+  "district": "Surendranagar"
+ },
+ {
+  "name": "અનવિષ્કા હયુમ રાઈટસ ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Tapi"
+ },
+ {
+  "name": "ઉનાઈ જંગલ કલબ ઉનાઈ",
+  "type": "NGO",
+  "district": "Tapi"
+ },
+ {
+  "name": "એનીિમલ સેવીંગ સોસાયટી ઉનાઈ",
+  "type": "NGO",
+  "district": "Tapi"
+ },
+ {
+  "name": "ધી તાપી ગાર્ડિયન",
+  "type": "NGO",
+  "district": "Tapi"
+ },
+ {
+  "name": "બાકડા બોઈઝ ઉકાઈ તા. સોનગઢ જિ. તાપી",
+  "type": "NGO",
+  "district": "Tapi"
+ },
+ {
+  "name": "સોનગઢ શરેહ મિત્ર મંડળ",
+  "type": "NGO",
+  "district": "Tapi"
+ },
+ {
+  "name": "અમીન સિદ્ધાર્થ, લાઇફ વીથ વાઇલ્ડ લાઇફ ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "અરવિંદ પવાર, વાઇલ્ડ લાઇફ રેસ્ક્યુ ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "આર્ય પ્રવિણભાઇ, પ્રાણી જીવરક્ષક સંસ્થા પાદરા",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "ગોસાઇ અંકિત,પ્રાનીન ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "ચૌહાણ અમિત, વી હેલ્પ પીપલ ફાઉન્ડેશન ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "ચૌહાણ વિશાલ, ફ્રેન્ડ્સ ઓફ એનીમલ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "જતીન વ્યાસ, જય હ્યુમીનીટી એન્ડ એનીમલ વેલ્ફેર ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "નિલ ઠક્કર, આતિથ્ય ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "પટેલ જયેશભાઇ, શ્રી સાંઇ દ્વારકામય ચેરીટેબલ ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "પરમાર સુનિલ, વડોદરા સેવ અનીમલ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "પારેખ નિકિલ, લેન્ડ સ્ટાર લાઇવ કેર ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "પારેખ પ્રગ્નેશ, શ્રી મારૂતિ મંડળ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "પાર્થ પટેલ, આણંદ એનીમલ હેલ્પલાઇન",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "પુષ્પક કોટીયા, વાઇલ્ડ લાઇફ ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "પ્રતિક લાકડાવાળા, બ્યુટી વિધાઉટ બ્રુટાલીટી",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "ભાર્ગવ ભટ્ટ, ફ્રેન્ડ્સ ઓફ એનીમલ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "ભાલીયા અંકિત, સૃષ્ટી નેચર ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "ભાવેશ શાહ, અંતરઆત્મા ચેરીટેબલ ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "માછી જીગ્નેશકુમાર, નેચર હેલ્પ ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "મિશ્રા ઓમપ્રકાશ, વડોદરા એનીમલ રેસ્ક્યુ ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "મોગલ સાબીર, હુમન પાવર ઓર્ગેનાઇઝેશન",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "રાજ ભાવસાર , જી.એસ.પી.સી.એ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "રાઠોડ સમીરભાઇ, સંજરી યુથ ફાઉન્ડેશન",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "રીનવ કદમ, ગુજરાત સમાચાર",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "વિક્રમકુમાર કાંન્તિલાલ મિસ્ત્રી, જસ્ટ કોલ સેવ એનીમલ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "વિજય પાટીલ, જય સિયારામ ગૃપ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "વિનુભાઇ કે. પરમાર, ઓમ શ્રી શક્તિ સેવા ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "વિશાલ ઠાકુર, કેનાઇન ગૃપ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "સંજયકુમાર સિંઘ , વી કેર",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "સંદિપસિંહ, સેવ વાઇલ્ડ લાઇફ ટ્રસ્ટ",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "સોનવણે મંદાર, Aves & Paws",
+  "type": "NGO",
+  "district": "Vadodara"
+ },
+ {
+  "name": "Jivdaya Charitable Trust Umargam",
+  "type": "NGO",
+  "district": "Valsad"
+ },
+ {
+  "name": "Rescue Foundation Bhilad",
+  "type": "NGO",
+  "district": "Valsad"
+ },
+ {
+  "name": "Rescue Foundation Sarigam",
+  "type": "NGO",
+  "district": "Valsad"
+ },
+ {
+  "name": "Rescue Foundation Valsad",
+  "type": "NGO",
+  "district": "Valsad"
+ },
+ {
+  "name": "Valsad Prani Krurta Nivaran Sanstha",
+  "type": "NGO",
+  "district": "Valsad"
+ },
+ {
+  "name": "Wildlife Welfare Foundation Hanmatmal",
+  "type": "NGO",
+  "district": "Valsad"
+ },
+ {
+  "name": "Wildlife Welfare Foundation Pangarbari",
+  "type": "NGO",
+  "district": "Valsad"
+ }
+]

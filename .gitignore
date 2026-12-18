@@ -1,0 +1,23 @@
+# Private data: personal phone numbers, never commit
+data/private/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+google-services.json
+*.keystore
+*.jks
+
+# Python
+.venv/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# OS
+.DS_Store

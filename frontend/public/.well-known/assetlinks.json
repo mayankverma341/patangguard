@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.patangguard.app",
+      "sha256_cert_fingerprints": [
+        "D5:A2:E1:70:8B:12:07:E3:2D:9B:32:61:E9:E1:07:2B:AF:92:99:25:D3:08:8B:A6:4D:3B:46:3F:33:05:F0:88"
+      ]
+    }
+  }
+]
