@@ -33,3 +33,10 @@ def test_red_cases_have_somewhere_to_go():
 def test_no_private_directory_fields_leak():
     orgs = json.loads((ROOT / "data" / "orgs.json").read_text(encoding="utf-8"))
     assert all(set(o) == {"name", "type", "district"} for o in orgs)
+
+
+def test_every_named_centre_has_an_english_name():
+    missing = [
+        f["id"] for f in CENTRES["features"] if f["properties"]["nameGu"] and not f["properties"]["nameEn"]
+    ]
+    assert missing == []
