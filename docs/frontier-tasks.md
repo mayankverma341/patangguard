@@ -5,7 +5,7 @@ model, then send the output back to Kiro (or commit it to the file named in the 
 
 ---
 
-## Task 1: Gujarati UI strings
+## Task 1: Gujarati UI strings (done)
 
 **Output file:** `frontend/src/locales/gu/translation.json`
 
@@ -25,7 +25,7 @@ model, then send the output back to Kiro (or commit it to the file named in the 
 
 ---
 
-## Task 2: Gujarati Do's / Don'ts and checklist
+## Task 2: Gujarati Do's / Don'ts and checklist (done)
 
 **Output:** replace `"gu": null` in `data/content/dos_donts.json` and in each question of `contracts/checklist.json`.
 
@@ -45,12 +45,35 @@ If the official Karuna Abhiyan site has its own Gujarati version of the Do's and
 
 ---
 
-## Task 3: Check the English centre names (after `transliterate_names.py` has run)
+## Task 3: English centre names
 
-**Prompt** (then paste about 60 random lines from `data/name_translit.json`):
+822 Gujarati centre names are split into 4 files: `data/translit/part-1.json` to `part-4.json`
+(about 205 names each). Run one chat per part.
 
-> Each line maps a Gujarati place or organization name in Gujarat to an English transliteration meant for a
-> signboard. List only the lines where the English is wrong, misspelled or translates instead of
-> transliterating, as JSON `{"<gujarati>": "<corrected english>"}`. Return `{}` if all are fine.
+**Prompt** (paste this, then the whole contents of one part file):
 
-Kiro merges the corrections into `data/name_translit.json`.
+> Below is a JSON array of names of bird care centres, offices and NGOs in Gujarat, written in Gujarati.
+> Transliterate each one into simple English (Latin script), the way a Gujarati speaker would write it on a
+> signboard. Example: "જીવન વાડી ચાર રસ્તા નિકોલ ગામ રોડ નિકોલ" -> "Jivan Vadi Char Rasta, Nikol Gam Road, Nikol".
+>
+> Rules:
+> - Transliterate, don't translate. Exceptions: write "Hospital", "Office", "Range Forest Office",
+>   "Veterinary Dispensary", "Trust", "Nursery", "School" and "Road" in English when the Gujarati is that word.
+> - Keep words that are already in English, and keep numbers.
+> - Use the usual English spelling for well-known places (Ahmedabad, Vadodara, Rajkot, Bhuj, Surat).
+> - Return ONLY a JSON object. Each key must be the Gujarati name copied exactly, character for character,
+>   and each value its English form. Include every name. No comments.
+
+**Save each reply** as `data/translit/out-1.json` … `out-4.json` (matching the part number), then run:
+
+```powershell
+uv run scripts/merge_translit.py
+```
+
+It checks every reply (unknown or changed keys, Gujarati letters left in the English, missing names), merges the
+good ones into `data/name_translit.json` and refreshes `data/centres.geojson`. If names are missing, it writes
+`data/translit/missing.json`; send that file to the model with the same prompt and save the reply as `out-5.json`.
+
+You can also paste the replies to Kiro instead, and Kiro will merge them.
+
+`scripts/transliterate_names.py` (Gemini) remains as a fallback.

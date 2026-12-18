@@ -200,12 +200,17 @@ def main() -> None:
     (DATA / "centres.geojson").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # Organization picker: NGO names from the private directory + Forest offices from the centres.
+    # Without the private directory (e.g. on a fresh clone), reuse the NGO names already in orgs.json.
     orgs: dict[str, dict] = {}
     if DIRECTORY.exists():
         for r in csv.DictReader(DIRECTORY.open(encoding="utf-8-sig")):
             if r["Category"] == "NGO" and r["Name"].strip():
                 n = " ".join(r["Name"].split())
                 orgs.setdefault(n.lower(), {"name": n, "type": "NGO", "district": r["District"]})
+    elif (DATA / "orgs.json").exists():
+        for o in json.loads((DATA / "orgs.json").read_text(encoding="utf-8")):
+            if o["type"] == "NGO":
+                orgs.setdefault(o["name"].lower(), o)
     n_ngo = len(orgs)
     for f in features:
         p = f["properties"]

@@ -72,7 +72,11 @@ The app uses Gemini until that changes. The worker reads one setting:
 Gemini secret: `arn:aws:secretsmanager:ap-south-1:632948245408:secret:patangguard/dev/gemini-api-key-hYDf4P`.
 The default model is `gemini-3.8-flash`; set `GEMINI_MODEL` to override.
 
-## 6. English centre names (Gemini, a few minutes)
+## 6. English centre names
+
+Preferred: the frontier-model route in `docs/frontier-tasks.md` (Task 3), merged with `uv run scripts/merge_translit.py`.
+
+Alternative with Gemini (a few minutes):
 
 ```powershell
 $env:AWS_REGION = "ap-south-1"

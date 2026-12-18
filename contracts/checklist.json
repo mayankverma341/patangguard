@@ -2,14 +2,58 @@
   "version": 1,
   "note": "Severity only picks which kind of centre to route to. It is not a diagnosis. Rules live in backend/server/src/triage/severity.ts.",
   "questions": [
-    { "id": "bleeding", "severity": "red", "en": "Is the bird bleeding?", "gu": null },
-    { "id": "wing_hanging", "severity": "red", "en": "Is a wing hanging down or visibly cut?", "gu": null },
-    { "id": "string_on_body", "severity": "red", "en": "Is string cutting into the body or neck?", "gu": null },
-    { "id": "cannot_stand", "severity": "red", "en": "Is the bird unable to stand?", "gu": null },
-    { "id": "unresponsive", "severity": "red", "en": "Are its eyes closed, or is it not reacting?", "gu": null },
-    { "id": "string_on_wing_or_leg", "severity": "yellow", "en": "Is string wrapped on a wing or leg (no bleeding)?", "gu": null },
-    { "id": "cannot_fly", "severity": "yellow", "en": "Can it stand but not fly?", "gu": null },
-    { "id": "alert_no_injury", "severity": "green", "en": "Is it alert with no visible injury and no string on it?", "gu": null }
+    {
+      "id": "bleeding",
+      "severity": "red",
+      "en": "Is the bird bleeding?",
+      "gu": "શું પક્ષીને લોહી નીકળી રહ્યું છે?"
+    },
+    {
+      "id": "wing_hanging",
+      "severity": "red",
+      "en": "Is a wing hanging down or visibly cut?",
+      "gu": "શું કોઈ પાંખ નીચે લટકી ગઈ છે કે કપાયેલી દેખાય છે?"
+    },
+    {
+      "id": "string_on_body",
+      "severity": "red",
+      "en": "Is string cutting into the body or neck?",
+      "gu": "શું માંજો શરીર કે ગળામાં ખૂંપી ગયો છે?"
+    },
+    {
+      "id": "cannot_stand",
+      "severity": "red",
+      "en": "Is the bird unable to stand?",
+      "gu": "શું પક્ષી ઊભું રહી શકતું નથી?"
+    },
+    {
+      "id": "unresponsive",
+      "severity": "red",
+      "en": "Are its eyes closed, or is it not reacting?",
+      "gu": "શું તેની આંખો બંધ છે, કે તે કોઈ પ્રતિક્રિયા નથી આપતું?"
+    },
+    {
+      "id": "string_on_wing_or_leg",
+      "severity": "yellow",
+      "en": "Is string wrapped on a wing or leg (no bleeding)?",
+      "gu": "શું પાંખ કે પગમાં માંજો વીંટળાયેલો છે (લોહી નથી નીકળતું)?"
+    },
+    {
+      "id": "cannot_fly",
+      "severity": "yellow",
+      "en": "Can it stand but not fly?",
+      "gu": "શું તે ઊભું રહી શકે છે, પણ ઊડી શકતું નથી?"
+    },
+    {
+      "id": "alert_no_injury",
+      "severity": "green",
+      "en": "Is it alert with no visible injury and no string on it?",
+      "gu": "શું તે સજાગ છે, કોઈ ઈજા દેખાતી નથી અને તેના પર માંજો નથી?"
+    }
   ],
-  "answers": ["yes", "no", "unsure"]
+  "answers": [
+    "yes",
+    "no",
+    "unsure"
+  ]
 }
